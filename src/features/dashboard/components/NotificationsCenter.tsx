@@ -226,7 +226,7 @@ export const NotificationsCenter = ({
               <div className="min-w-0 flex-1 rounded-xl border border-border bg-success-soft p-3 dark:border-border dark:bg-success-soft">
                 <div className="flex items-center justify-between gap-2">
                   <h3 className="text-[11px] font-normal text-success">كل الأنظمة تعمل</h3>
-                  <span className="shrink-0 text-[9px] text-muted dark:text-dim">الآن</span>
+                  <span className="shrink-0 text-[11px] text-muted dark:text-dim">الآن</span>
                 </div>
                 <p className="mt-0.5 text-[10px] text-muted">لا توجد مشاكل في النظام</p>
               </div>
@@ -256,7 +256,7 @@ export const NotificationsCenter = ({
                         <Button
                           onClick={alert.action}
                           size="sm"
-                          className="h-6 rounded-lg bg-success px-2.5 text-[9px] font-normal text-on-success"
+                          className="h-6 rounded-lg bg-success px-2.5 text-[11px] font-normal text-on-success"
                         >
                           واتساب
                         </Button>
@@ -265,7 +265,7 @@ export const NotificationsCenter = ({
                           onClick={alert.action}
                           variant="outline"
                           size="sm"
-                          className="h-6 rounded-lg px-2.5 text-[9px] font-normal"
+                          className="h-6 rounded-lg px-2.5 text-[11px] font-normal"
                         >
                           عرض
                         </Button>
@@ -283,7 +283,7 @@ export const NotificationsCenter = ({
               <div className="min-w-0 flex-1 rounded-xl border border-border bg-success-soft p-3 dark:border-border dark:bg-success-soft">
                 <div className="flex items-center justify-between gap-2">
                   <h3 className="text-[11px] font-normal text-success">كل الأنظمة تعمل</h3>
-                  <span className="shrink-0 text-[9px] text-muted dark:text-dim">الآن</span>
+                  <span className="shrink-0 text-[11px] text-muted dark:text-dim">الآن</span>
                 </div>
                 <p className="mt-0.5 text-[10px] text-muted">كافة الأنظمة تعمل بشكل طبيعي</p>
               </div>

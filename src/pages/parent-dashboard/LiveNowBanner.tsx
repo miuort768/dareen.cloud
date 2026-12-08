@@ -53,7 +53,7 @@ export const LiveNowBanner = ({ activeTimers, childNames, formatTime }: LiveNowB
               <p className="font-mono text-xl font-medium tabular-nums leading-none tracking-widest text-error">
                 {formatTime(session.startedAt)}
               </p>
-              <p className="mt-1 text-[9px] font-normal uppercase text-muted">مدة الحصة</p>
+              <p className="mt-1 text-[11px] font-normal uppercase text-muted">مدة الحصة</p>
             </div>
           </div>
         </div>

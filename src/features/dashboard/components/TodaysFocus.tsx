@@ -57,7 +57,10 @@ export const TodaysFocus = ({ todaySessions, tasks, lowBalanceCount }: TodaysFoc
         <p className="text-xs font-normal text-muted">لا توجد مهام اليوم</p>
         <p className="mt-1 text-[11px] font-medium text-dim">استمتع بيوم هادئ</p>
         <Link to="/tasks">
-          <Button size="sm" className="mt-3 h-8 gap-1.5 rounded-xl px-4 text-[10px] font-normal">
+          <Button
+            size="sm"
+            className="mt-3 h-11 gap-1.5 rounded-xl px-4 text-xs font-normal md:h-8 md:text-[11px]"
+          >
             <Plus size={12} /> إنشاء مهمة
           </Button>
         </Link>

@@ -53,7 +53,7 @@ export const HeroSection = ({ currentUser, stats }: HeroSectionProps) => {
             <span className="text-sm font-medium tabular-nums leading-none text-on-primary">
               {attendanceRate}%
             </span>
-            <span className="mt-0.5 text-[9px] font-normal text-white/90">الحضور</span>
+            <span className="mt-0.5 text-[11px] font-normal text-white/90">الحضور</span>
           </div>
         </div>
       }

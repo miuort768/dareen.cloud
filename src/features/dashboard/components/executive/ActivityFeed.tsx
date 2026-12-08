@@ -256,11 +256,11 @@ export const ActivityFeed = memo(function ActivityFeed({ items }: { items: Servi
                   <span className="font-medium text-main">{actionLabel(item)}</span>
                 </p>
                 <div className="mt-1 flex flex-wrap items-center gap-1.5">
-                  <span className="flex items-center gap-1 rounded-md bg-surface px-1.5 py-0.5 text-[9px] font-normal tabular-nums text-muted">
+                  <span className="flex items-center gap-1 rounded-md bg-surface px-1.5 py-0.5 text-[11px] font-normal tabular-nums text-muted">
                     <Clock size={8} />
                     {formatTimestamp(item.timestamp)}
                   </span>
-                  <span className={cn('rounded-md px-1.5 py-0.5 text-[9px] font-normal', v.chip)}>
+                  <span className={cn('rounded-md px-1.5 py-0.5 text-[11px] font-normal', v.chip)}>
                     {v.label}
                   </span>
                 </div>

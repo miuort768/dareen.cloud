@@ -155,7 +155,7 @@ export const TodayTimeline = ({ items, compact = false }: TodayTimelineProps) =>
                         {compact && (
                           <span
                             className={cn(
-                              'inline-flex shrink-0 items-center gap-1 rounded-full px-1.5 py-0.5 text-[9px] font-medium',
+                              'inline-flex shrink-0 items-center gap-1 rounded-full px-1.5 py-0.5 text-[11px] font-medium',
                               meta.chip,
                             )}
                           >
@@ -178,7 +178,7 @@ export const TodayTimeline = ({ items, compact = false }: TodayTimelineProps) =>
                       >
                         {item.hour}
                       </span>
-                      <span className="text-[9px] font-normal text-muted">
+                      <span className="text-[11px] font-normal text-muted">
                         {periodLabel(item.period)}
                       </span>
                     </div>

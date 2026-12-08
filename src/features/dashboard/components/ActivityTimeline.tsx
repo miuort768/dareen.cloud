@@ -134,7 +134,7 @@ export const ActivityTimeline = ({ sessions, tasks, showHeader = true }: Activit
                 </div>
                 <Badge
                   variant="outline"
-                  className={cn('h-5 shrink-0 rounded-md border px-2 text-[9px]', v.badge)}
+                  className={cn('h-5 shrink-0 rounded-md border px-2 text-[11px]', v.badge)}
                 >
                   {item.badge}
                 </Badge>

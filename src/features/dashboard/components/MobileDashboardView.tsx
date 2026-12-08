@@ -312,7 +312,7 @@ export const MobileDashboardView = ({
                       visual={
                         <div className="flex flex-col items-center justify-center gap-1 text-primary">
                           <BookOpen size={26} strokeWidth={1.8} />
-                          <span className="line-clamp-1 text-[9px] font-medium text-main">
+                          <span className="line-clamp-1 text-[11px] font-medium text-main">
                             {s.studentName}
                           </span>
                         </div>
