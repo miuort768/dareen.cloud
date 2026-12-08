@@ -87,12 +87,12 @@ export const NextSessionHero = ({ timeline, framed = true }: NextSessionHeroProp
               {nextSession?.studentName || ''}
             </p>
             {nextSession?.studentGrade && (
-              <p className="text-[10px] font-normal text-on-primary opacity-65">
+              <p className="text-[11px] font-normal text-on-primary opacity-65">
                 الصف: {nextSession.studentGrade}
               </p>
             )}
             {nextSession?.curriculum && (
-              <p className="truncate text-[10px] font-normal text-on-primary opacity-65">
+              <p className="truncate text-[11px] font-normal text-on-primary opacity-65">
                 {nextSession.curriculum}
               </p>
             )}
@@ -112,7 +112,7 @@ export const NextSessionHero = ({ timeline, framed = true }: NextSessionHeroProp
             {nextSession?.time || ''}
           </span>
           {isNow && (
-            <span className="rounded-lg bg-white/20 px-2.5 py-1 text-[10px] font-medium text-on-primary">
+            <span className="rounded-lg bg-white/20 px-2.5 py-1 text-[11px] font-medium text-on-primary">
               جارية الآن
             </span>
           )}

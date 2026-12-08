@@ -61,7 +61,7 @@ export const ChildSwitcher = ({ children: kids, selectedId, onSelect }: ChildSwi
               {child.grade && (
                 <span
                   className={cn(
-                    'block max-w-32 truncate text-[10px] font-semibold',
+                    'block max-w-32 truncate text-[11px] font-semibold',
                     active ? 'text-on-primary/80' : 'text-muted',
                   )}
                 >

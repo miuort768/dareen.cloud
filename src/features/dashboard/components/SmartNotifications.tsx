@@ -111,7 +111,7 @@ export const SmartNotifications = ({
           urgencyLabel ? (
             <span
               className={cn(
-                'rounded-full px-2 py-0.5 text-[10px] font-medium',
+                'rounded-full px-2 py-0.5 text-[11px] font-medium',
                 expired.length > 0
                   ? 'border border-error-soft bg-error-soft text-error-strong'
                   : 'border border-warning-soft bg-warning-soft text-warning-strong',

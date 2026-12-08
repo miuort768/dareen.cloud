@@ -162,7 +162,7 @@ export const ExecutiveDashboard = memo(function ExecutiveDashboard({
             <div className="mt-4">
               <div className="mb-2.5 flex items-center justify-between">
                 <span className="text-xs font-semibold text-main">حالات تتطلب انتباهك</span>
-                <span className="text-[10px] text-muted">إجراءات سريعة فورية</span>
+                <span className="text-[11px] text-muted">إجراءات سريعة فورية</span>
               </div>
               <AttentionTiles stats={stats} />
             </div>

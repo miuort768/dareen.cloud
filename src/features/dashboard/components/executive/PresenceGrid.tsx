@@ -74,7 +74,7 @@ export const PresenceGrid = memo(function PresenceGrid({
           </div>
           <div>
             <h3 className="text-xs font-semibold text-main">المتصلون بالمنصة الآن</h3>
-            <p className="text-[10px] text-muted">حضور تفاعلي لحظي لجميع المستخدمين</p>
+            <p className="text-[11px] text-muted">حضور تفاعلي لحظي لجميع المستخدمين</p>
           </div>
         </div>
         <div className="border-success/30 flex items-center gap-2 rounded-full border bg-success-soft px-3 py-1 shadow-soft">
@@ -116,7 +116,7 @@ export const PresenceGrid = memo(function PresenceGrid({
               </span>
               <div className="text-center">
                 <span className="block text-xs font-semibold text-main">{tile.label}</span>
-                <span className="block text-[10px] text-muted">{tile.sublabel}</span>
+                <span className="block text-[11px] text-muted">{tile.sublabel}</span>
               </div>
             </div>
           )

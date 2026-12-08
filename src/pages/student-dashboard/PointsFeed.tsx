@@ -96,7 +96,7 @@ export const PointsFeed = ({ pointLogs, recentSessions }: PointsFeedProps) => {
                 </span>
                 <div className="min-w-0">
                   <p className="truncate text-xs font-bold text-main">{item.title}</p>
-                  <div className="flex items-center gap-1.5 text-[10px] text-muted">
+                  <div className="flex items-center gap-1.5 text-[11px] text-muted">
                     {item.meta && <span>{item.meta}</span>}
                     {item.detail && (
                       <>

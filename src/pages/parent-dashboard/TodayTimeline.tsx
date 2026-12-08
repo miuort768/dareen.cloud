@@ -66,7 +66,7 @@ const Detail = ({
       <Icon size={12} />
     </span>
     <div className="min-w-0">
-      <p className={cn('text-[10px] font-medium', labelClass)}>{label}</p>
+      <p className={cn('text-[11px] font-medium', labelClass)}>{label}</p>
       <p className="text-[11px] font-normal leading-relaxed text-main">{value}</p>
     </div>
   </div>
@@ -88,14 +88,14 @@ export const TodayTimeline = ({ items, compact = false }: TodayTimelineProps) =>
           <h3 className={cn('font-medium text-main', compact ? 'text-xs' : 'text-sm')}>
             حصص اليوم
           </h3>
-          <p className={cn('font-normal text-muted', compact ? 'text-[10px]' : 'text-[11px]')}>
+          <p className={cn('font-normal text-muted', compact ? 'text-[11px]' : 'text-[11px]')}>
             متابعة جلسات أبنائك لهذا اليوم
           </p>
         </div>
         <span
           className={cn(
             'shrink-0 rounded-full bg-primary-soft font-medium tabular-nums text-primary',
-            compact ? 'px-2 py-0.5 text-[10px]' : 'px-2.5 py-1 text-[11px]',
+            compact ? 'px-2 py-0.5 text-[11px]' : 'px-2.5 py-1 text-[11px]',
           )}
         >
           {items.length} {items.length === 1 ? 'حصة' : 'حصص'}
@@ -187,7 +187,7 @@ export const TodayTimeline = ({ items, compact = false }: TodayTimelineProps) =>
                   {!compact && (
                     <span
                       className={cn(
-                        'mt-2.5 inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-medium',
+                        'mt-2.5 inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-medium',
                         meta.chip,
                       )}
                     >

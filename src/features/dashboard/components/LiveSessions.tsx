@@ -182,7 +182,7 @@ export const LiveSessions = () => {
         }
         afterTitle={
           sessions.length > 0 ? (
-            <span className="inline-flex items-center gap-1 rounded-full bg-success-soft px-2 py-0.5 text-[10px] font-normal text-success-strong">
+            <span className="inline-flex items-center gap-1 rounded-full bg-success-soft px-2 py-0.5 text-[11px] font-normal text-success-strong">
               <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-success" />
               مباشر
             </span>
@@ -211,7 +211,7 @@ export const LiveSessions = () => {
           </div>
           <button
             onClick={() => refetch()}
-            className="flex items-center gap-1 rounded-lg px-2 py-1 text-[10px] font-normal text-error outline-none transition-colors hover:bg-error-soft focus-visible:ring-2 focus-visible:ring-focus"
+            className="flex items-center gap-1 rounded-lg px-2 py-1 text-[11px] font-normal text-error outline-none transition-colors hover:bg-error-soft focus-visible:ring-2 focus-visible:ring-focus"
           >
             <RefreshCcw size={11} /> إعادة
           </button>
@@ -292,7 +292,7 @@ export const LiveSessions = () => {
                       PROVIDER_DOT_COLORS[session.meetingProvider] || 'bg-muted',
                     )}
                   />
-                  <span className="text-[10px] font-normal text-muted">
+                  <span className="text-[11px] font-normal text-muted">
                     {PROVIDER_LABELS[session.meetingProvider] || session.meetingProvider}
                   </span>
                 </div>

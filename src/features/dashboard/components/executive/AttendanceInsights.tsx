@@ -55,7 +55,7 @@ const Card = ({
       >
         <Icon size={12} />
       </span>
-      <h4 className="text-[10px] font-medium leading-tight text-muted">{title}</h4>
+      <h4 className="text-[11px] font-medium leading-tight text-muted">{title}</h4>
     </div>
     <div className="flex-1 space-y-1">{children}</div>
   </div>
@@ -160,7 +160,7 @@ export const AttendanceInsights = memo(function AttendanceInsights() {
       </div>
 
       {!analytics.hasData ? (
-        <p className="rounded-2xl border border-dashed border-border bg-surface py-4 text-center text-[10px] font-normal text-dim">
+        <p className="rounded-2xl border border-dashed border-border bg-surface py-4 text-center text-[11px] font-normal text-dim">
           لا توجد بيانات حضور بعد
         </p>
       ) : (

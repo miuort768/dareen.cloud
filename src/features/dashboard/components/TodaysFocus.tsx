@@ -78,18 +78,18 @@ export const TodaysFocus = ({ todaySessions, tasks, lowBalanceCount }: TodaysFoc
             key={s.id}
             className="flex items-center gap-2.5 rounded-xl border border-border bg-card p-2.5 transition-colors hover:bg-surface"
           >
-            <span className="w-[50px] shrink-0 rounded-lg bg-surface py-1.5 text-center text-[10px] font-medium tabular-nums leading-none text-main">
+            <span className="w-[50px] shrink-0 rounded-lg bg-surface py-1.5 text-center text-[11px] font-medium tabular-nums leading-none text-main">
               {s.time || '—'}
             </span>
             <div className="min-w-0 flex-1">
               <p className="truncate text-xs font-normal text-main">{s.studentName}</p>
               {s.subject && (
-                <p className="mt-0.5 truncate text-[10px] font-medium text-muted">{s.subject}</p>
+                <p className="mt-0.5 truncate text-[11px] font-medium text-muted">{s.subject}</p>
               )}
             </div>
             <span
               className={cn(
-                'shrink-0 rounded-lg px-2 py-1 text-[10px] font-medium leading-none',
+                'shrink-0 rounded-lg px-2 py-1 text-[11px] font-medium leading-none',
                 st.badge,
               )}
             >
@@ -111,7 +111,7 @@ export const TodaysFocus = ({ todaySessions, tasks, lowBalanceCount }: TodaysFoc
           <div className="min-w-0 flex-1">
             <p className="truncate text-xs font-normal text-main">{t.title}</p>
             {t.dueDate && (
-              <p className="mt-0.5 text-[10px] font-medium tabular-nums text-muted">{t.dueDate}</p>
+              <p className="mt-0.5 text-[11px] font-medium tabular-nums text-muted">{t.dueDate}</p>
             )}
           </div>
           <span
@@ -143,7 +143,7 @@ export const TodaysFocus = ({ todaySessions, tasks, lowBalanceCount }: TodaysFoc
           <Button
             variant="outline"
             size="sm"
-            className="h-8 w-full gap-1.5 rounded-xl text-[10px] font-normal"
+            className="h-8 w-full gap-1.5 rounded-xl text-[11px] font-normal"
           >
             <CalendarCheck size={11} />
             الجدول
@@ -157,7 +157,7 @@ export const TodaysFocus = ({ todaySessions, tasks, lowBalanceCount }: TodaysFoc
           <Button
             variant="outline"
             size="sm"
-            className="h-8 w-full gap-1.5 rounded-xl text-[10px] font-normal"
+            className="h-8 w-full gap-1.5 rounded-xl text-[11px] font-normal"
           >
             <ListTodo size={11} />
             المهام

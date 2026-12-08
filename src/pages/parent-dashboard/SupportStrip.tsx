@@ -22,7 +22,7 @@ export const SupportStrip = ({ adminPhone }: SupportStripProps) => {
         </span>
         <span className="min-w-0 flex-1 leading-tight">
           <span className="block truncate text-xs font-medium text-on-primary">سجل الدفعات</span>
-          <span className="block truncate text-[10px] font-normal text-on-primary opacity-80">
+          <span className="block truncate text-[11px] font-normal text-on-primary opacity-80">
             تتبّع مدفوعاتك
           </span>
         </span>

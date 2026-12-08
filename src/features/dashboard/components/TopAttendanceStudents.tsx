@@ -94,7 +94,7 @@ export const TopAttendanceStudents = ({ sessions, onStudentClick }: TopAttendanc
                   <span className="font-dash text-base font-medium tabular-nums text-main">
                     {stu.count}
                   </span>
-                  <span className="text-[10px] font-normal text-muted">حصة</span>
+                  <span className="text-[11px] font-normal text-muted">حصة</span>
                 </div>
               </div>
               <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-hover">

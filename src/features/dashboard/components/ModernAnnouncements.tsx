@@ -146,7 +146,7 @@ export const ModernAnnouncements = () => {
             <span className="truncate">{type.label}</span>
           </span>
           {announcements.length > 1 && (
-            <span className="shrink-0 rounded-md bg-primary-soft px-1.5 py-0.5 text-[10px] font-normal tabular-nums text-primary">
+            <span className="shrink-0 rounded-md bg-primary-soft px-1.5 py-0.5 text-[11px] font-normal tabular-nums text-primary">
               {currentIndex + 1} / {announcements.length}
             </span>
           )}
@@ -206,7 +206,7 @@ export const ModernAnnouncements = () => {
               <Badge
                 variant="outline"
                 className={cn(
-                  'h-5 shrink-0 rounded-lg border px-1.5 text-[10px] font-normal',
+                  'h-5 shrink-0 rounded-lg border px-1.5 text-[11px] font-normal',
                   type.badge,
                 )}
               >

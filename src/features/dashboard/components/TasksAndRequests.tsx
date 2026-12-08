@@ -21,7 +21,7 @@ export const TasksAndRequests = ({ tasks, limit = 5 }: TasksAndRequestsProps) =>
         title="المهام والطلبات"
         afterTitle={
           urgentCount > 0 ? (
-            <span className="rounded-md bg-error-soft px-1.5 py-0.5 text-[10px] font-normal text-error-strong">
+            <span className="rounded-md bg-error-soft px-1.5 py-0.5 text-[11px] font-normal text-error-strong">
               {urgentCount} عاجلة
             </span>
           ) : null
@@ -74,7 +74,7 @@ export const TasksAndRequests = ({ tasks, limit = 5 }: TasksAndRequestsProps) =>
                 <div className="mt-0.5 flex items-center gap-2">
                   <span className="text-[11px] font-medium text-muted">{task.dueDate}</span>
                   {task.priority === 'high' && (
-                    <Badge variant="destructive" className="text-[10px]">
+                    <Badge variant="destructive" className="text-[11px]">
                       عاجل
                     </Badge>
                   )}

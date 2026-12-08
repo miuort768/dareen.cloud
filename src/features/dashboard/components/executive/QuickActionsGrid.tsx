@@ -78,7 +78,7 @@ export const QuickActionsGrid = memo(function QuickActionsGrid() {
           </span>
           <h2 className="text-xs font-semibold text-main">الإجراءات السريعة</h2>
         </div>
-        <span className="text-[10px] text-muted">وصول مباشر للعمليات المتكررة</span>
+        <span className="text-[11px] text-muted">وصول مباشر للعمليات المتكررة</span>
       </div>
 
       <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-6">
@@ -106,7 +106,7 @@ export const QuickActionsGrid = memo(function QuickActionsGrid() {
                 <span className="block truncate text-xs font-semibold text-main transition-colors duration-normal group-hover:text-primary">
                   {action.label}
                 </span>
-                <span className="block truncate text-[10px] text-muted">{action.sublabel}</span>
+                <span className="block truncate text-[11px] text-muted">{action.sublabel}</span>
               </div>
             </button>
           )

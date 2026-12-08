@@ -47,7 +47,7 @@ export const TeacherSessionTimeline = ({
         title="الجدول الزمني"
         description="جدول الحصص اليومية"
         action={
-          <div className="flex shrink-0 items-center gap-1.5 rounded-lg bg-success-soft px-2.5 py-1 text-[10px] font-normal text-success-strong">
+          <div className="flex shrink-0 items-center gap-1.5 rounded-lg bg-success-soft px-2.5 py-1 text-[11px] font-normal text-success-strong">
             <div className="h-1.5 w-1.5 animate-pulse rounded-full bg-success" />
             مباشر
           </div>

@@ -26,7 +26,7 @@ const CustomTooltip = ({ active, payload, label }: TooltipProps<number, string>)
         <div key={i} className="flex items-center justify-between gap-4 py-0.5">
           <div className="flex items-center gap-2">
             <div className="h-2.5 w-2.5 rounded-md" style={{ backgroundColor: entry.color }} />
-            <span className="text-[10px] font-medium text-muted">{entry.name}</span>
+            <span className="text-[11px] font-medium text-muted">{entry.name}</span>
           </div>
           <span className="text-xs font-normal tabular-nums text-main">
             {Number(entry.value).toLocaleString()} {CURRENCY_SYMBOL}
@@ -67,19 +67,19 @@ export const FinanceOverview = React.memo(
               </div>
               <div>
                 <h3 className="text-sm font-medium text-main">نظرة مالية</h3>
-                <p className="text-[10px] text-muted">الإيرادات والمصروفات</p>
+                <p className="text-[11px] text-muted">الإيرادات والمصروفات</p>
               </div>
             </div>
             <div className="flex items-center gap-1.5">
               <div className="flex items-center gap-1 rounded-lg bg-success-soft px-2 py-0.5">
                 <TrendingUp size={9} className="text-success" />
-                <span className="text-[10px] font-normal tabular-nums text-success">
+                <span className="text-[11px] font-normal tabular-nums text-success">
                   {totalRevenue.toLocaleString()}
                 </span>
               </div>
               <div className="flex items-center gap-1 rounded-lg bg-warning-soft px-2 py-0.5">
                 <TrendingDown size={9} className="text-warning" />
-                <span className="text-[10px] font-normal tabular-nums text-warning">
+                <span className="text-[11px] font-normal tabular-nums text-warning">
                   {totalExpenses.toLocaleString()}
                 </span>
               </div>
@@ -173,14 +173,14 @@ export const FinanceOverview = React.memo(
                 className="h-2.5 w-2.5 rounded-md"
                 style={{ backgroundColor: chartColors.revenue }}
               />
-              <span className="text-[10px] font-normal text-muted">الإيرادات</span>
+              <span className="text-[11px] font-normal text-muted">الإيرادات</span>
             </div>
             <div className="flex items-center gap-1.5">
               <div
                 className="h-2.5 w-2.5 rounded-md"
                 style={{ backgroundColor: chartColors.expenses }}
               />
-              <span className="text-[10px] font-normal text-muted">المصروفات</span>
+              <span className="text-[11px] font-normal text-muted">المصروفات</span>
             </div>
             <div
               className={cn(
@@ -191,7 +191,7 @@ export const FinanceOverview = React.memo(
               <DollarSign size={9} className={totalProfit >= 0 ? 'text-success' : 'text-error'} />
               <span
                 className={cn(
-                  'text-[10px] font-normal tabular-nums',
+                  'text-[11px] font-normal tabular-nums',
                   totalProfit >= 0 ? 'text-success' : 'text-error',
                 )}
               >

@@ -153,10 +153,10 @@ export const TeacherHero = ({ name, stats, lowBalanceStudents }: TeacherHeroProp
                         format={(n) => `${Math.round(n)}`}
                         className="font-dash text-sm font-bold tabular-nums leading-none text-primary sm:text-base lg:text-lg"
                       />
-                      <span className="text-[10px] font-bold leading-none text-primary">%</span>
+                      <span className="text-[11px] font-bold leading-none text-primary">%</span>
                     </span>
                   </div>
-                  <span className="whitespace-nowrap text-[10px] font-medium text-muted">
+                  <span className="whitespace-nowrap text-[11px] font-medium text-muted">
                     {showRing ? 'إنجاز الشهر' : 'لا حصص'}
                   </span>
                 </div>
@@ -210,7 +210,7 @@ export const TeacherHero = ({ name, stats, lowBalanceStudents }: TeacherHeroProp
                       />
                       <span className="text-micro font-medium text-muted">نقطة</span>
                     </span>
-                    <span className="rounded-full bg-accent-soft px-2 py-0.5 text-[10px] font-bold tabular-nums text-accent">
+                    <span className="rounded-full bg-accent-soft px-2 py-0.5 text-[11px] font-bold tabular-nums text-accent">
                       {xpProgress}%
                     </span>
                   </div>
@@ -257,9 +257,9 @@ export const TeacherHero = ({ name, stats, lowBalanceStudents }: TeacherHeroProp
                     format={(n) => Math.round(n).toLocaleString('ar-EG')}
                   />
                 </span>
-                <span className="text-[10px] font-semibold text-white/80">{CURRENCY_SYMBOL}</span>
+                <span className="text-[11px] font-semibold text-white/80">{CURRENCY_SYMBOL}</span>
               </div>
-              <p className="mt-1.5 text-[10px] font-medium leading-tight text-white/70">
+              <p className="mt-1.5 text-[11px] font-medium leading-tight text-white/70">
                 تقديري يُحسب بنهاية الشهر
               </p>
             </div>
@@ -278,11 +278,11 @@ export const TeacherHero = ({ name, stats, lowBalanceStudents }: TeacherHeroProp
                 <span className="font-dash text-2xl font-black tabular-nums leading-none text-main lg:text-3xl">
                   <CountUp value={stats.monthCompletedSessions || 0} />
                 </span>
-                <span className="text-[10px] font-semibold text-muted">
+                <span className="text-[11px] font-semibold text-muted">
                   / {stats.monthTotalSessions || 0}
                 </span>
               </div>
-              <p className="mt-1.5 text-[10px] font-semibold leading-tight text-success-strong">
+              <p className="mt-1.5 text-[11px] font-semibold leading-tight text-success-strong">
                 نسبة الإنجاز {percent}%
               </p>
             </div>
@@ -301,9 +301,9 @@ export const TeacherHero = ({ name, stats, lowBalanceStudents }: TeacherHeroProp
                 <span className="font-dash text-2xl font-black tabular-nums leading-none text-main lg:text-3xl">
                   {expiredCount}
                 </span>
-                <span className="text-[10px] font-semibold text-muted">طلاب</span>
+                <span className="text-[11px] font-semibold text-muted">طلاب</span>
               </div>
-              <p className="mt-1.5 text-[10px] font-semibold leading-tight text-error-strong">
+              <p className="mt-1.5 text-[11px] font-semibold leading-tight text-error-strong">
                 تحتاج لتجديد فوري
               </p>
             </div>
@@ -322,9 +322,9 @@ export const TeacherHero = ({ name, stats, lowBalanceStudents }: TeacherHeroProp
                 <span className="font-dash text-2xl font-black tabular-nums leading-none text-main lg:text-3xl">
                   {lowCount}
                 </span>
-                <span className="text-[10px] font-semibold text-muted">طلاب</span>
+                <span className="text-[11px] font-semibold text-muted">طلاب</span>
               </div>
-              <p className="mt-1.5 text-[10px] font-semibold leading-tight text-warning-strong">
+              <p className="mt-1.5 text-[11px] font-semibold leading-tight text-warning-strong">
                 متبقي حصتان أو أقل
               </p>
             </div>

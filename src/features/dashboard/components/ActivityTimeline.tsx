@@ -85,13 +85,13 @@ export const ActivityTimeline = ({ sessions, tasks, showHeader = true }: Activit
             </div>
             <div>
               <h3 className="text-sm font-medium text-main">سجل النشاطات</h3>
-              <p className="text-[10px] text-muted">آخر العمليات المسجلة</p>
+              <p className="text-[11px] text-muted">آخر العمليات المسجلة</p>
             </div>
           </div>
           {allItems.length > 0 && (
             <Badge
               variant="default"
-              className="h-5 rounded-lg border-border bg-info-soft px-2.5 text-[10px] text-info"
+              className="h-5 rounded-lg border-border bg-info-soft px-2.5 text-[11px] text-info"
             >
               {allItems.length} نشاط
             </Badge>
@@ -129,7 +129,7 @@ export const ActivityTimeline = ({ sessions, tasks, showHeader = true }: Activit
                   <h4 className="truncate text-[11px] font-normal text-main">{item.title}</h4>
                   <div className="mt-0.5 flex items-center gap-1.5">
                     <Clock size={9} className="shrink-0 text-muted dark:text-dim" />
-                    <span className="text-[10px] text-muted">{item.time}</span>
+                    <span className="text-[11px] text-muted">{item.time}</span>
                   </div>
                 </div>
                 <Badge

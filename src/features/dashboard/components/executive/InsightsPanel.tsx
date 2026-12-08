@@ -162,18 +162,18 @@ export const InsightsPanel = memo(function InsightsPanel({ stats }: { stats: Exe
           </div>
           <div>
             <h3 className="text-xs font-semibold text-main">الرؤى والتحليلات الذكية</h3>
-            <p className="text-[10px] text-muted">مؤشرات تشغيلية مستخرجة آلياً</p>
+            <p className="text-[11px] text-muted">مؤشرات تشغيلية مستخرجة آلياً</p>
           </div>
         </div>
         <div className="flex items-center gap-1.5">
           {positives > 0 && (
-            <span className="border-success/20 flex items-center gap-1 rounded-full border bg-success-soft px-2 py-0.5 text-[10px] font-semibold tabular-nums text-success shadow-soft">
+            <span className="border-success/20 flex items-center gap-1 rounded-full border bg-success-soft px-2 py-0.5 text-[11px] font-semibold tabular-nums text-success shadow-soft">
               <TrendingUp size={11} />
               {positives}
             </span>
           )}
           {negatives > 0 && (
-            <span className="border-error/20 flex items-center gap-1 rounded-full border bg-error-soft px-2 py-0.5 text-[10px] font-semibold tabular-nums text-error shadow-soft">
+            <span className="border-error/20 flex items-center gap-1 rounded-full border bg-error-soft px-2 py-0.5 text-[11px] font-semibold tabular-nums text-error shadow-soft">
               <TrendingDown size={11} />
               {negatives}
             </span>
@@ -188,7 +188,7 @@ export const InsightsPanel = memo(function InsightsPanel({ stats }: { stats: Exe
               <Sparkles size={16} className="text-dim" />
             </div>
             <p className="text-xs font-medium text-main">لا توجد تحليلات كافية بعد</p>
-            <p className="mt-0.5 text-[10px] text-muted">
+            <p className="mt-0.5 text-[11px] text-muted">
               ستظهر الرؤى التلقائية فور تزايد العمليات اليومية
             </p>
           </div>

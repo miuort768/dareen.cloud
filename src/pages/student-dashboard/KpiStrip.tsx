@@ -118,7 +118,7 @@ export const KpiStrip = ({ stats }: KpiStripProps) => {
                 <Icon size={18} strokeWidth={2} />
               </span>
               {card.bar !== undefined && (
-                <span className="border-border/60 hidden rounded-full border bg-surface px-2 py-0.5 text-[10px] font-semibold tabular-nums text-muted shadow-soft sm:block">
+                <span className="border-border/60 hidden rounded-full border bg-surface px-2 py-0.5 text-[11px] font-semibold tabular-nums text-muted shadow-soft sm:block">
                   {card.bar}%
                 </span>
               )}

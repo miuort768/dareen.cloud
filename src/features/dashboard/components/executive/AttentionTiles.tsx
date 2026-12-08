@@ -86,7 +86,7 @@ export const AttentionTiles = memo(function AttentionTiles({ stats }: { stats: E
               <span className="mt-1 block truncate text-xs font-medium text-main">
                 {tile.label}
               </span>
-              <span className="block truncate text-[10px] text-muted">{tile.hint}</span>
+              <span className="block truncate text-[11px] text-muted">{tile.hint}</span>
             </span>
             <ChevronLeft
               size={15}

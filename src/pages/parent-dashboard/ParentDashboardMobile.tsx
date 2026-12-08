@@ -400,7 +400,7 @@ export const ParentDashboardMobile = ({
                   )}
                 >
                   <Icon size={19} strokeWidth={1.9} />
-                  <span className="text-[10px] font-normal leading-none">{action.label}</span>
+                  <span className="text-[11px] font-normal leading-none">{action.label}</span>
                 </button>
               )
             })}

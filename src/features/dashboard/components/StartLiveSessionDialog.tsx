@@ -160,7 +160,7 @@ export const StartLiveSessionDialog = ({
 
             <div className="flex items-center gap-2 rounded-xl border border-border bg-background p-3 dark:border-border dark:bg-hover">
               <div className="min-w-0 flex-1">
-                <p className="mb-0.5 text-[10px] font-normal text-muted">رابط الحصة</p>
+                <p className="mb-0.5 text-[11px] font-normal text-muted">رابط الحصة</p>
                 <p
                   className="truncate text-[11px] font-medium text-primary dark:text-primary"
                   dir="ltr"
@@ -203,7 +203,7 @@ export const StartLiveSessionDialog = ({
                 </div>
                 <div>
                   <h3 className="text-base font-normal text-main">بدء حصة مباشرة</h3>
-                  <p className="mt-0.5 text-[10px] text-muted">
+                  <p className="mt-0.5 text-[11px] text-muted">
                     اختر الطالب ثم ضع الرابط ليصل له وولي أمره
                   </p>
                 </div>

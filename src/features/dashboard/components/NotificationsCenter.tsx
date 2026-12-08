@@ -145,7 +145,7 @@ export const NotificationsCenter = ({
             aria-selected={activeTab === 'smart'}
             onClick={() => setActiveTab('smart')}
             className={cn(
-              'flex min-h-9 items-center gap-1 rounded-md px-3 py-1.5 text-[10px] font-normal outline-none transition-colors focus-visible:ring-2 focus-visible:ring-focus',
+              'flex min-h-9 items-center gap-1 rounded-md px-3 py-1.5 text-[11px] font-normal outline-none transition-colors focus-visible:ring-2 focus-visible:ring-focus',
               activeTab === 'smart'
                 ? 'bg-primary text-on-primary dark:bg-primary dark:text-on-primary'
                 : 'text-muted hover:text-main dark:text-muted',
@@ -159,7 +159,7 @@ export const NotificationsCenter = ({
             aria-selected={activeTab === 'room'}
             onClick={() => setActiveTab('room')}
             className={cn(
-              'flex min-h-9 items-center gap-1 rounded-md px-3 py-1.5 text-[10px] font-normal outline-none transition-colors focus-visible:ring-2 focus-visible:ring-focus',
+              'flex min-h-9 items-center gap-1 rounded-md px-3 py-1.5 text-[11px] font-normal outline-none transition-colors focus-visible:ring-2 focus-visible:ring-focus',
               activeTab === 'room'
                 ? 'bg-primary text-on-primary dark:bg-primary dark:text-on-primary'
                 : 'text-muted hover:text-main dark:text-muted',
@@ -172,7 +172,7 @@ export const NotificationsCenter = ({
         {criticalCount > 0 && (
           <Badge
             variant="default"
-            className="h-5 rounded-lg border-border bg-error-soft px-2.5 text-[10px] text-error"
+            className="h-5 rounded-lg border-border bg-error-soft px-2.5 text-[11px] text-error"
           >
             {criticalCount} حرج
           </Badge>
@@ -213,7 +213,7 @@ export const NotificationsCenter = ({
                     <div className="flex items-center justify-between gap-2">
                       <h3 className="text-[11px] font-normal text-main">{alert.title}</h3>
                     </div>
-                    <p className="mt-0.5 line-clamp-1 text-[10px] text-muted">{alert.desc}</p>
+                    <p className="mt-0.5 line-clamp-1 text-[11px] text-muted">{alert.desc}</p>
                   </div>
                 </div>
               ))}
@@ -228,7 +228,7 @@ export const NotificationsCenter = ({
                   <h3 className="text-[11px] font-normal text-success">كل الأنظمة تعمل</h3>
                   <span className="shrink-0 text-[11px] text-muted dark:text-dim">الآن</span>
                 </div>
-                <p className="mt-0.5 text-[10px] text-muted">لا توجد مشاكل في النظام</p>
+                <p className="mt-0.5 text-[11px] text-muted">لا توجد مشاكل في النظام</p>
               </div>
             </div>
           )}
@@ -250,7 +250,7 @@ export const NotificationsCenter = ({
                     <div className="mb-1 flex items-center justify-between gap-2">
                       <h4 className="truncate text-[11px] font-normal text-main">{alert.title}</h4>
                     </div>
-                    <p className="line-clamp-1 text-[10px] text-muted">{alert.description}</p>
+                    <p className="line-clamp-1 text-[11px] text-muted">{alert.description}</p>
                     <div className="mt-2 flex gap-1.5">
                       {alert.actionLabel === 'واتساب' ? (
                         <Button
@@ -285,7 +285,7 @@ export const NotificationsCenter = ({
                   <h3 className="text-[11px] font-normal text-success">كل الأنظمة تعمل</h3>
                   <span className="shrink-0 text-[11px] text-muted dark:text-dim">الآن</span>
                 </div>
-                <p className="mt-0.5 text-[10px] text-muted">كافة الأنظمة تعمل بشكل طبيعي</p>
+                <p className="mt-0.5 text-[11px] text-muted">كافة الأنظمة تعمل بشكل طبيعي</p>
               </div>
             </div>
           )}

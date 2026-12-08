@@ -76,7 +76,7 @@ export const BusinessPulse = memo(function BusinessPulse({ pulse }: { pulse: Exe
         </div>
         <span
           className={cn(
-            'inline-flex shrink-0 items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[10px] font-medium shadow-soft',
+            'inline-flex shrink-0 items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[11px] font-medium shadow-soft',
             PULSE_BADGE[pulse.status] || 'border-border bg-surface text-muted',
           )}
         >
@@ -115,12 +115,12 @@ export const BusinessPulse = memo(function BusinessPulse({ pulse }: { pulse: Exe
           >
             {score}
           </span>
-          <span className="mt-1 text-[10px] font-medium text-muted">من 100</span>
+          <span className="mt-1 text-[11px] font-medium text-muted">من 100</span>
         </div>
       </div>
 
       {/* Scale */}
-      <div className="relative z-10 mx-auto flex w-full max-w-[210px] justify-between px-2 text-[10px] font-medium text-dim">
+      <div className="relative z-10 mx-auto flex w-full max-w-[210px] justify-between px-2 text-[11px] font-medium text-dim">
         <span>0</span>
         <span>100</span>
       </div>

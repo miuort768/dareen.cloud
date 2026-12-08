@@ -67,7 +67,7 @@ const Detail = ({
       <Icon size={12} />
     </span>
     <div className="min-w-0">
-      <p className={cn('text-[10px] font-bold', labelClass)}>{label}</p>
+      <p className={cn('text-[11px] font-bold', labelClass)}>{label}</p>
       <p className="text-xs font-semibold leading-relaxed text-main">{value}</p>
     </div>
   </div>

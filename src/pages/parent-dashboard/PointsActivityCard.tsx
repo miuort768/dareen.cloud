@@ -80,7 +80,7 @@ export const PointsActivityCard = ({
             value={points}
             className="block font-dash text-xl font-black tabular-nums text-primary"
           />
-          <span className="text-[10px] font-semibold text-muted">نقطة</span>
+          <span className="text-[11px] font-semibold text-muted">نقطة</span>
         </div>
       </div>
 
@@ -108,7 +108,7 @@ export const PointsActivityCard = ({
                     </span>
                     <div className="min-w-0">
                       <p className="truncate text-xs font-bold text-main">{item.title}</p>
-                      {item.meta && <p className="truncate text-[10px] text-muted">{item.meta}</p>}
+                      {item.meta && <p className="truncate text-[11px] text-muted">{item.meta}</p>}
                     </div>
                   </div>
 

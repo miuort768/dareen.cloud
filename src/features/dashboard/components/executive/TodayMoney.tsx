@@ -36,7 +36,7 @@ const MoneyStat = memo(function MoneyStat({
           </span>
           <div>
             <p className="text-xs font-semibold text-main">{label}</p>
-            <p className="text-[10px] text-muted">{sublabel}</p>
+            <p className="text-[11px] text-muted">{sublabel}</p>
           </div>
         </div>
       </div>
@@ -44,7 +44,7 @@ const MoneyStat = memo(function MoneyStat({
         <span className="font-dash text-2xl font-bold tabular-nums leading-none tracking-tight text-main md:text-3xl">
           {(value ?? 0).toLocaleString('en-US')}
         </span>
-        <span className="border-border/80 inline-flex items-center rounded-md border bg-surface px-1.5 py-0.5 text-[10px] font-semibold text-dim shadow-soft">
+        <span className="border-border/80 inline-flex items-center rounded-md border bg-surface px-1.5 py-0.5 text-[11px] font-semibold text-dim shadow-soft">
           {CURRENCY_SYMBOL}
         </span>
       </div>

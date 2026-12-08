@@ -88,7 +88,7 @@ export const OpsMetrics = memo(function OpsMetrics({ stats }: { stats: Executive
           </span>
           <h2 className="text-xs font-semibold text-main">مؤشرات الكفاءة التشغيلية</h2>
         </div>
-        <span className="text-[10px] text-muted">تحديث مباشر على مدار الساعة</span>
+        <span className="text-[11px] text-muted">تحديث مباشر على مدار الساعة</span>
       </div>
 
       <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-6">
@@ -122,7 +122,7 @@ export const OpsMetrics = memo(function OpsMetrics({ stats }: { stats: Executive
                 <span className="mt-1.5 block truncate text-xs font-semibold text-main">
                   {m.label}
                 </span>
-                <span className="block truncate text-[10px] text-muted">{m.sublabel}</span>
+                <span className="block truncate text-[11px] text-muted">{m.sublabel}</span>
               </div>
             </div>
           )

@@ -39,11 +39,11 @@ export const UpcomingTimeline = memo(function UpcomingTimeline({
           </div>
           <div>
             <h3 className="text-xs font-semibold text-main">الجلسات القادمة اليوم</h3>
-            <p className="text-[10px] text-muted">الجدول الزمني للحصص المرتقبة</p>
+            <p className="text-[11px] text-muted">الجدول الزمني للحصص المرتقبة</p>
           </div>
         </div>
         {sorted.length > 0 && (
-          <span className="border-info/20 rounded-full border bg-info-soft px-2.5 py-0.5 text-[10px] font-semibold tabular-nums text-info shadow-soft">
+          <span className="border-info/20 rounded-full border bg-info-soft px-2.5 py-0.5 text-[11px] font-semibold tabular-nums text-info shadow-soft">
             {sorted.length} جلسة
           </span>
         )}
@@ -56,7 +56,7 @@ export const UpcomingTimeline = memo(function UpcomingTimeline({
               <Calendar size={16} className="text-success" />
             </div>
             <p className="text-xs font-medium text-main">لا توجد جلسات قادمة اليوم</p>
-            <p className="mt-0.5 text-[10px] text-muted">كافة حصص اليوم تم إنجازها بنجاح</p>
+            <p className="mt-0.5 text-[11px] text-muted">كافة حصص اليوم تم إنجازها بنجاح</p>
           </div>
         )}
         {sorted.map((session, idx) => {
@@ -95,7 +95,7 @@ export const UpcomingTimeline = memo(function UpcomingTimeline({
                   </p>
                 </div>
 
-                <span className="border-border/60 shrink-0 rounded-lg border bg-surface px-2 py-1 text-[10px] font-semibold tabular-nums text-dim shadow-soft">
+                <span className="border-border/60 shrink-0 rounded-lg border bg-surface px-2 py-1 text-[11px] font-semibold tabular-nums text-dim shadow-soft">
                   {session.minutesUntil < 60
                     ? `خلال ${session.minutesUntil} د`
                     : `بعد ${Math.round(session.minutesUntil / 60)} س`}

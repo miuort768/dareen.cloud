@@ -81,11 +81,11 @@ export const ExecutiveAlerts = memo(function ExecutiveAlerts({ alerts }: { alert
           </div>
           <div>
             <h3 className="text-xs font-semibold text-main">تنبيهات النظام والمتابعة</h3>
-            <p className="text-[10px] text-muted">مراقبة فورية للأحداث العاجلة</p>
+            <p className="text-[11px] text-muted">مراقبة فورية للأحداث العاجلة</p>
           </div>
         </div>
         {counts.critical > 0 && (
-          <span className="border-error/30 flex items-center gap-1.5 rounded-full border bg-error-soft px-2.5 py-0.5 text-[10px] font-semibold text-error shadow-soft">
+          <span className="border-error/30 flex items-center gap-1.5 rounded-full border bg-error-soft px-2.5 py-0.5 text-[11px] font-semibold text-error shadow-soft">
             <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-error" />
             {counts.critical} حرج
           </span>
@@ -119,7 +119,7 @@ export const ExecutiveAlerts = memo(function ExecutiveAlerts({ alerts }: { alert
               <Info size={16} className="text-success" />
             </div>
             <p className="text-xs font-medium text-main">لا توجد تنبيهات حالية</p>
-            <p className="mt-0.5 text-[10px] text-muted">كافة الأنظمة والمؤشرات مستقرة وطبيعية</p>
+            <p className="mt-0.5 text-[11px] text-muted">كافة الأنظمة والمؤشرات مستقرة وطبيعية</p>
           </div>
         )}
         {filtered.map((alert, i) => {
@@ -137,7 +137,7 @@ export const ExecutiveAlerts = memo(function ExecutiveAlerts({ alerts }: { alert
               </div>
               <div className="min-w-0 flex-1">
                 <p className="text-xs font-medium leading-relaxed text-main">{alert.message}</p>
-                {alert.time && <p className="mt-0.5 text-[10px] text-muted">{alert.time}</p>}
+                {alert.time && <p className="mt-0.5 text-[11px] text-muted">{alert.time}</p>}
               </div>
               {actionTo ? (
                 <span className="flex shrink-0 items-center gap-0.5 text-[11px] font-semibold text-primary transition-transform group-hover:-translate-x-0.5">
@@ -146,7 +146,7 @@ export const ExecutiveAlerts = memo(function ExecutiveAlerts({ alerts }: { alert
                 </span>
               ) : (
                 alert.count && (
-                  <span className="shrink-0 rounded-md bg-surface px-1.5 py-0.5 text-[10px] font-semibold text-muted">
+                  <span className="shrink-0 rounded-md bg-surface px-1.5 py-0.5 text-[11px] font-semibold text-muted">
                     +{alert.count}
                   </span>
                 )

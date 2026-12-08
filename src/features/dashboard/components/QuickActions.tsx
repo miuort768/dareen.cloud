@@ -85,7 +85,7 @@ export const QuickActions = ({ showQuickLinks = true, withHeader = true }: Quick
               </div>
               <div className="min-w-0">
                 <span className="block truncate text-xs font-medium text-main">{action.title}</span>
-                <span className="hidden text-[10px] font-medium text-muted sm:line-clamp-1">
+                <span className="hidden text-[11px] font-medium text-muted sm:line-clamp-1">
                   {action.subtitle}
                 </span>
               </div>

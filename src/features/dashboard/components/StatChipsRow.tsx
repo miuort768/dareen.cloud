@@ -97,7 +97,7 @@ export const StatChipsRow = ({ stats }: { stats: DashboardStats }) => {
             <p className="font-dash text-lg font-medium tabular-nums leading-none tracking-tight text-main">
               {chip.value}
             </p>
-            <p className="mt-1 truncate text-[10px] font-normal text-muted">{chip.label}</p>
+            <p className="mt-1 truncate text-[11px] font-normal text-muted">{chip.label}</p>
           </Link>
         )
       })}

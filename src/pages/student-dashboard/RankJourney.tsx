@@ -116,7 +116,7 @@ export const RankJourney = ({ points, rank, nextRankName, pointsNeeded }: RankJo
               </div>
               <p
                 className={cn(
-                  'truncate text-[10px] font-bold',
+                  'truncate text-[11px] font-bold',
                   unlocked ? 'text-main' : 'text-muted',
                 )}
               >

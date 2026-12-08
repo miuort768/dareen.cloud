@@ -209,11 +209,11 @@ export const ActivityFeed = memo(function ActivityFeed({ items }: { items: Servi
           </div>
           <div>
             <h3 className="text-sm font-medium text-main">النشاطات</h3>
-            <p className="text-[10px] text-muted">سجل العمليات المباشر</p>
+            <p className="text-[11px] text-muted">سجل العمليات المباشر</p>
           </div>
         </div>
         {items.length > 0 && (
-          <span className="rounded-lg bg-primary-soft px-2 py-0.5 text-[10px] font-medium tabular-nums text-primary">
+          <span className="rounded-lg bg-primary-soft px-2 py-0.5 text-[11px] font-medium tabular-nums text-primary">
             {items.length}
           </span>
         )}
@@ -226,7 +226,7 @@ export const ActivityFeed = memo(function ActivityFeed({ items }: { items: Servi
               <History size={16} className="text-dim" />
             </div>
             <p className="text-xs font-normal text-muted">لا توجد نشاطات بعد</p>
-            <p className="mt-0.5 text-[10px] text-dim">ستظهر العمليات هنا فور حدوثها</p>
+            <p className="mt-0.5 text-[11px] text-dim">ستظهر العمليات هنا فور حدوثها</p>
           </div>
         )}
         {items.map((item, i) => {
