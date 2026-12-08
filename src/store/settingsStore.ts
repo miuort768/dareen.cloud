@@ -146,6 +146,7 @@ const applyThemeColor = (color: string) => {
     coffee: { primary: '120 113 108', deep: '41 37 36', mid: '168 162 158', light: '231 229 228' },
   }
   const c = colors[color] ?? colors.indigo!
+  const isDark = root.classList.contains('dark')
   root.style.setProperty('--color-primary', c.primary)
   root.style.setProperty('--color-primary-deep', c.deep)
   root.style.setProperty('--color-primary-mid', c.mid)
@@ -154,9 +155,9 @@ const applyThemeColor = (color: string) => {
   root.style.setProperty('--bg-primary-deep', `rgb(${c.deep})`)
   root.style.setProperty('--bg-primary-hover', `rgb(${c.mid})`)
   root.style.setProperty('--bg-primary-active', `rgb(${c.deep})`)
-  root.style.setProperty('--text-primary', `rgb(${c.primary})`)
-  root.style.setProperty('--border-primary', `rgb(${c.primary})`)
-  root.style.setProperty('--ring-focus', `rgb(${c.primary})`)
+  root.style.setProperty('--text-primary', `rgb(${isDark ? c.mid : c.primary})`)
+  root.style.setProperty('--border-primary', `rgb(${isDark ? c.mid : c.primary})`)
+  root.style.setProperty('--ring-focus', `rgb(${isDark ? c.mid : c.primary})`)
 }
 
 const updateSettingOnApi = async (key: string, value: string) => {
