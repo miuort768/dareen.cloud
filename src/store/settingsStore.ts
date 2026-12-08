@@ -150,6 +150,13 @@ const applyThemeColor = (color: string) => {
   root.style.setProperty('--color-primary-deep', c.deep)
   root.style.setProperty('--color-primary-mid', c.mid)
   root.style.setProperty('--color-primary-light', c.light)
+  root.style.setProperty('--bg-primary', `rgb(${c.primary})`)
+  root.style.setProperty('--bg-primary-deep', `rgb(${c.deep})`)
+  root.style.setProperty('--bg-primary-hover', `rgb(${c.mid})`)
+  root.style.setProperty('--bg-primary-active', `rgb(${c.deep})`)
+  root.style.setProperty('--text-primary', `rgb(${c.primary})`)
+  root.style.setProperty('--border-primary', `rgb(${c.primary})`)
+  root.style.setProperty('--ring-focus', `rgb(${c.primary})`)
 }
 
 const updateSettingOnApi = async (key: string, value: string) => {
