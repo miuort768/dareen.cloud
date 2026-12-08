@@ -65,7 +65,7 @@
 
   --text-main: #0f172a; /* Slate 900 */
   --text-muted: #64748b; /* Slate 500 */
-  --text-dim: #94a3b8; /* Slate 400 */
+  --text-dim: #66778e; /* WCAG AA 4.57:1 on white */
   --text-inverse: #ffffff;
 
   --chart-1: #2563eb;
@@ -93,12 +93,12 @@
   --text-success: #16a34a;
   --border-success: #16a34a;
 
-  --bg-warning: #d97706; /* Solid Amber */
-  --bg-warning-hover: #b45309;
-  --bg-warning-dark: #b45309;
+  --bg-warning: #b45309; /* Solid Amber - WCAG AA 5.02:1 with white */
+  --bg-warning-hover: #92400e;
+  --bg-warning-dark: #92400e;
   --bg-warning-soft: #fffbeb;
   --bg-warning-light: #fef3c7;
-  --text-warning: #d97706;
+  --text-warning: #b45309;
   --text-warning-dark: #b45309;
   --border-warning: #d97706;
 
@@ -184,7 +184,7 @@
 
   --text-main: #f8fafc;    /* Crisp bright contrast */
   --text-muted: #94a3b8;   /* Readable secondary */
-  --text-dim: #64748b;     /* Tertiary hint */
+  --text-dim: #7e8fa8;     /* Tertiary hint - WCAG AA 4.65:1 on card */
   --text-inverse: #070a12;
 
   --ring-focus: #3b82f6;
