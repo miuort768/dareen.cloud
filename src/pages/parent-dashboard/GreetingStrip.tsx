@@ -35,7 +35,7 @@ export const GreetingStrip = ({
   return (
     <section
       aria-label="ترحيب"
-      className="via-border/50 to-primary-soft/30 relative rounded-[30px] bg-gradient-to-br from-primary/20 p-1 shadow-elevation-1 transition-all duration-normal hover:shadow-elevation-2 sm:p-1.5"
+      className="via-border/50 to-primary-soft/30 relative rounded-[30px] bg-gradient-to-br from-primary/20 p-1 shadow-elevation-1 transition-colors duration-normal hover:shadow-elevation-2 sm:p-1.5"
     >
       <div className="border-border/80 relative overflow-hidden rounded-[26px] border bg-card">
         {/* خلفية ناعمة + هالات وإضاءة زخرفية */}
@@ -99,7 +99,7 @@ export const GreetingStrip = ({
 
             {/* حلقة الحضور الإجمالية */}
             <div
-              className="border-border/80 bg-surface/80 flex shrink-0 flex-col items-center gap-2 rounded-2xl border p-4 shadow-elevation-1 backdrop-blur-sm transition-all duration-normal hover:shadow-elevation-2 sm:p-5 lg:min-w-[150px]"
+              className="border-border/80 bg-surface/80 flex shrink-0 flex-col items-center gap-2 rounded-2xl border p-4 shadow-elevation-1 backdrop-blur-sm transition-colors duration-normal hover:shadow-elevation-2 sm:p-5 lg:min-w-[150px]"
               aria-label={`نسبة الحضور الإجمالية ${attendanceRate} بالمئة`}
             >
               <div className="relative flex items-center justify-center">

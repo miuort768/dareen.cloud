@@ -63,7 +63,7 @@ export const PointsFeed = ({ pointLogs, recentSessions }: PointsFeedProps) => {
   return (
     <section
       aria-label="آخر النشاطات"
-      className="border-border/80 rounded-[26px] border bg-card p-5 shadow-elevation-1 transition-all duration-normal hover:shadow-elevation-2 sm:p-6"
+      className="border-border/80 rounded-[26px] border bg-card p-5 shadow-elevation-1 transition-colors duration-normal hover:shadow-elevation-2 sm:p-6"
     >
       <div className="mb-4 flex items-center justify-between gap-2">
         <div className="flex items-center gap-2.5">

@@ -133,7 +133,7 @@ export const SmartNotifications = ({
           <div
             key={`alert-${i}`}
             className={cn(
-              'flex h-full items-start justify-between gap-3 rounded-2xl border p-3.5 transition-all duration-normal hover:shadow-elevation-1',
+              'flex h-full items-start justify-between gap-3 rounded-2xl border p-3.5 transition-colors duration-normal hover:shadow-elevation-1',
               alert.cardBg,
               alert.borderColor,
             )}

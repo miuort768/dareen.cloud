@@ -37,7 +37,7 @@ const Ring = ({ value, size = 68 }: { value: number; size?: number }) => {
           strokeLinecap="round"
           strokeDasharray={c}
           strokeDashoffset={c - (value / 100) * c}
-          className={`${tone} transition-all duration-1000 ease-out`}
+          className={`${tone} transition-colors duration-1000 ease-out`}
         />
       </svg>
       <div className="absolute inset-0 flex items-center justify-center">
@@ -60,7 +60,7 @@ export const ChildPanel = ({ child, stats }: ChildPanelProps) => {
   return (
     <section
       aria-label={`لوحة متابعة ${child.name}`}
-      className="border-border/80 overflow-hidden rounded-[26px] border bg-card shadow-elevation-1 transition-all duration-normal hover:shadow-elevation-2"
+      className="border-border/80 overflow-hidden rounded-[26px] border bg-card shadow-elevation-1 transition-colors duration-normal hover:shadow-elevation-2"
     >
       {/* Header — هوية الابن + حلقة الحضور + أرقام */}
       <div className="border-border/60 bg-surface/40 p-5.5 flex flex-wrap items-center justify-between gap-4 border-b sm:p-6">

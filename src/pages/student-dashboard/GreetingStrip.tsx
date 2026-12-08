@@ -43,7 +43,7 @@ export const GreetingStrip = ({
   return (
     <section
       aria-label="ترحيب"
-      className="via-border/50 to-primary-soft/30 relative rounded-[30px] bg-gradient-to-br from-primary/20 p-1 shadow-elevation-1 transition-all duration-normal hover:shadow-elevation-2 sm:p-1.5"
+      className="via-border/50 to-primary-soft/30 relative rounded-[30px] bg-gradient-to-br from-primary/20 p-1 shadow-elevation-1 transition-colors duration-normal hover:shadow-elevation-2 sm:p-1.5"
     >
       <div className="border-border/80 relative overflow-hidden rounded-[26px] border bg-card">
         {/* خلفية بلون الدور الناعم + حلقات وإضاءة زخرفية */}
@@ -96,7 +96,7 @@ export const GreetingStrip = ({
           {/* لقطة أرقام سطح المكتب — تملأ الفراغ في نهاية الهيرو */}
           {hasSnapshot && (
             <div className="hidden shrink-0 gap-3.5 lg:flex" aria-label="ملخص مسيرتك الدراسية">
-              <div className="border-border/80 bg-surface/80 p-4.5 group flex min-w-[130px] flex-col items-center gap-2.5 rounded-2xl border shadow-elevation-1 backdrop-blur-sm transition-all duration-normal hover:-translate-y-1 hover:bg-card hover:shadow-elevation-2">
+              <div className="border-border/80 bg-surface/80 p-4.5 group flex min-w-[130px] flex-col items-center gap-2.5 rounded-2xl border shadow-elevation-1 backdrop-blur-sm transition-colors duration-normal hover:-translate-y-1 hover:bg-card hover:shadow-elevation-2">
                 <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-success-soft text-success shadow-soft transition-transform duration-normal group-hover:scale-110">
                   <CheckCircle2 size={18} />
                 </span>
@@ -106,7 +106,7 @@ export const GreetingStrip = ({
                 <span className="text-xs font-medium text-muted">نسبة الحضور</span>
               </div>
 
-              <div className="border-border/80 bg-surface/80 p-4.5 group flex min-w-[130px] flex-col items-center gap-2.5 rounded-2xl border shadow-elevation-1 backdrop-blur-sm transition-all duration-normal hover:-translate-y-1 hover:bg-card hover:shadow-elevation-2">
+              <div className="border-border/80 bg-surface/80 p-4.5 group flex min-w-[130px] flex-col items-center gap-2.5 rounded-2xl border shadow-elevation-1 backdrop-blur-sm transition-colors duration-normal hover:-translate-y-1 hover:bg-card hover:shadow-elevation-2">
                 <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary-soft text-primary shadow-soft transition-transform duration-normal group-hover:scale-110">
                   <CalendarCheck size={18} />
                 </span>
@@ -117,7 +117,7 @@ export const GreetingStrip = ({
                 <span className="text-xs font-medium text-muted">حصص منفذة</span>
               </div>
 
-              <div className="border-border/80 bg-surface/80 p-4.5 group flex min-w-[130px] flex-col items-center gap-2.5 rounded-2xl border shadow-elevation-1 backdrop-blur-sm transition-all duration-normal hover:-translate-y-1 hover:bg-card hover:shadow-elevation-2">
+              <div className="border-border/80 bg-surface/80 p-4.5 group flex min-w-[130px] flex-col items-center gap-2.5 rounded-2xl border shadow-elevation-1 backdrop-blur-sm transition-colors duration-normal hover:-translate-y-1 hover:bg-card hover:shadow-elevation-2">
                 <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-info-soft text-info shadow-soft transition-transform duration-normal group-hover:scale-110">
                   <CalendarClock size={18} />
                 </span>

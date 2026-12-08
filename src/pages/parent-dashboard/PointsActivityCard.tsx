@@ -60,7 +60,7 @@ export const PointsActivityCard = ({
   return (
     <section
       aria-label="النقاط والنشاطات"
-      className="border-border/80 overflow-hidden rounded-[26px] border bg-card shadow-elevation-1 transition-all duration-normal hover:shadow-elevation-2"
+      className="border-border/80 overflow-hidden rounded-[26px] border bg-card shadow-elevation-1 transition-colors duration-normal hover:shadow-elevation-2"
     >
       {/* رتبة الأبناء */}
       <div className="border-border/70 bg-surface/50 flex items-center justify-between gap-3 border-b p-5">

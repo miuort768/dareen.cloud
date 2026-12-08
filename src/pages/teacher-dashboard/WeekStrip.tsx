@@ -37,7 +37,7 @@ export const WeekStrip = ({ counts, framed = true }: WeekStripProps) => {
     <section
       aria-label="حمل الأسبوع القادم"
       className={cn(
-        'flex h-full flex-col justify-between bg-card p-5 transition-all duration-slow sm:p-6',
+        'flex h-full flex-col justify-between bg-card p-5 transition-colors duration-slow sm:p-6',
         framed &&
           'border-border/80 rounded-[26px] border shadow-elevation-1 hover:shadow-elevation-2',
       )}
@@ -68,7 +68,7 @@ export const WeekStrip = ({ counts, framed = true }: WeekStripProps) => {
                 : `${day.label}: لا حصص`
             }
             className={cn(
-              'group flex flex-col items-center justify-between rounded-2xl border p-2.5 transition-all duration-normal hover:-translate-y-1',
+              'group flex flex-col items-center justify-between rounded-2xl border p-2.5 transition-colors duration-normal hover:-translate-y-1',
               day.isToday
                 ? 'bg-primary-soft/70 border-primary/50 shadow-elevation-1'
                 : 'border-border/70 bg-surface/60 hover:border-border hover:bg-surface',
@@ -89,7 +89,7 @@ export const WeekStrip = ({ counts, framed = true }: WeekStripProps) => {
               <div
                 style={{ height: `${day.barPct}%` }}
                 className={cn(
-                  'w-full max-w-[16px] rounded-t-lg transition-all duration-500',
+                  'w-full max-w-[16px] rounded-t-lg transition-colors duration-500',
                   day.count > 0
                     ? day.isToday
                       ? 'bg-gradient-to-t from-primary to-primary-hover shadow-elevation-1'

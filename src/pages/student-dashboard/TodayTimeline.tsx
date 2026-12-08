@@ -77,7 +77,7 @@ export const TodayTimeline = ({ items }: TodayTimelineProps) => {
   return (
     <section
       aria-label="حصص اليوم"
-      className="border-border/80 p-5.5 rounded-[26px] border bg-card shadow-elevation-1 transition-all duration-normal hover:shadow-elevation-2 md:p-6"
+      className="border-border/80 p-5.5 rounded-[26px] border bg-card shadow-elevation-1 transition-colors duration-normal hover:shadow-elevation-2 md:p-6"
     >
       <div className="mb-5 flex items-center justify-between gap-3">
         <div className="flex items-center gap-3">
@@ -109,7 +109,7 @@ export const TodayTimeline = ({ items }: TodayTimelineProps) => {
               <div
                 key={item.id || idx}
                 className={cn(
-                  'border-border/70 bg-surface/40 hover:bg-surface/80 relative rounded-2xl border p-4 transition-all duration-normal hover:-translate-y-0.5 hover:shadow-elevation-1',
+                  'border-border/70 bg-surface/40 hover:bg-surface/80 relative rounded-2xl border p-4 transition-colors duration-normal hover:-translate-y-0.5 hover:shadow-elevation-1',
                   'border-s-4',
                   meta.bar,
                 )}

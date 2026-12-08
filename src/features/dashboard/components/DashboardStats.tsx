@@ -136,7 +136,7 @@ const StatsCarousel = ({ cards }: { cards: StatCardData[] }) => {
               aria-label={c.title}
               onClick={() => go(i, i > index ? 1 : -1)}
               className={cn(
-                'h-2 rounded-full outline-none transition-all duration-300 focus-visible:ring-2 focus-visible:ring-focus',
+                'h-2 rounded-full outline-none transition-colors duration-300 focus-visible:ring-2 focus-visible:ring-focus',
                 i === index ? 'w-6 bg-primary' : 'w-2 bg-border hover:bg-muted',
               )}
             />

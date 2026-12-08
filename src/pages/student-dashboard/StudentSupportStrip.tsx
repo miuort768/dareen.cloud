@@ -12,7 +12,7 @@ export const StudentSupportStrip = () => {
     <div className="grid grid-cols-1 gap-3">
       <button
         onClick={() => navigate('/student-invoices')}
-        className="group flex min-h-14 items-center gap-3 rounded-2xl border border-border bg-surface pe-2.5 ps-3 text-start shadow-soft transition-all duration-normal hover:bg-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus active:scale-[0.97]"
+        className="group flex min-h-14 items-center gap-3 rounded-2xl border border-border bg-surface pe-2.5 ps-3 text-start shadow-soft transition-colors duration-normal hover:bg-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus active:scale-[0.97]"
         aria-label="فتح صفحة الفواتير"
       >
         <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary-soft text-primary">
@@ -20,7 +20,9 @@ export const StudentSupportStrip = () => {
         </span>
         <span className="min-w-0 flex-1 leading-tight">
           <span className="block truncate text-xs font-medium text-main">الفواتير</span>
-          <span className="block truncate text-micro font-normal text-muted">فواتيرك ومدفوعاتك</span>
+          <span className="block truncate text-micro font-normal text-muted">
+            فواتيرك ومدفوعاتك
+          </span>
         </span>
         <span
           aria-hidden
@@ -35,7 +37,7 @@ export const StudentSupportStrip = () => {
           href={whatsappHref}
           target="_blank"
           rel="noopener noreferrer"
-          className="group flex min-h-14 items-center gap-3 rounded-2xl border border-border bg-surface pe-2.5 ps-3 text-start shadow-soft transition-all duration-normal hover:bg-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus active:scale-[0.97]"
+          className="group flex min-h-14 items-center gap-3 rounded-2xl border border-border bg-surface pe-2.5 ps-3 text-start shadow-soft transition-colors duration-normal hover:bg-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus active:scale-[0.97]"
           aria-label="تواصل مع الدعم عبر واتساب"
         >
           <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-success-soft text-success-strong">
@@ -45,7 +47,9 @@ export const StudentSupportStrip = () => {
             <span className="block truncate text-xs font-medium text-main">
               تواصل مع الدعم الفني
             </span>
-            <span className="block truncate text-micro font-normal text-muted">متاح عبر واتساب</span>
+            <span className="block truncate text-micro font-normal text-muted">
+              متاح عبر واتساب
+            </span>
           </span>
           <span
             aria-hidden
@@ -61,7 +65,9 @@ export const StudentSupportStrip = () => {
           </div>
           <div className="min-w-0 flex-1 leading-tight">
             <span className="block truncate text-xs font-medium text-muted">الدعم غير متاح</span>
-            <span className="block truncate text-micro font-normal text-muted">لم تتم إضافة رقم</span>
+            <span className="block truncate text-micro font-normal text-muted">
+              لم تتم إضافة رقم
+            </span>
           </div>
         </div>
       )}

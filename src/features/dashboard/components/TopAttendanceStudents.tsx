@@ -99,7 +99,7 @@ export const TopAttendanceStudents = ({ sessions, onStudentClick }: TopAttendanc
               </div>
               <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-hover">
                 <div
-                  className="h-full rounded-full bg-gradient-to-r from-warning to-warning-hover transition-all duration-700"
+                  className="h-full rounded-full bg-gradient-to-r from-warning to-warning-hover transition-colors duration-700"
                   style={{ width: `${Math.max((stu.count / leaderCount) * 100, 8)}%` }}
                   aria-hidden="true"
                 />

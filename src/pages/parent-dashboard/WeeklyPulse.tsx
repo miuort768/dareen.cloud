@@ -11,7 +11,7 @@ export const WeeklyPulse = ({ stats }: WeeklyPulseProps) => {
   return (
     <section
       aria-label="نبض الأسبوع"
-      className="rounded-[24px] border border-border bg-card p-5 font-dash shadow-elevation-1 transition-all duration-normal hover:shadow-elevation-2 sm:p-6"
+      className="rounded-[24px] border border-border bg-card p-5 font-dash shadow-elevation-1 transition-colors duration-normal hover:shadow-elevation-2 sm:p-6"
     >
       <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
         {/* Featured KPI: Academic Progress */}
@@ -36,7 +36,7 @@ export const WeeklyPulse = ({ stats }: WeeklyPulseProps) => {
           </div>
           <div className="border-border/60 h-2 w-full overflow-hidden rounded-full border bg-surface">
             <div
-              className="h-full rounded-full bg-gradient-to-l from-primary to-primary-hover transition-all duration-700"
+              className="h-full rounded-full bg-gradient-to-l from-primary to-primary-hover transition-colors duration-700"
               style={{ width: `${Math.min(Math.max(stats.academicProgress, 0), 100)}%` }}
             />
           </div>
@@ -50,7 +50,7 @@ export const WeeklyPulse = ({ stats }: WeeklyPulseProps) => {
 
         {/* Secondary KPIs */}
         <div className="grid flex-1 grid-cols-2 gap-3 lg:gap-4">
-          <article className="border-success/25 bg-success-soft/40 group flex flex-col justify-between rounded-2xl border p-4 shadow-soft transition-all duration-normal hover:-translate-y-0.5 hover:shadow-elevation-1">
+          <article className="border-success/25 bg-success-soft/40 group flex flex-col justify-between rounded-2xl border p-4 shadow-soft transition-colors duration-normal hover:-translate-y-0.5 hover:shadow-elevation-1">
             <div className="mb-2 flex h-9 w-9 items-center justify-center rounded-xl bg-success text-on-success shadow-soft">
               <CheckCircle2 size={16} />
             </div>
@@ -64,7 +64,7 @@ export const WeeklyPulse = ({ stats }: WeeklyPulseProps) => {
             </div>
           </article>
 
-          <article className="border-border/80 bg-surface/50 group flex flex-col justify-between rounded-2xl border p-4 shadow-soft transition-all duration-normal hover:-translate-y-0.5 hover:border-border hover:bg-card hover:shadow-elevation-1">
+          <article className="border-border/80 bg-surface/50 group flex flex-col justify-between rounded-2xl border p-4 shadow-soft transition-colors duration-normal hover:-translate-y-0.5 hover:border-border hover:bg-card hover:shadow-elevation-1">
             <div className="mb-2 flex h-9 w-9 items-center justify-center rounded-xl border border-primary/20 bg-primary-soft text-primary shadow-soft">
               <ClipboardList size={16} />
             </div>

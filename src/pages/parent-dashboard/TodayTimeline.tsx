@@ -124,7 +124,7 @@ export const TodayTimeline = ({ items, compact = false }: TodayTimelineProps) =>
               <li key={item.id}>
                 <div
                   className={cn(
-                    'h-full border border-s-4 border-border bg-card shadow-soft transition-all duration-slow hover:-translate-y-0.5 hover:shadow-elevation-1',
+                    'h-full border border-s-4 border-border bg-card shadow-soft transition-colors duration-slow hover:-translate-y-0.5 hover:shadow-elevation-1',
                     compact ? 'rounded-2xl p-3.5' : 'rounded-2xl p-5',
                     meta.bar,
                     item.status === 'cancelled' && 'opacity-70',

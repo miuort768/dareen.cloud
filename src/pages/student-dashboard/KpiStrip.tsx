@@ -103,7 +103,7 @@ export const KpiStrip = ({ stats }: KpiStripProps) => {
           <article
             key={card.key}
             className={cn(
-              'border-border/80 bg-surface/40 group relative flex flex-col justify-between rounded-[22px] border p-4 shadow-soft transition-all duration-normal hover:-translate-y-0.5 hover:bg-card hover:shadow-elevation-1 sm:p-5',
+              'border-border/80 bg-surface/40 group relative flex flex-col justify-between rounded-[22px] border p-4 shadow-soft transition-colors duration-normal hover:-translate-y-0.5 hover:bg-card hover:shadow-elevation-1 sm:p-5',
               tone.border,
             )}
           >
@@ -156,7 +156,7 @@ export const KpiStrip = ({ stats }: KpiStripProps) => {
               >
                 <div
                   className={cn(
-                    'h-full rounded-full transition-all duration-1000 ease-out',
+                    'h-full rounded-full transition-colors duration-1000 ease-out',
                     tone.bar,
                   )}
                   style={{ width: `${Math.max(0, Math.min(100, card.bar))}%` }}

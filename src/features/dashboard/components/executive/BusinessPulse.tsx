@@ -56,7 +56,7 @@ export const BusinessPulse = memo(function BusinessPulse({ pulse }: { pulse: Exe
 
   return (
     <div
-      className="relative flex h-full flex-col overflow-hidden rounded-[24px] border border-border bg-card p-5 font-dash shadow-elevation-1 transition-all duration-normal hover:shadow-elevation-2"
+      className="relative flex h-full flex-col overflow-hidden rounded-[24px] border border-border bg-card p-5 font-dash shadow-elevation-1 transition-colors duration-normal hover:shadow-elevation-2"
       dir="rtl"
     >
       {/* Subtle ambient glow matching pulse tone */}

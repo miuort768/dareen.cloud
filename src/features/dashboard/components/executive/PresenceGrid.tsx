@@ -95,7 +95,7 @@ export const PresenceGrid = memo(function PresenceGrid({
           return (
             <div
               key={tile.role}
-              className="border-border/70 bg-surface/40 group flex flex-col items-center gap-2 rounded-2xl border p-4 transition-all duration-normal hover:-translate-y-0.5 hover:border-border hover:bg-card hover:shadow-soft"
+              className="border-border/70 bg-surface/40 group flex flex-col items-center gap-2 rounded-2xl border p-4 transition-colors duration-normal hover:-translate-y-0.5 hover:border-border hover:bg-card hover:shadow-soft"
             >
               <span
                 className={cn(

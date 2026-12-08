@@ -29,7 +29,7 @@ export const UpcomingTimeline = memo(function UpcomingTimeline({
 
   return (
     <div
-      className="flex h-full flex-col rounded-[24px] border border-border bg-card p-5 font-dash shadow-elevation-1 transition-all duration-normal hover:shadow-elevation-2"
+      className="flex h-full flex-col rounded-[24px] border border-border bg-card p-5 font-dash shadow-elevation-1 transition-colors duration-normal hover:shadow-elevation-2"
       dir="rtl"
     >
       <div className="mb-4 flex items-center justify-between gap-2">
@@ -73,7 +73,7 @@ export const UpcomingTimeline = memo(function UpcomingTimeline({
                 {!isLast && <div className="bg-border/80 w-px flex-1" />}
               </div>
 
-              <div className="border-border/70 bg-surface/40 hover:border-info/30 mb-2.5 flex min-w-0 flex-1 items-center gap-3 rounded-2xl border p-3 shadow-soft transition-all duration-normal hover:-translate-x-0.5 hover:bg-card hover:shadow-elevation-1">
+              <div className="border-border/70 bg-surface/40 hover:border-info/30 mb-2.5 flex min-w-0 flex-1 items-center gap-3 rounded-2xl border p-3 shadow-soft transition-colors duration-normal hover:-translate-x-0.5 hover:bg-card hover:shadow-elevation-1">
                 <span
                   className={cn(
                     'flex h-11 w-14 shrink-0 flex-col items-center justify-center rounded-xl text-xs font-semibold tabular-nums leading-none shadow-soft',

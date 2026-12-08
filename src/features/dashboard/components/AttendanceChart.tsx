@@ -59,7 +59,7 @@ export const AttendanceChart = ({ rate, label = 'نسبة الحضور' }: Atten
             strokeDashoffset={offset}
             strokeLinecap="round"
             transform={`rotate(-90 ${center} ${center})`}
-            className="transition-all duration-1000"
+            className="transition-colors duration-1000"
           />
           <text
             x={center}

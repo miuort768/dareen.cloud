@@ -129,7 +129,7 @@ export const StudentQuickBrief = ({
                 recentSessions.map((sess, idx) => (
                   <div
                     key={idx}
-                    className="group flex items-center justify-between rounded-2xl border-2 border-divider bg-card p-4 transition-all hover:border-border dark:border-primary/10 dark:bg-card dark:hover:border-primary/30"
+                    className="group flex items-center justify-between rounded-2xl border-2 border-divider bg-card p-4 transition-colors hover:border-border dark:border-primary/10 dark:bg-card dark:hover:border-primary/30"
                   >
                     <div className="min-w-0">
                       <p className="mb-1 text-micro font-medium uppercase text-muted">

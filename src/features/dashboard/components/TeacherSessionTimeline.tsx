@@ -77,7 +77,7 @@ export const TeacherSessionTimeline = ({
                   }
                 }}
                 className={cn(
-                  'group/card relative w-60 min-w-60 shrink-0 cursor-pointer snap-center rounded-xl border p-4 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus sm:w-[calc(50%-6px)] md:w-[calc(25%-9px)] md:min-w-0',
+                  'group/card relative w-60 min-w-60 shrink-0 cursor-pointer snap-center rounded-xl border p-4 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus sm:w-[calc(50%-6px)] md:w-[calc(25%-9px)] md:min-w-0',
                   isCompleted
                     ? 'border-success-soft bg-success-soft'
                     : isCancelled
@@ -103,7 +103,9 @@ export const TeacherSessionTimeline = ({
                   {isOngoing && <div className="h-2 w-2 animate-pulse rounded-full bg-primary" />}
                 </div>
 
-                <h4 className="mb-1 truncate text-xs font-normal text-main">{session.studentName}</h4>
+                <h4 className="mb-1 truncate text-xs font-normal text-main">
+                  {session.studentName}
+                </h4>
 
                 <div className="flex items-center gap-1.5">
                   <div
@@ -139,7 +141,7 @@ export const TeacherSessionTimeline = ({
             <button
               onClick={() => setCurrentPage((p) => Math.max(0, p - 1))}
               disabled={currentPage === 0}
-              className="pointer-events-auto z-10 flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-surface shadow-elevation-3 outline-none transition-all hover:bg-hover hover:shadow-elevation-4 focus-visible:ring-2 focus-visible:ring-focus disabled:cursor-not-allowed disabled:opacity-30"
+              className="pointer-events-auto z-10 flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-surface shadow-elevation-3 outline-none transition-colors hover:bg-hover hover:shadow-elevation-4 focus-visible:ring-2 focus-visible:ring-focus disabled:cursor-not-allowed disabled:opacity-30"
               aria-label="السابق"
             >
               <ChevronRight size={16} className="text-main" />
@@ -147,7 +149,7 @@ export const TeacherSessionTimeline = ({
             <button
               onClick={() => setCurrentPage((p) => Math.min(totalPages - 1, p + 1))}
               disabled={currentPage === totalPages - 1}
-              className="pointer-events-auto z-10 flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-surface shadow-elevation-3 outline-none transition-all hover:bg-hover hover:shadow-elevation-4 focus-visible:ring-2 focus-visible:ring-focus disabled:cursor-not-allowed disabled:opacity-30"
+              className="pointer-events-auto z-10 flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-surface shadow-elevation-3 outline-none transition-colors hover:bg-hover hover:shadow-elevation-4 focus-visible:ring-2 focus-visible:ring-focus disabled:cursor-not-allowed disabled:opacity-30"
               aria-label="التالي"
             >
               <ChevronLeft size={16} className="text-main" />
@@ -162,7 +164,7 @@ export const TeacherSessionTimeline = ({
                 key={i}
                 onClick={() => setCurrentPage(i)}
                 className={cn(
-                  'h-2 w-2 rounded-full outline-none transition-all focus-visible:ring-2 focus-visible:ring-focus',
+                  'h-2 w-2 rounded-full outline-none transition-colors focus-visible:ring-2 focus-visible:ring-focus',
                   i === currentPage ? 'w-6 bg-primary' : 'bg-hover',
                 )}
                 aria-label={`صفحة ${i + 1}`}

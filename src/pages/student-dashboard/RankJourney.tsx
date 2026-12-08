@@ -36,7 +36,7 @@ export const RankJourney = ({ points, rank, nextRankName, pointsNeeded }: RankJo
   return (
     <section
       aria-label="رحلة الرتب"
-      className="border-border/80 p-5.5 rounded-[26px] border bg-card shadow-elevation-1 transition-all duration-normal hover:shadow-elevation-2 sm:p-6"
+      className="border-border/80 p-5.5 rounded-[26px] border bg-card shadow-elevation-1 transition-colors duration-normal hover:shadow-elevation-2 sm:p-6"
     >
       <div className="mb-4 flex items-center justify-between gap-3">
         <div className="flex items-center gap-2.5">
@@ -100,7 +100,7 @@ export const RankJourney = ({ points, rank, nextRankName, pointsNeeded }: RankJo
             <div
               key={badge.label}
               className={cn(
-                'rounded-2xl p-2.5 text-center transition-all duration-slow',
+                'rounded-2xl p-2.5 text-center transition-colors duration-slow',
                 unlocked
                   ? `${badge.tile} border border-primary/20 shadow-elevation-1`
                   : 'bg-surface/50 opacity-50',

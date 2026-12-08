@@ -69,7 +69,7 @@ export const QuickActions = ({ showQuickLinks = true, withHeader = true }: Quick
               onClick={() => navigate(action.href)}
               aria-label={action.title}
               className={cn(
-                'group relative flex min-h-[58px] flex-col items-center justify-center gap-1.5 rounded-2xl border border-border bg-card p-2.5 text-center transition-all duration-normal',
+                'group relative flex min-h-[58px] flex-col items-center justify-center gap-1.5 rounded-2xl border border-border bg-card p-2.5 text-center transition-colors duration-normal',
                 'shadow-elevation-1 hover:-translate-y-0.5 hover:bg-surface hover:shadow-elevation-2',
                 action.borderTone,
                 'outline-none focus-visible:ring-2 focus-visible:ring-focus active:scale-[0.98]',

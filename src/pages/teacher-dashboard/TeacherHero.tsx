@@ -64,7 +64,7 @@ export const TeacherHero = ({ name, stats, lowBalanceStudents }: TeacherHeroProp
   return (
     <section
       aria-label="ترحيب وإنجازات"
-      className="via-border/50 to-primary-soft/30 relative rounded-[30px] bg-gradient-to-br from-primary/20 p-1 shadow-elevation-1 transition-all duration-normal hover:shadow-elevation-2 sm:p-1.5"
+      className="via-border/50 to-primary-soft/30 relative rounded-[30px] bg-gradient-to-br from-primary/20 p-1 shadow-elevation-1 transition-colors duration-normal hover:shadow-elevation-2 sm:p-1.5"
     >
       <div className="border-border/80 relative overflow-hidden rounded-[26px] border bg-card">
         <div
@@ -112,7 +112,7 @@ export const TeacherHero = ({ name, stats, lowBalanceStudents }: TeacherHeroProp
                 </div>
 
                 <div
-                  className="border-border/80 bg-surface/80 flex shrink-0 flex-col items-center gap-1 rounded-2xl border p-3 shadow-elevation-1 backdrop-blur-sm transition-all duration-normal hover:shadow-elevation-2 sm:p-3.5"
+                  className="border-border/80 bg-surface/80 flex shrink-0 flex-col items-center gap-1 rounded-2xl border p-3 shadow-elevation-1 backdrop-blur-sm transition-colors duration-normal hover:shadow-elevation-2 sm:p-3.5"
                   aria-label={`إنجاز حصص الشهر ${percent} بالمئة`}
                 >
                   <div className="relative flex items-center justify-center">
@@ -223,7 +223,7 @@ export const TeacherHero = ({ name, stats, lowBalanceStudents }: TeacherHeroProp
                     aria-label="تقدم الرتبة"
                   >
                     <div
-                      className="h-full rounded-full bg-gradient-to-l from-accent to-accent-hover transition-all duration-700"
+                      className="h-full rounded-full bg-gradient-to-l from-accent to-accent-hover transition-colors duration-700"
                       style={{ width: `${Math.max(xpProgress, 6)}%` }}
                     />
                   </div>
@@ -241,7 +241,7 @@ export const TeacherHero = ({ name, stats, lowBalanceStudents }: TeacherHeroProp
 
           <div className="grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-3.5">
             {/* صافي أرباح الشهر */}
-            <div className="group rounded-2xl bg-gradient-to-br from-primary via-primary-deep to-primary-hover p-3.5 shadow-elevation-2 shadow-primary/20 transition-all duration-normal hover:-translate-y-0.5 hover:shadow-elevation-3 lg:p-4">
+            <div className="group rounded-2xl bg-gradient-to-br from-primary via-primary-deep to-primary-hover p-3.5 shadow-elevation-2 shadow-primary/20 transition-colors duration-normal hover:-translate-y-0.5 hover:shadow-elevation-3 lg:p-4">
               <div className="mb-2 flex items-center justify-between gap-2">
                 <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-white/20 shadow-soft transition-transform duration-normal group-hover:scale-110">
                   <TrendingUp size={14} className="text-white" />
@@ -265,7 +265,7 @@ export const TeacherHero = ({ name, stats, lowBalanceStudents }: TeacherHeroProp
             </div>
 
             {/* الحصص المنفذة */}
-            <div className="border-success/25 bg-success-soft/50 group rounded-2xl border p-3.5 shadow-elevation-1 transition-all duration-normal hover:-translate-y-0.5 hover:shadow-elevation-2 lg:p-4">
+            <div className="border-success/25 bg-success-soft/50 group rounded-2xl border p-3.5 shadow-elevation-1 transition-colors duration-normal hover:-translate-y-0.5 hover:shadow-elevation-2 lg:p-4">
               <div className="mb-2 flex items-center justify-between gap-2">
                 <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-success text-on-success shadow-soft transition-transform duration-normal group-hover:scale-110">
                   <CheckCircle2 size={14} />
@@ -288,7 +288,7 @@ export const TeacherHero = ({ name, stats, lowBalanceStudents }: TeacherHeroProp
             </div>
 
             {/* اشتراكات منتهية */}
-            <div className="border-error/25 bg-error-soft/50 group rounded-2xl border p-3.5 shadow-elevation-1 transition-all duration-normal hover:-translate-y-0.5 hover:shadow-elevation-2 lg:p-4">
+            <div className="border-error/25 bg-error-soft/50 group rounded-2xl border p-3.5 shadow-elevation-1 transition-colors duration-normal hover:-translate-y-0.5 hover:shadow-elevation-2 lg:p-4">
               <div className="mb-2 flex items-center justify-between gap-2">
                 <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-error text-on-error shadow-soft transition-transform duration-normal group-hover:scale-110">
                   <AlertCircle size={14} />
@@ -309,7 +309,7 @@ export const TeacherHero = ({ name, stats, lowBalanceStudents }: TeacherHeroProp
             </div>
 
             {/* قاربت على الانتهاء */}
-            <div className="border-warning/25 bg-warning-soft/50 group rounded-2xl border p-3.5 shadow-elevation-1 transition-all duration-normal hover:-translate-y-0.5 hover:shadow-elevation-2 lg:p-4">
+            <div className="border-warning/25 bg-warning-soft/50 group rounded-2xl border p-3.5 shadow-elevation-1 transition-colors duration-normal hover:-translate-y-0.5 hover:shadow-elevation-2 lg:p-4">
               <div className="mb-2 flex items-center justify-between gap-2">
                 <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-warning text-on-warning shadow-soft transition-transform duration-normal group-hover:scale-110">
                   <Clock size={14} />

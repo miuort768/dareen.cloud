@@ -245,7 +245,7 @@ export const LiveSessions = () => {
           {sessions.map((session) => (
             <div
               key={session.id}
-              className="group overflow-hidden rounded-2xl border border-border bg-card transition-all hover:shadow-elevation-2 hover:shadow-primary/5 dark:border-primary/15 dark:hover:border-primary/25"
+              className="group overflow-hidden rounded-2xl border border-border bg-card transition-colors hover:shadow-elevation-2 hover:shadow-primary/5 dark:border-primary/15 dark:hover:border-primary/25"
             >
               {/* Live indicator bar */}
               <div className="h-0.5 bg-gradient-to-l from-success via-success to-transparent" />
@@ -303,7 +303,7 @@ export const LiveSessions = () => {
                     href={session.meetingUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex min-h-9 items-center gap-1.5 rounded-2xl bg-primary px-3.5 text-[11px] font-normal text-on-primary outline-none transition-all hover:bg-primary-hover focus-visible:ring-2 focus-visible:ring-focus active:scale-[0.97]"
+                    className="flex min-h-9 items-center gap-1.5 rounded-2xl bg-primary px-3.5 text-[11px] font-normal text-on-primary outline-none transition-colors hover:bg-primary-hover focus-visible:ring-2 focus-visible:ring-focus active:scale-[0.97]"
                   >
                     <ExternalLink size={12} />
                     انضم
@@ -311,7 +311,7 @@ export const LiveSessions = () => {
 
                   <button
                     onClick={() => copyLink(session.meetingUrl || '', session.id)}
-                    className="flex min-h-9 min-w-9 items-center justify-center rounded-2xl border border-border text-muted shadow-button outline-none transition-all duration-normal ease-out hover:border-primary/30 hover:bg-primary-soft hover:text-primary hover:shadow-button-hover focus-visible:ring-2 focus-visible:ring-focus active:scale-[0.985] active:shadow-button-pressed dark:border-primary/15 dark:hover:bg-primary/10"
+                    className="flex min-h-9 min-w-9 items-center justify-center rounded-2xl border border-border text-muted shadow-button outline-none transition-colors duration-normal ease-out hover:border-primary/30 hover:bg-primary-soft hover:text-primary hover:shadow-button-hover focus-visible:ring-2 focus-visible:ring-focus active:scale-[0.985] active:shadow-button-pressed dark:border-primary/15 dark:hover:bg-primary/10"
                     title="نسخ الرابط"
                     aria-label="نسخ رابط الحصة"
                   >
@@ -325,7 +325,7 @@ export const LiveSessions = () => {
                   {isTeacher && (
                     <button
                       onClick={() => openEditDialog(session)}
-                      className="flex min-h-9 min-w-9 items-center justify-center rounded-2xl border border-border text-muted shadow-button outline-none transition-all duration-normal ease-out hover:border-primary/30 hover:bg-primary-soft hover:text-primary hover:shadow-button-hover focus-visible:ring-2 focus-visible:ring-focus active:scale-[0.985] active:shadow-button-pressed dark:border-primary/15 dark:hover:bg-primary/10"
+                      className="flex min-h-9 min-w-9 items-center justify-center rounded-2xl border border-border text-muted shadow-button outline-none transition-colors duration-normal ease-out hover:border-primary/30 hover:bg-primary-soft hover:text-primary hover:shadow-button-hover focus-visible:ring-2 focus-visible:ring-focus active:scale-[0.985] active:shadow-button-pressed dark:border-primary/15 dark:hover:bg-primary/10"
                       title="تعديل الرابط"
                       aria-label="تعديل رابط الحصة"
                     >
@@ -336,7 +336,7 @@ export const LiveSessions = () => {
                   {isTeacher && (
                     <button
                       onClick={() => endSession(session.id)}
-                      className="flex min-h-9 min-w-9 items-center justify-center rounded-2xl border border-border text-error shadow-button outline-none transition-all duration-normal ease-out hover:border-error-soft hover:bg-error-soft hover:text-error hover:shadow-button-hover focus-visible:ring-2 focus-visible:ring-focus active:scale-[0.985] active:shadow-button-pressed dark:border-error-soft"
+                      className="flex min-h-9 min-w-9 items-center justify-center rounded-2xl border border-border text-error shadow-button outline-none transition-colors duration-normal ease-out hover:border-error-soft hover:bg-error-soft hover:text-error hover:shadow-button-hover focus-visible:ring-2 focus-visible:ring-focus active:scale-[0.985] active:shadow-button-pressed dark:border-error-soft"
                       title="إنهاء الحصة"
                       aria-label="إنهاء الحصة"
                     >
@@ -386,7 +386,7 @@ export const LiveSessions = () => {
                       key={p.value}
                       onClick={() => setEditProvider(p.value)}
                       className={cn(
-                        'flex-1 rounded-xl border-2 px-2 py-3 text-[11px] font-normal outline-none transition-all focus-visible:ring-2 focus-visible:ring-focus',
+                        'flex-1 rounded-xl border-2 px-2 py-3 text-[11px] font-normal outline-none transition-colors focus-visible:ring-2 focus-visible:ring-focus',
                         editProvider === p.value
                           ? 'border-primary bg-primary-soft text-primary dark:border-primary dark:bg-primary/10'
                           : 'border-border text-muted hover:border-primary/30 dark:border-primary/15',

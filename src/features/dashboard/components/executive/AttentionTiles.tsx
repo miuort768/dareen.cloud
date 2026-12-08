@@ -62,7 +62,7 @@ export const AttentionTiles = memo(function AttentionTiles({ stats }: { stats: E
             key={tile.id}
             to={tile.to}
             className={cn(
-              'group relative flex items-center gap-3 rounded-2xl border p-3.5 shadow-soft outline-none transition-all duration-normal hover:-translate-y-0.5 hover:shadow-elevation-1 focus-visible:ring-2 focus-visible:ring-focus active:scale-[0.98]',
+              'group relative flex items-center gap-3 rounded-2xl border p-3.5 shadow-soft outline-none transition-colors duration-normal hover:-translate-y-0.5 hover:shadow-elevation-1 focus-visible:ring-2 focus-visible:ring-focus active:scale-[0.98]',
               tile.container,
             )}
           >

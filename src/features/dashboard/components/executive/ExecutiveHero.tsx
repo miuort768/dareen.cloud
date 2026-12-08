@@ -55,7 +55,7 @@ export const ExecutiveHero = memo(function ExecutiveHero({
   return (
     <section
       aria-label="لوحة الترحيب القيادية"
-      className="group relative rounded-[32px] bg-gradient-to-br from-primary/30 via-primary-deep/20 to-accent/20 p-1 shadow-elevation-2 transition-all duration-normal hover:shadow-elevation-3"
+      className="via-primary-deep/20 to-accent/20 group relative rounded-[32px] bg-gradient-to-br from-primary/30 p-1 shadow-elevation-2 transition-colors duration-normal hover:shadow-elevation-3"
       dir="rtl"
     >
       <div className="relative overflow-hidden rounded-[28px] border border-white/20 bg-gradient-to-br from-primary via-primary-active to-primary-deep p-6 text-on-primary shadow-[inset_0_1px_1px_rgba(255,255,255,0.3)] sm:p-8 lg:p-9">
@@ -65,7 +65,7 @@ export const ExecutiveHero = memo(function ExecutiveHero({
           aria-hidden="true"
         />
         <div
-          className="pointer-events-none absolute -bottom-24 -end-24 h-72 w-72 rounded-full bg-accent/25 blur-3xl transition-opacity duration-slow group-hover:opacity-80 lg:h-96 lg:w-96"
+          className="bg-accent/25 pointer-events-none absolute -bottom-24 -end-24 h-72 w-72 rounded-full blur-3xl transition-opacity duration-slow group-hover:opacity-80 lg:h-96 lg:w-96"
           aria-hidden="true"
         />
         <div
@@ -124,7 +124,7 @@ export const ExecutiveHero = memo(function ExecutiveHero({
                   disabled={isFetching}
                   aria-label="تحديث البيانات لحظياً"
                   title="تحديث البيانات لحظياً"
-                  className="flex h-11 w-11 items-center justify-center rounded-2xl border border-white/25 bg-white/15 text-white shadow-soft outline-none backdrop-blur-md transition-all duration-normal hover:scale-105 hover:bg-white/25 focus-visible:ring-2 focus-visible:ring-focus active:scale-95 disabled:opacity-50"
+                  className="flex h-11 w-11 items-center justify-center rounded-2xl border border-white/25 bg-white/15 text-white shadow-soft outline-none backdrop-blur-md transition-colors duration-normal hover:scale-105 hover:bg-white/25 focus-visible:ring-2 focus-visible:ring-focus active:scale-95 disabled:opacity-50"
                 >
                   <RefreshCw size={17} className={isFetching ? 'animate-spin' : ''} />
                 </button>
@@ -135,7 +135,7 @@ export const ExecutiveHero = memo(function ExecutiveHero({
           {/* Quick Metrics Bar: 4 Interactive High-End Glass Cards */}
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:gap-4">
             {/* Revenue */}
-            <div className="group/metric relative overflow-hidden rounded-2xl border border-white/20 bg-white/10 p-4 shadow-[inset_0_1px_1px_rgba(255,255,255,0.2)] backdrop-blur-md transition-all duration-normal hover:-translate-y-1 hover:bg-white/15 hover:shadow-elevation-2 sm:p-5">
+            <div className="group/metric relative overflow-hidden rounded-2xl border border-white/20 bg-white/10 p-4 shadow-[inset_0_1px_1px_rgba(255,255,255,0.2)] backdrop-blur-md transition-colors duration-normal hover:-translate-y-1 hover:bg-white/15 hover:shadow-elevation-2 sm:p-5">
               <div className="flex items-center justify-between gap-2">
                 <span className="text-xs font-medium text-white/85">تحصيلات اليوم</span>
                 <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-white/20 text-white shadow-soft transition-transform duration-normal group-hover/metric:scale-110">
@@ -154,7 +154,7 @@ export const ExecutiveHero = memo(function ExecutiveHero({
             </div>
 
             {/* Attendance */}
-            <div className="group/metric relative overflow-hidden rounded-2xl border border-white/20 bg-white/10 p-4 shadow-[inset_0_1px_1px_rgba(255,255,255,0.2)] backdrop-blur-md transition-all duration-normal hover:-translate-y-1 hover:bg-white/15 hover:shadow-elevation-2 sm:p-5">
+            <div className="group/metric relative overflow-hidden rounded-2xl border border-white/20 bg-white/10 p-4 shadow-[inset_0_1px_1px_rgba(255,255,255,0.2)] backdrop-blur-md transition-colors duration-normal hover:-translate-y-1 hover:bg-white/15 hover:shadow-elevation-2 sm:p-5">
               <div className="flex items-center justify-between gap-2">
                 <span className="text-xs font-medium text-white/85">نسبة الحضور</span>
                 <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-white/20 text-white shadow-soft transition-transform duration-normal group-hover/metric:scale-110">
@@ -173,7 +173,7 @@ export const ExecutiveHero = memo(function ExecutiveHero({
             </div>
 
             {/* Active Sessions */}
-            <div className="group/metric relative overflow-hidden rounded-2xl border border-white/20 bg-white/10 p-4 shadow-[inset_0_1px_1px_rgba(255,255,255,0.2)] backdrop-blur-md transition-all duration-normal hover:-translate-y-1 hover:bg-white/15 hover:shadow-elevation-2 sm:p-5">
+            <div className="group/metric relative overflow-hidden rounded-2xl border border-white/20 bg-white/10 p-4 shadow-[inset_0_1px_1px_rgba(255,255,255,0.2)] backdrop-blur-md transition-colors duration-normal hover:-translate-y-1 hover:bg-white/15 hover:shadow-elevation-2 sm:p-5">
               <div className="flex items-center justify-between gap-2">
                 <span className="text-xs font-medium text-white/85">حصص جارية الآن</span>
                 <span className="relative flex h-8 w-8 items-center justify-center rounded-xl bg-white/20 text-white shadow-soft transition-transform duration-normal group-hover/metric:scale-110">
@@ -197,7 +197,7 @@ export const ExecutiveHero = memo(function ExecutiveHero({
             </div>
 
             {/* Academic Community */}
-            <div className="group/metric relative overflow-hidden rounded-2xl border border-white/20 bg-white/10 p-4 shadow-[inset_0_1px_1px_rgba(255,255,255,0.2)] backdrop-blur-md transition-all duration-normal hover:-translate-y-1 hover:bg-white/15 hover:shadow-elevation-2 sm:p-5">
+            <div className="group/metric relative overflow-hidden rounded-2xl border border-white/20 bg-white/10 p-4 shadow-[inset_0_1px_1px_rgba(255,255,255,0.2)] backdrop-blur-md transition-colors duration-normal hover:-translate-y-1 hover:bg-white/15 hover:shadow-elevation-2 sm:p-5">
               <div className="flex items-center justify-between gap-2">
                 <span className="text-xs font-medium text-white/85">المجتمع التعليمي</span>
                 <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-white/20 text-white shadow-soft transition-transform duration-normal group-hover/metric:scale-110">
@@ -221,7 +221,7 @@ export const ExecutiveHero = memo(function ExecutiveHero({
             <motion.div
               initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
-              className="flex items-center justify-between gap-3 rounded-2xl border border-error/40 bg-error/20 px-4 py-2.5 text-white backdrop-blur-md"
+              className="border-error/40 bg-error/20 flex items-center justify-between gap-3 rounded-2xl border px-4 py-2.5 text-white backdrop-blur-md"
             >
               <div className="flex items-center gap-2 text-xs font-medium">
                 <AlertTriangle size={15} className="shrink-0 text-white" />

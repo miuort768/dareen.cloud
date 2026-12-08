@@ -36,7 +36,7 @@ export const NextSessionRadar = ({ session }: NextSessionRadarProps) => {
   return (
     <section
       aria-label="الحصة القادمة"
-      className="border-border/80 p-5.5 group relative flex flex-col justify-between overflow-hidden rounded-[26px] border bg-card shadow-elevation-1 transition-all duration-normal hover:shadow-elevation-2 sm:p-6"
+      className="border-border/80 p-5.5 group relative flex flex-col justify-between overflow-hidden rounded-[26px] border bg-card shadow-elevation-1 transition-colors duration-normal hover:shadow-elevation-2 sm:p-6"
     >
       {/* Decorative accent top bar */}
       <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-primary via-primary-hover to-primary-deep" />
@@ -76,7 +76,7 @@ export const NextSessionRadar = ({ session }: NextSessionRadarProps) => {
 
       <button
         onClick={() => navigate('/schedule')}
-        className="group/btn mt-5 inline-flex min-h-12 w-full items-center justify-between rounded-2xl bg-primary px-4 text-start font-bold text-on-primary shadow-elevation-1 transition-all duration-normal hover:bg-primary-hover hover:shadow-elevation-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus active:scale-[0.98]"
+        className="group/btn mt-5 inline-flex min-h-12 w-full items-center justify-between rounded-2xl bg-primary px-4 text-start font-bold text-on-primary shadow-elevation-1 transition-colors duration-normal hover:bg-primary-hover hover:shadow-elevation-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus active:scale-[0.98]"
         aria-label="عرض تفاصيل الحصة القادمة في الجدول"
       >
         <div className="flex items-center gap-2.5">

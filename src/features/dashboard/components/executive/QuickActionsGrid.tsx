@@ -89,13 +89,13 @@ export const QuickActionsGrid = memo(function QuickActionsGrid() {
               key={action.label}
               onClick={() => navigate(action.path)}
               className={cn(
-                'border-border/70 bg-surface/50 group relative flex flex-col items-center justify-center gap-2 rounded-2xl border p-3.5 text-center outline-none transition-all duration-normal hover:-translate-y-0.5 hover:border-primary/40 hover:bg-card hover:shadow-elevation-1 focus-visible:ring-2 focus-visible:ring-focus active:scale-[0.97]',
+                'border-border/70 bg-surface/50 group relative flex flex-col items-center justify-center gap-2 rounded-2xl border p-3.5 text-center outline-none transition-colors duration-normal hover:-translate-y-0.5 hover:border-primary/40 hover:bg-card hover:shadow-elevation-1 focus-visible:ring-2 focus-visible:ring-focus active:scale-[0.97]',
               )}
               title={action.label}
             >
               <span
                 className={cn(
-                  'flex h-11 w-11 items-center justify-center rounded-xl shadow-soft transition-all duration-normal group-hover:scale-110 group-hover:shadow-elevation-1',
+                  'flex h-11 w-11 items-center justify-center rounded-xl shadow-soft transition-colors duration-normal group-hover:scale-110 group-hover:shadow-elevation-1',
                   action.iconStyle,
                   action.iconHover,
                 )}

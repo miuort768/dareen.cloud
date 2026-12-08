@@ -52,7 +52,7 @@ export const Dashboard = () => {
           <button
             type="button"
             onClick={() => window.history.back()}
-            className="inline-flex h-8 items-center justify-center rounded-lg border-2 border-primary/30 px-3.5 text-xs font-light text-primary transition-all duration-normal hover:border-primary/60 hover:bg-primary-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus active:scale-[0.98]"
+            className="inline-flex h-8 items-center justify-center rounded-lg border-2 border-primary/30 px-3.5 text-xs font-light text-primary transition-colors duration-normal hover:border-primary/60 hover:bg-primary-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus active:scale-[0.98]"
           >
             العودة
           </button>
@@ -137,7 +137,7 @@ export const Dashboard = () => {
             aria-hidden="true"
           />
           <div
-            className="pointer-events-none fixed -end-48 top-2/3 -z-10 h-96 w-96 rounded-full bg-accent/5 blur-3xl"
+            className="bg-accent/5 pointer-events-none fixed -end-48 top-2/3 -z-10 h-96 w-96 rounded-full blur-3xl"
             aria-hidden="true"
           />
           {device === 'mobile' ? (

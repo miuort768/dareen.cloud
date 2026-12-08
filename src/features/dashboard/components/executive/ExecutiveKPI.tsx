@@ -97,7 +97,7 @@ export const OpsMetrics = memo(function OpsMetrics({ stats }: { stats: Executive
           return (
             <div
               key={m.label}
-              className="border-border/70 bg-surface/40 group relative flex flex-col justify-between gap-3 rounded-2xl border p-3.5 transition-all duration-normal hover:-translate-y-0.5 hover:border-border hover:bg-surface hover:shadow-soft"
+              className="border-border/70 bg-surface/40 group relative flex flex-col justify-between gap-3 rounded-2xl border p-3.5 transition-colors duration-normal hover:-translate-y-0.5 hover:border-border hover:bg-surface hover:shadow-soft"
             >
               <div className="flex items-center justify-between">
                 <span

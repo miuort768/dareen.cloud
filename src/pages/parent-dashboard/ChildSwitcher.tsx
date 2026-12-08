@@ -34,7 +34,7 @@ export const ChildSwitcher = ({ children: kids, selectedId, onSelect }: ChildSwi
             aria-selected={active}
             onClick={() => onSelect(child.id)}
             className={cn(
-              'group inline-flex shrink-0 items-center gap-3 rounded-[20px] border px-4 py-2.5 transition-all duration-normal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus active:scale-[0.97]',
+              'group inline-flex shrink-0 items-center gap-3 rounded-[20px] border px-4 py-2.5 transition-colors duration-normal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus active:scale-[0.97]',
               active
                 ? 'border-primary bg-primary text-on-primary shadow-elevation-2'
                 : 'border-border/80 bg-card text-main shadow-elevation-1 hover:-translate-y-0.5 hover:border-primary/40 hover:bg-surface',

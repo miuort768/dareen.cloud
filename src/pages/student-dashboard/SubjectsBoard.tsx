@@ -46,7 +46,7 @@ export const SubjectsBoard = ({ subjects }: SubjectsBoardProps) => {
               to="/schedule"
               aria-label={`عرض مادة ${sub.subject} في الجدول الأسبوعي`}
               className={cn(
-                'border-border/80 p-5.5 group relative flex flex-col justify-between overflow-hidden rounded-[24px] border bg-card shadow-elevation-1 outline-none transition-all duration-normal hover:-translate-y-1 hover:border-primary/30 hover:shadow-elevation-2 focus-visible:ring-2 focus-visible:ring-focus',
+                'border-border/80 p-5.5 group relative flex flex-col justify-between overflow-hidden rounded-[24px] border bg-card shadow-elevation-1 outline-none transition-colors duration-normal hover:-translate-y-1 hover:border-primary/30 hover:shadow-elevation-2 focus-visible:ring-2 focus-visible:ring-focus',
                 sub.isFrozen && 'opacity-75',
               )}
             >

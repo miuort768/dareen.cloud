@@ -71,7 +71,7 @@ export const ExecutiveAlerts = memo(function ExecutiveAlerts({ alerts }: { alert
 
   return (
     <div
-      className="flex h-full flex-col rounded-[24px] border border-border bg-card p-5 font-dash shadow-elevation-1 transition-all duration-normal hover:shadow-elevation-2"
+      className="flex h-full flex-col rounded-[24px] border border-border bg-card p-5 font-dash shadow-elevation-1 transition-colors duration-normal hover:shadow-elevation-2"
       dir="rtl"
     >
       <div className="mb-4 flex items-center justify-between">
@@ -100,7 +100,7 @@ export const ExecutiveAlerts = memo(function ExecutiveAlerts({ alerts }: { alert
               key={key}
               onClick={() => setFilter(key)}
               className={cn(
-                'whitespace-nowrap rounded-lg px-2.5 py-1 text-[11px] font-medium outline-none transition-all duration-normal focus-visible:ring-2 focus-visible:ring-focus',
+                'whitespace-nowrap rounded-lg px-2.5 py-1 text-[11px] font-medium outline-none transition-colors duration-normal focus-visible:ring-2 focus-visible:ring-focus',
                 isActive
                   ? 'bg-primary text-on-primary shadow-soft'
                   : 'text-muted hover:bg-surface hover:text-main',
@@ -154,7 +154,7 @@ export const ExecutiveAlerts = memo(function ExecutiveAlerts({ alerts }: { alert
             </>
           )
           const rowClass = cn(
-            'group flex items-start gap-2.5 rounded-xl border p-3 shadow-soft transition-all duration-normal',
+            'group flex items-start gap-2.5 rounded-xl border p-3 shadow-soft transition-colors duration-normal',
             cfg.rowBg,
             actionTo && 'hover:-translate-y-0.5 hover:shadow-elevation-1',
           )

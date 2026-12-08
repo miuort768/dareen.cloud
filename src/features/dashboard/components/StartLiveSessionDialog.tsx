@@ -277,7 +277,7 @@ export const StartLiveSessionDialog = ({
                     key={p.value}
                     onClick={() => setProvider(p.value)}
                     className={cn(
-                      'flex-1 rounded-xl border-2 px-2 py-3 text-[11px] font-normal outline-none transition-all focus-visible:ring-2 focus-visible:ring-focus',
+                      'flex-1 rounded-xl border-2 px-2 py-3 text-[11px] font-normal outline-none transition-colors focus-visible:ring-2 focus-visible:ring-focus',
                       provider === p.value
                         ? 'border-primary bg-primary-soft text-primary dark:border-primary dark:bg-primary/10 dark:text-primary'
                         : 'border-border text-muted hover:border-primary/30 dark:border-border dark:text-muted',

@@ -224,7 +224,7 @@ export const ModernAnnouncements = () => {
       <div className="border-t border-border px-5 pb-1.5 pt-1.5">
         <div className="relative h-1.5 w-full overflow-hidden rounded-full bg-surface dark:bg-hover">
           <div
-            className="absolute start-0 top-0 h-full rounded-full bg-gradient-to-r from-primary via-primary-deep to-primary-hover transition-all duration-500"
+            className="absolute start-0 top-0 h-full rounded-full bg-gradient-to-r from-primary via-primary-deep to-primary-hover transition-colors duration-500"
             style={{ width: `${((currentIndex + 1) / announcements.length) * 100}%` }}
           />
         </div>

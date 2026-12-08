@@ -152,7 +152,7 @@ export const InsightsPanel = memo(function InsightsPanel({ stats }: { stats: Exe
 
   return (
     <div
-      className="flex h-full flex-col rounded-[24px] border border-border bg-card p-5 font-dash shadow-elevation-1 transition-all duration-normal hover:shadow-elevation-2"
+      className="flex h-full flex-col rounded-[24px] border border-border bg-card p-5 font-dash shadow-elevation-1 transition-colors duration-normal hover:shadow-elevation-2"
       dir="rtl"
     >
       <div className="mb-4 flex items-center justify-between">
@@ -200,7 +200,7 @@ export const InsightsPanel = memo(function InsightsPanel({ stats }: { stats: Exe
             <div
               key={`insight-${i}`}
               className={cn(
-                'border-border/70 bg-surface/40 group flex items-start gap-2.5 rounded-2xl border border-s-4 p-3 shadow-soft transition-all duration-normal hover:-translate-y-0.5 hover:border-border hover:bg-card hover:shadow-elevation-1',
+                'border-border/70 bg-surface/40 group flex items-start gap-2.5 rounded-2xl border border-s-4 p-3 shadow-soft transition-colors duration-normal hover:-translate-y-0.5 hover:border-border hover:bg-card hover:shadow-elevation-1',
                 cfg.accent,
               )}
             >
