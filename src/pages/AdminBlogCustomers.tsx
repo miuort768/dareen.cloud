@@ -207,10 +207,7 @@ export const AdminBlogCustomers = () => {
   )
 
   return (
-    <div
-      className="relative min-h-full overflow-x-hidden bg-gradient-to-b from-success-soft via-background to-background"
-      dir="rtl"
-    >
+    <div className="relative min-h-full overflow-x-hidden bg-background" dir="rtl">
       <div className="mx-auto max-w-page">
         {/* Header — unified PageHeader pattern */}
         <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="mb-4">

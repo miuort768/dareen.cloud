@@ -196,10 +196,7 @@ export const Announcements = () => {
   }
 
   return (
-    <div
-      className="relative min-h-full overflow-x-hidden bg-gradient-to-b from-primary-soft via-background to-background pb-2 font-sans"
-      dir="rtl"
-    >
+    <div className="relative min-h-full overflow-x-hidden bg-background pb-2 font-sans" dir="rtl">
       {/* زخارف خلفية علوية ناعمة لتخفيف حدة البياض */}
       <div
         className="pointer-events-none absolute inset-x-0 top-0 h-72 overflow-hidden"
