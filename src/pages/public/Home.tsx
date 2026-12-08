@@ -31,7 +31,7 @@ import {
   reviewSchema,
 } from './home-page'
 import { useIsAuthenticated } from '../../context/useApp'
-import { HOME_COUNTRIES, getCountryConfig, type CountryCode } from './home-page/countries'
+import { getCountryConfig, type CountryCode } from './home-page/countries'
 
 interface HomeProps {
   country?: CountryCode
@@ -130,45 +130,6 @@ export const Home = ({ country }: HomeProps) => {
       />
       <MobileHeader />
       <main className="relative mx-auto max-w-lg px-2 pb-4 md:hidden">
-        <nav
-          aria-label="اختيار الدولة"
-          className="no-scrollbar mb-2 mt-2 flex items-center gap-1.5 overflow-x-auto pb-1"
-        >
-          <Link
-            to="/"
-            className={`whitespace-nowrap rounded-full border px-2.5 py-1 text-xs font-normal outline-none transition-colors focus-visible:ring-2 focus-visible:ring-focus ${
-              !countryConfig
-                ? 'border-primary bg-primary text-on-primary'
-                : 'border-border bg-card text-muted hover:text-main'
-            }`}
-          >
-            🌍 جميع الدول
-          </Link>
-          {HOME_COUNTRIES.map((c) => {
-            const isActive = countryConfig?.code === c.code
-            return (
-              <Link
-                key={c.code}
-                to={`/${c.slug}`}
-                className={`whitespace-nowrap rounded-full border px-2.5 py-1 text-xs font-normal outline-none transition-colors focus-visible:ring-2 focus-visible:ring-focus ${
-                  isActive
-                    ? 'border-primary bg-primary text-on-primary'
-                    : 'border-border bg-card text-muted hover:text-main'
-                }`}
-              >
-                {c.flag} {c.nameAr}
-              </Link>
-            )
-          })}
-        </nav>
-        {countryConfig && (
-          <div className="mb-2 rounded-card border border-primary/20 bg-primary-soft px-3 py-2 text-xs text-main">
-            <span className="font-bold text-primary">
-              {countryConfig.flag} {countryConfig.heroSubtitle}
-            </span>{' '}
-            — {countryConfig.curriculumNote}
-          </div>
-        )}
         <div className="mb-3 mt-2 flex gap-1.5">
           <a
             href={`https://wa.me/${requestFreeNumber}?text=${encodeURIComponent(
@@ -419,44 +380,6 @@ export const Home = ({ country }: HomeProps) => {
         </div>
       </main>
       <div className="hidden md:block">
-        <div className="mx-auto flex max-w-page flex-wrap items-center justify-between gap-3 px-6 pt-4">
-          <nav aria-label="اختيار الدولة" className="flex flex-wrap items-center gap-2">
-            <Link
-              to="/"
-              className={`rounded-full border px-3 py-1 text-xs font-normal outline-none transition-colors focus-visible:ring-2 focus-visible:ring-focus ${
-                !countryConfig
-                  ? 'border-primary bg-primary text-on-primary'
-                  : 'border-border bg-card text-muted hover:text-main'
-              }`}
-            >
-              🌍 جميع الدول
-            </Link>
-            {HOME_COUNTRIES.map((c) => {
-              const isActive = countryConfig?.code === c.code
-              return (
-                <Link
-                  key={c.code}
-                  to={`/${c.slug}`}
-                  className={`rounded-full border px-3 py-1 text-xs font-normal outline-none transition-colors focus-visible:ring-2 focus-visible:ring-focus ${
-                    isActive
-                      ? 'border-primary bg-primary text-on-primary'
-                      : 'border-border bg-card text-muted hover:text-main'
-                  }`}
-                >
-                  {c.flag} {c.nameAr}
-                </Link>
-              )
-            })}
-          </nav>
-          {countryConfig && (
-            <div className="rounded-full border border-primary/20 bg-primary-soft px-4 py-1 text-xs text-main">
-              <span className="font-bold text-primary">
-                {countryConfig.flag} {countryConfig.heroSubtitle}
-              </span>{' '}
-              — {countryConfig.curriculumNote}
-            </div>
-          )}
-        </div>
         <AnimateOnScroll animation="scaleIn" duration={0.7}>
           <HeroSection
             typewriterText={typewriterText}
