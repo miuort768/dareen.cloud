@@ -283,14 +283,14 @@ export const AdminJobs = () => {
               <>
                 <button
                   onClick={() => exportToCsv(filtered)}
-                  className="inline-flex h-9 items-center justify-center gap-1.5 rounded-lg border border-border bg-card px-3 text-xs font-light text-main shadow-elevation-1 transition-all duration-normal hover:bg-hover hover:shadow-elevation-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 active:scale-[0.98] sm:h-10 sm:gap-2 sm:px-4 sm:text-sm"
+                  className="inline-flex h-11 items-center justify-center gap-1.5 rounded-lg border border-border bg-card px-3 text-xs font-light text-main shadow-elevation-1 transition-colors duration-normal hover:bg-hover hover:shadow-elevation-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 active:scale-[0.98] sm:h-10 sm:gap-2 sm:px-4 sm:text-sm"
                 >
                   <Download size={14} />
                   <span>تصدير CSV</span>
                 </button>
                 <button
                   onClick={handleExportPdf}
-                  className="inline-flex h-9 items-center justify-center gap-1.5 rounded-lg border border-border bg-card px-3 text-xs font-light text-main shadow-elevation-1 transition-all duration-normal hover:bg-hover hover:shadow-elevation-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 active:scale-[0.98] sm:h-10 sm:gap-2 sm:px-4 sm:text-sm"
+                  className="inline-flex h-11 items-center justify-center gap-1.5 rounded-lg border border-border bg-card px-3 text-xs font-light text-main shadow-elevation-1 transition-colors duration-normal hover:bg-hover hover:shadow-elevation-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 active:scale-[0.98] sm:h-10 sm:gap-2 sm:px-4 sm:text-sm"
                 >
                   <FileText size={14} />
                   <span>تصدير PDF</span>
@@ -300,7 +300,7 @@ export const AdminJobs = () => {
             action={
               <button
                 onClick={handleDeleteAll}
-                className="inline-flex h-9 items-center justify-center gap-1.5 rounded-lg bg-error px-3 text-xs font-light text-on-error shadow-elevation-1 transition-all duration-normal hover:bg-error-hover hover:shadow-elevation-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-error focus-visible:ring-offset-2 active:scale-[0.98] sm:h-10 sm:gap-2 sm:px-4 sm:text-sm"
+                className="inline-flex h-11 items-center justify-center gap-1.5 rounded-lg bg-error px-3 text-xs font-light text-on-error shadow-elevation-1 transition-colors duration-normal hover:bg-error-hover hover:shadow-elevation-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-error focus-visible:ring-offset-2 active:scale-[0.98] sm:h-10 sm:gap-2 sm:px-4 sm:text-sm"
               >
                 <Trash2 size={14} />
                 <span>حذف الكل</span>
