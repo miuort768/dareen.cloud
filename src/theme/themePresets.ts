@@ -1,22 +1,57 @@
 export interface ThemePreset {
-    id: string;
-    color: string;
-    label: string;
+  id: string
+  color: string
+  colors: [string, string, string]
+  label: string
 }
 
 export const THEME_PRESETS: ThemePreset[] = [
-    { id: 'indigo', color: '#4f46e5', label: 'نيلي' },
-    { id: 'blue', color: '#2563eb', label: 'أزرق' },
-    { id: 'emerald', color: '#10b981', label: 'زمردي' },
-    { id: 'rose', color: '#e11d48', label: 'وردي' },
-    { id: 'amber', color: '#d97706', label: 'عسلي' },
-    { id: 'purple', color: '#7c3aed', label: 'بنفسجي' },
-    { id: 'cyan', color: '#0891b2', label: 'سماوي' },
-    { id: 'teal', color: '#0d9488', label: 'فيروزي' },
-    { id: 'orange', color: '#ea580c', label: 'برتقالي' },
-    { id: 'slate', color: '#475569', label: 'صخري' },
-    { id: 'pink', color: '#db2777', label: 'زهري' },
-    { id: 'lime', color: '#65a30d', label: 'ليموني' },
-    { id: 'sky', color: '#0284c7', label: 'سماوي فاتح' },
-    { id: 'fuchsia', color: '#c026d3', label: 'أرجواني' },
-];
+  {
+    id: 'earth',
+    color: '#2563eb',
+    colors: ['#2563eb', '#10b981', '#38bdf8'],
+    label: 'كوكب الأرض',
+  },
+  {
+    id: 'watermelon',
+    color: '#e11d48',
+    colors: ['#e11d48', '#16a34a', '#fda4af'],
+    label: 'البطيخة',
+  },
+  {
+    id: 'tree',
+    color: '#15803d',
+    colors: ['#15803d', '#b45309', '#86efac'],
+    label: 'الشجرة',
+  },
+  {
+    id: 'sunset',
+    color: '#ea580c',
+    colors: ['#ea580c', '#e11d48', '#f59e0b'],
+    label: 'غروب الشمس',
+  },
+  {
+    id: 'ocean',
+    color: '#0891b2',
+    colors: ['#0891b2', '#2563eb', '#2dd4bf'],
+    label: 'المحيط',
+  },
+  {
+    id: 'lavender',
+    color: '#7c3aed',
+    colors: ['#7c3aed', '#c026d3', '#a78bfa'],
+    label: 'الخزامى',
+  },
+  {
+    id: 'desert',
+    color: '#d97706',
+    colors: ['#d97706', '#b45309', '#fcd34d'],
+    label: 'الصحراء',
+  },
+  {
+    id: 'indigo',
+    color: '#4f46e5',
+    colors: ['#4f46e5', '#0ea5e9', '#d4af37'],
+    label: 'الليل الملكي',
+  },
+]

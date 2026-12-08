@@ -88,6 +88,10 @@ const applyThemeColor = (color: string) => {
   const root = document.documentElement
   const colors: Record<string, { primary: string; deep: string; mid: string; light: string }> = {
     indigo: { primary: '79 70 229', deep: '30 27 75', mid: '99 102 241', light: '224 231 255' },
+    earth: { primary: '37 99 235', deep: '23 37 84', mid: '16 185 129', light: '219 234 254' },
+    watermelon: { primary: '225 29 72', deep: '76 5 25', mid: '22 163 74', light: '255 228 235' },
+    tree: { primary: '21 128 61', deep: '20 83 45', mid: '180 83 9', light: '220 252 231' },
+    desert: { primary: '217 119 6', deep: '69 26 3', mid: '180 83 9', light: '254 243 199' },
     blue: { primary: '37 99 235', deep: '23 37 84', mid: '59 130 246', light: '219 234 254' },
     emerald: { primary: '16 185 129', deep: '6 78 59', mid: '52 211 153', light: '209 250 229' },
     rose: { primary: '225 29 72', deep: '76 5 25', mid: '244 63 94', light: '255 228 235' },

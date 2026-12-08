@@ -66,38 +66,34 @@ export const AppearanceSection = ({
             <Palette size={14} className="text-primary" />
             سمة الألوان
           </p>
-          <div className="grid grid-cols-4 gap-3 sm:grid-cols-6 md:grid-cols-7">
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
             {THEME_PRESETS.map((preset) => {
               const isActive = themeColor === preset.id
               return (
                 <button
                   key={preset.id}
                   onClick={() => setThemeColor(preset.id)}
-                  className="group flex flex-col items-center gap-2 outline-none focus-visible:ring-2 focus-visible:ring-focus"
+                  className={cn(
+                    'group flex items-center gap-3 rounded-xl border p-2.5 text-start outline-none transition-colors focus-visible:ring-2 focus-visible:ring-focus',
+                    isActive
+                      ? 'border-primary bg-primary/5 shadow-elevation-1'
+                      : 'hover:bg-hover/40 border-divider bg-background hover:border-border-strong',
+                  )}
                 >
-                  <div
-                    className={cn(
-                      'flex h-10 w-10 items-center justify-center rounded-xl transition-all duration-slow',
-                      isActive
-                        ? 'scale-110 shadow-elevation-2 ring-2 ring-primary ring-offset-2 ring-offset-card'
-                        : 'ring-1 ring-divider hover:shadow-elevation-1 hover:ring-border',
+                  <div className="relative flex h-9 w-9 shrink-0 overflow-hidden rounded-lg ring-1 ring-divider">
+                    <span className="h-full w-1/3" style={{ backgroundColor: preset.colors[0] }} />
+                    <span className="h-full w-1/3" style={{ backgroundColor: preset.colors[1] }} />
+                    <span className="h-full w-1/3" style={{ backgroundColor: preset.colors[2] }} />
+                    {isActive && (
+                      <div className="absolute inset-0 flex items-center justify-center bg-black/25">
+                        <Check size={14} className="text-white drop-shadow" />
+                      </div>
                     )}
-                  >
-                    <div
-                      className="relative h-full w-full overflow-hidden rounded-md shadow-inner"
-                      style={{ backgroundColor: preset.color }}
-                    >
-                      {isActive && (
-                        <div className="absolute inset-0 flex items-center justify-center bg-black/10">
-                          <Check size={14} className="text-white drop-shadow" />
-                        </div>
-                      )}
-                    </div>
                   </div>
                   <span
                     className={cn(
-                      'text-[10px] font-normal tracking-tight transition-colors',
-                      isActive ? 'text-primary' : 'text-muted',
+                      'truncate text-xs font-medium transition-colors',
+                      isActive ? 'text-primary' : 'text-main',
                     )}
                   >
                     {preset.label}
