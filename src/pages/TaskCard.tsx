@@ -18,8 +18,8 @@ export const TaskCard = ({ task, onUpdateStatus, onDelete }: TaskCardProps) => {
   return (
     <div
       className={cn(
-        'group relative overflow-hidden rounded-2xl border border-border bg-card p-5 shadow-soft transition-all duration-normal hover:-translate-y-0.5 hover:shadow-elevation-1',
-        isCompleted && 'opacity-60',
+        'group relative flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-border bg-card p-5 shadow-soft transition-all duration-normal hover:-translate-y-0.5 hover:shadow-elevation-1',
+        isCompleted && 'opacity-65',
         !isCompleted && priority.bar,
       )}
     >
@@ -34,19 +34,18 @@ export const TaskCard = ({ task, onUpdateStatus, onDelete }: TaskCardProps) => {
         </span>
 
         <div className="min-w-0 flex-1">
-          <div className="flex items-center justify-between gap-2">
-            {/* عنوان المهمة — مستطيل واضح بجانب السهم */}
-            <span
+          <div className="flex items-start justify-between gap-2">
+            <h3
               className={cn(
-                'inline-flex min-w-0 flex-1 items-center rounded-xl border border-primary/25 bg-primary-soft px-3 py-1.5 text-sm font-medium text-main',
+                'line-clamp-2 text-sm font-bold leading-snug text-main',
                 isCompleted && 'line-through opacity-60',
               )}
             >
-              <span className="truncate">{task.title}</span>
-            </span>
+              {task.title}
+            </h3>
             <span
               className={cn(
-                'shrink-0 rounded-full border border-current px-2.5 py-0.5 text-micro font-normal',
+                'shrink-0 rounded-full border border-current px-2.5 py-0.5 text-micro font-medium',
                 priority.badge,
               )}
             >
@@ -83,7 +82,7 @@ export const TaskCard = ({ task, onUpdateStatus, onDelete }: TaskCardProps) => {
               onUpdateStatus(task.id, task.status === 'pending' ? 'in-progress' : 'completed')
             }
             className={cn(
-              'inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-micro font-normal transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus active:scale-[0.97]',
+              'inline-flex min-h-9 items-center gap-1.5 rounded-full px-4 py-1.5 text-xs font-medium transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus active:scale-[0.97]',
               task.status === 'pending'
                 ? 'bg-info text-on-info hover:bg-info-hover'
                 : 'bg-success text-on-success hover:bg-success-hover',
@@ -95,7 +94,7 @@ export const TaskCard = ({ task, onUpdateStatus, onDelete }: TaskCardProps) => {
         ) : (
           <button
             onClick={() => onUpdateStatus(task.id, 'pending')}
-            className="inline-flex items-center gap-1.5 rounded-full bg-warning px-3.5 py-1.5 text-micro font-normal text-on-warning transition-all hover:bg-warning-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus active:scale-[0.97]"
+            className="inline-flex min-h-9 items-center gap-1.5 rounded-full bg-warning px-4 py-1.5 text-xs font-medium text-on-warning transition-all hover:bg-warning-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus active:scale-[0.97]"
           >
             <RefreshCcw size={12} />
             إعادة

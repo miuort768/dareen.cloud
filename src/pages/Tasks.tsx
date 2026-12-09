@@ -136,20 +136,20 @@ export const Tasks = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.25 }}
           >
-            <div className="no-scrollbar flex w-full gap-1.5 overflow-x-auto">
+            <div className="no-scrollbar flex w-full flex-wrap items-center gap-2 overflow-x-auto">
               {(['all', 'high', 'medium', 'low'] as const).map((key) => (
                 <button
                   key={key}
                   onClick={() => setFilterPriority(key)}
                   aria-pressed={filterPriority === key}
                   className={cn(
-                    'whitespace-nowrap rounded-full border px-3 py-2 text-micro font-normal transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus',
+                    'min-h-10 whitespace-nowrap rounded-full border px-4 py-2 text-xs font-medium transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus',
                     filterPriority === key
                       ? key === 'all'
                         ? 'border-primary bg-primary text-on-primary shadow-elevation-2'
                         : cn(TASK_PRIORITY_CONFIG[key].solid, 'shadow-elevation-2')
                       : key === 'all'
-                        ? 'border-border bg-card text-muted hover:text-main'
+                        ? 'border-border bg-card text-muted hover:bg-surface hover:text-main'
                         : TASK_PRIORITY_CONFIG[key].soft,
                   )}
                 >
@@ -160,9 +160,9 @@ export const Tasks = () => {
                 <button
                   onClick={handleDeleteCompleted}
                   disabled={deleteTask.isPending}
-                  className="ms-auto flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full px-3 py-2 text-micro font-normal text-error transition-colors hover:bg-error-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus disabled:opacity-50"
+                  className="border-error/30 bg-error-soft/50 ms-auto flex min-h-10 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-3.5 py-2 text-xs font-medium text-error transition-colors hover:bg-error-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus disabled:opacity-50"
                 >
-                  <Trash2 size={12} /> حذف المكتملة ({stats.completed})
+                  <Trash2 size={13} /> حذف المكتملة ({stats.completed})
                 </button>
               )}
             </div>
@@ -185,7 +185,7 @@ export const Tasks = () => {
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.3 }}
             >
-              <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
+              <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
                 {filteredTasks.length > 0 ? (
                   filteredTasks.map((task, idx) => (
                     <motion.div
