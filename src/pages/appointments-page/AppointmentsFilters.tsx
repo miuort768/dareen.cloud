@@ -1,4 +1,4 @@
-import { Search, GraduationCap, CalendarDays, X, RotateCcw } from 'lucide-react'
+import { Search, GraduationCap, CalendarDays, X, RotateCcw, ChevronDown } from 'lucide-react'
 
 interface AppointmentsFiltersProps {
   searchTerm: string
@@ -65,7 +65,7 @@ export const AppointmentsFilters = ({
             aria-label="تصفية حسب اليوم"
             value={filterDay}
             onChange={(e) => onDayChange(e.target.value)}
-            className={`h-11 w-full appearance-none rounded-2xl border bg-surface pe-3 ps-9 text-xs font-normal text-main outline-none transition-all hover:bg-hover focus:border-primary dark:[color-scheme:dark] ${
+            className={`h-11 w-full appearance-none rounded-2xl border bg-surface pe-8 ps-9 text-xs font-normal text-main outline-none transition-all hover:bg-hover focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-focus dark:[color-scheme:dark] ${
               filterDay !== 'all' ? 'border-primary text-primary' : 'border-border'
             }`}
           >
@@ -79,6 +79,10 @@ export const AppointmentsFilters = ({
               ),
             )}
           </select>
+          <ChevronDown
+            size={14}
+            className="pointer-events-none absolute end-3 top-1/2 -translate-y-1/2 text-muted"
+          />
         </div>
 
         {/* Teacher select */}
@@ -91,7 +95,7 @@ export const AppointmentsFilters = ({
             aria-label="تصفية حسب المعلمة"
             value={filterTeacher}
             onChange={(e) => onTeacherChange(e.target.value)}
-            className={`h-11 w-full appearance-none rounded-2xl border bg-surface pe-3 ps-9 text-xs font-normal text-main outline-none transition-all hover:bg-hover focus:border-primary dark:[color-scheme:dark] ${
+            className={`h-11 w-full appearance-none rounded-2xl border bg-surface pe-8 ps-9 text-xs font-normal text-main outline-none transition-all hover:bg-hover focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-focus dark:[color-scheme:dark] ${
               filterTeacher !== 'all' ? 'border-primary text-primary' : 'border-border'
             }`}
           >
@@ -102,6 +106,10 @@ export const AppointmentsFilters = ({
               </option>
             ))}
           </select>
+          <ChevronDown
+            size={14}
+            className="pointer-events-none absolute end-3 top-1/2 -translate-y-1/2 text-muted"
+          />
         </div>
 
         {hasActiveFilters && (

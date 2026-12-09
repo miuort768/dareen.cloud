@@ -178,6 +178,7 @@ export const Appointments = () => {
                   canComplete={canComplete}
                   hasActiveFilters={hasActiveFilters}
                   onShowWeek={() => setFilterDay('all')}
+                  compactLayout={showDetails}
                 />
               </motion.div>
               <AppointmentDetailPanel

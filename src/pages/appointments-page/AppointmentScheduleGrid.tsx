@@ -1,7 +1,6 @@
 import {
   Calendar,
   Clock,
-  User,
   ShieldCheck,
   CheckCircle2,
   BookOpen,
@@ -23,6 +22,7 @@ interface AppointmentScheduleGridProps {
   canComplete?: boolean
   hasActiveFilters?: boolean
   onShowWeek?: () => void
+  compactLayout?: boolean
 }
 
 // لون مختلف لكل يوم من أيام الأسبوع
@@ -87,6 +87,7 @@ export const AppointmentScheduleGrid = ({
   canComplete = true,
   hasActiveFilters = false,
   onShowWeek,
+  compactLayout = false,
 }: AppointmentScheduleGridProps) => {
   const [hideEmptyDays, setHideEmptyDays] = useState(false)
   const total = appointmentsByDay.reduce((s, d) => s + d.appointments.length, 0)
@@ -157,123 +158,125 @@ export const AppointmentScheduleGrid = ({
         </button>
       </div>
 
-      {appointmentsByDay
-        .filter((d) => !hideEmptyDays || d.appointments.length > 0)
-        .map(({ day, appointments }) => {
-          const isToday = day === todayName
-          const palette = isToday
-            ? { ...DEFAULT_PALETTE, border: 'border-primary/50' }
-            : (DAY_PALETTE[day] ?? DEFAULT_PALETTE)
-          return (
-            <motion.div
-              key={day}
-              initial={{ opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.25 }}
-              className={cn(
-                'overflow-hidden rounded-3xl border bg-card transition-shadow',
-                isToday ? 'border-primary shadow-elevation-1' : `${palette.border} shadow-soft`,
-              )}
-            >
-              {/* Day header */}
-              <div
+      <div className={cn('grid grid-cols-1 gap-4', !compactLayout && 'xl:grid-cols-2')}>
+        {appointmentsByDay
+          .filter((d) => !hideEmptyDays || d.appointments.length > 0)
+          .map(({ day, appointments }) => {
+            const isToday = day === todayName
+            const palette = isToday
+              ? { ...DEFAULT_PALETTE, border: 'border-primary/50' }
+              : (DAY_PALETTE[day] ?? DEFAULT_PALETTE)
+            return (
+              <motion.div
+                key={day}
+                initial={{ opacity: 0, y: 14 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.25 }}
                 className={cn(
-                  'flex items-center justify-between border-b px-4 py-2.5',
-                  palette.border,
-                  palette.header,
+                  'flex flex-col overflow-hidden rounded-2xl border bg-card transition-shadow',
+                  isToday ? 'border-primary shadow-elevation-1' : `${palette.border} shadow-soft`,
                 )}
               >
-                <div className="flex items-center gap-2">
-                  <Calendar size={13} className={palette.text} />
-                  <h3 className={cn('text-xs font-normal', palette.text)}>{day}</h3>
-                  {isToday && (
-                    <span className="rounded-2xl bg-white/20 px-1.5 py-0.5 text-micro font-normal text-white">
-                      اليوم
-                    </span>
-                  )}
-                </div>
-                <span
+                {/* Day header */}
+                <div
                   className={cn(
-                    'rounded-2xl px-2 py-0.5 text-micro font-normal tabular-nums',
-                    appointments.length > 0 ? palette.badge : 'bg-white/10 text-white/70',
+                    'flex items-center justify-between border-b px-4 py-3',
+                    palette.border,
+                    palette.header,
                   )}
                 >
-                  {appointments.length} موعد
-                </span>
-              </div>
+                  <div className="flex items-center gap-2">
+                    <Calendar size={14} className={palette.text} />
+                    <h3 className={cn('text-sm font-bold', palette.text)}>{day}</h3>
+                    {isToday && (
+                      <span className="rounded-xl bg-white/20 px-2 py-0.5 text-micro font-medium text-white">
+                        اليوم
+                      </span>
+                    )}
+                  </div>
+                  <span
+                    className={cn(
+                      'rounded-xl px-2.5 py-0.5 text-micro font-medium tabular-nums',
+                      appointments.length > 0 ? palette.badge : 'bg-white/10 text-white/80',
+                    )}
+                  >
+                    {appointments.length} موعد
+                  </span>
+                </div>
 
-              {/* Day appointments */}
-              {appointments.length > 0 ? (
-                <div className="divide-y divide-border">
-                  {appointments.map((app) => (
-                    <div
-                      key={app.id}
-                      role="button"
-                      tabIndex={0}
-                      aria-label={`تفاصيل موعد ${app.studentName} في ${app.subject}`}
-                      onClick={() => onSelectAppointment(app)}
-                      onKeyDown={(e) => {
-                        if (e.key === 'Enter' || e.key === ' ') {
-                          e.preventDefault()
-                          onSelectAppointment(app)
-                        }
-                      }}
-                      className="flex cursor-pointer items-center gap-3 px-4 py-3 transition-colors hover:bg-hover focus-visible:bg-hover focus-visible:outline-none"
-                    >
-                      {/* Time chip */}
-                      <div className="flex h-12 w-16 shrink-0 flex-col items-center justify-center gap-0.5 rounded-2xl bg-primary-soft ring-1 ring-primary/10">
-                        <Clock size={11} className="text-primary" />
-                        <span className="text-xs font-medium tabular-nums text-primary">
-                          {app.time}
-                        </span>
-                      </div>
-
-                      {/* Info */}
-                      <div className="min-w-0 flex-1">
-                        <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-                          <p className="truncate text-base font-medium text-main">
-                            {app.studentName}
-                          </p>
-                          <span className="inline-flex max-w-full items-center gap-1 rounded-lg bg-primary-soft px-2 py-0.5 text-sm font-normal text-primary">
-                            <BookOpen size={12} className="shrink-0" strokeWidth={1.7} />
-                            <span className="truncate">{app.subject}</span>
+                {/* Day appointments */}
+                {appointments.length > 0 ? (
+                  <div className="divide-y divide-border">
+                    {appointments.map((app) => (
+                      <div
+                        key={app.id}
+                        role="button"
+                        tabIndex={0}
+                        aria-label={`تفاصيل موعد ${app.studentName} في ${app.subject}`}
+                        onClick={() => onSelectAppointment(app)}
+                        onKeyDown={(e) => {
+                          if (e.key === 'Enter' || e.key === ' ') {
+                            e.preventDefault()
+                            onSelectAppointment(app)
+                          }
+                        }}
+                        className="flex cursor-pointer items-center gap-3 px-4 py-3 transition-colors hover:bg-hover focus-visible:bg-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-focus"
+                      >
+                        {/* Time chip */}
+                        <div className="flex h-12 w-16 shrink-0 flex-col items-center justify-center gap-0.5 rounded-2xl bg-primary-soft ring-1 ring-primary/10">
+                          <Clock size={11} className="text-primary" />
+                          <span className="text-xs font-medium tabular-nums text-primary">
+                            {app.time}
                           </span>
-                          <span className="inline-flex max-w-full items-center gap-1 rounded-lg bg-surface px-2 py-0.5 text-sm font-normal text-info ring-1 ring-border">
-                            <ShieldCheck size={12} className="shrink-0" strokeWidth={1.7} />
-                            <span className="truncate">{app.teacherName || 'غير محددة'}</span>
-                          </span>
-                          {app.studentGrade && (
-                            <span className="rounded-lg bg-surface px-2 py-0.5 text-micro font-normal text-muted">
-                              {app.studentGrade}
-                            </span>
-                          )}
                         </div>
-                      </div>
 
-                      {/* Complete */}
-                      {canComplete && (
-                        <button
-                          onClick={(e) => onCompleteSession(app.id, e)}
-                          disabled={isPending}
-                          aria-label={`إتمام موعد ${app.studentName}`}
-                          className="flex shrink-0 items-center gap-1 rounded-2xl bg-success px-2.5 py-1.5 text-micro font-normal text-on-success transition-all hover:bg-success-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus active:scale-95 disabled:opacity-50"
-                        >
-                          <CheckCircle2 size={12} />
-                          إتمام
-                        </button>
-                      )}
-                    </div>
-                  ))}
-                </div>
-              ) : (
-                <div className="flex items-center justify-center gap-2 py-5 text-micro font-normal text-error">
-                  <User size={12} className="opacity-50" />
-                  لا توجد مواعيد في هذا اليوم
-                </div>
-              )}
-            </motion.div>
-          )
-        })}
+                        {/* Info */}
+                        <div className="min-w-0 flex-1">
+                          <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+                            <p className="truncate text-base font-medium text-main">
+                              {app.studentName}
+                            </p>
+                            <span className="inline-flex max-w-full items-center gap-1 rounded-lg bg-primary-soft px-2 py-0.5 text-sm font-normal text-primary">
+                              <BookOpen size={12} className="shrink-0" strokeWidth={1.7} />
+                              <span className="truncate">{app.subject}</span>
+                            </span>
+                            <span className="inline-flex max-w-full items-center gap-1 rounded-lg bg-surface px-2 py-0.5 text-sm font-normal text-info ring-1 ring-border">
+                              <ShieldCheck size={12} className="shrink-0" strokeWidth={1.7} />
+                              <span className="truncate">{app.teacherName || 'غير محددة'}</span>
+                            </span>
+                            {app.studentGrade && (
+                              <span className="rounded-lg bg-surface px-2 py-0.5 text-micro font-normal text-muted">
+                                {app.studentGrade}
+                              </span>
+                            )}
+                          </div>
+                        </div>
+
+                        {/* Complete */}
+                        {canComplete && (
+                          <button
+                            onClick={(e) => onCompleteSession(app.id, e)}
+                            disabled={isPending}
+                            aria-label={`إتمام موعد ${app.studentName}`}
+                            className="flex shrink-0 items-center gap-1 rounded-2xl bg-success px-2.5 py-1.5 text-micro font-normal text-on-success transition-all hover:bg-success-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus active:scale-95 disabled:opacity-50"
+                          >
+                            <CheckCircle2 size={12} />
+                            إتمام
+                          </button>
+                        )}
+                      </div>
+                    ))}
+                  </div>
+                ) : (
+                  <div className="flex flex-1 items-center justify-center gap-2 py-6 text-xs font-medium text-muted">
+                    <CalendarX size={14} className="opacity-60" />
+                    لا توجد مواعيد في هذا اليوم
+                  </div>
+                )}
+              </motion.div>
+            )
+          })}
+      </div>
     </div>
   )
 }

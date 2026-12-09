@@ -58,10 +58,10 @@ export const AppointmentListView = ({
                 <div className="sticky top-16 z-10 flex items-center gap-2 px-1">
                   <span
                     className={cn(
-                      'rounded-2xl px-2 py-1 text-micro font-normal',
+                      'rounded-2xl px-2.5 py-1 text-micro font-medium',
                       isToday
                         ? 'bg-primary text-on-primary shadow-elevation-1'
-                        : 'bg-info text-on-info',
+                        : 'border border-border bg-card text-main shadow-elevation-1',
                     )}
                   >
                     {day}
@@ -74,8 +74,8 @@ export const AppointmentListView = ({
                 </div>
 
                 {appointments.length === 0 ? (
-                  <div className="flex items-center justify-center gap-2 rounded-2xl border border-dashed border-error-soft bg-surface py-3 text-micro font-normal text-error">
-                    <span className="h-1.5 w-1.5 rounded-full bg-error" />
+                  <div className="flex items-center justify-center gap-2 rounded-2xl border border-dashed border-border bg-surface py-3.5 text-xs font-medium text-muted">
+                    <CalendarX2 size={14} className="opacity-60" />
                     لا توجد مواعيد في هذا اليوم
                   </div>
                 ) : (
