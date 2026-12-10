@@ -23,11 +23,15 @@ export const BlogBreadcrumb = ({
 
   const content = (
     <>
-      <div className="mb-4">
-        <Breadcrumb items={breadcrumbItems} separator="chevron" />
+      <div className="mb-2.5 sm:mb-4">
+        <Breadcrumb
+          items={breadcrumbItems}
+          separator="chevron"
+          className="text-[11px] sm:text-xs"
+        />
       </div>
 
-      <div className="mb-6 flex gap-2">
+      <div className="mb-2 flex gap-2 sm:mb-6">
         {showChangeButton && (
           <button
             type="button"
@@ -51,7 +55,7 @@ export const BlogBreadcrumb = ({
   )
 
   if (isMobile) {
-    return <div className="mb-4 mt-1 rounded-2xl border border-border bg-card p-4">{content}</div>
+    return <div className="mb-3 mt-1 rounded-2xl border border-border bg-card p-3">{content}</div>
   }
   return <>{content}</>
 }
