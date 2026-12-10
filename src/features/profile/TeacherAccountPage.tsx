@@ -118,7 +118,7 @@ export const TeacherAccountPage = () => {
       {isError ? (
         <ErrorBlock onRetry={() => refetch()} />
       ) : (
-        <div className="space-y-6 lg:space-y-8">
+        <div className="space-y-4 sm:space-y-6 lg:space-y-8">
           {/* ترويسة الحساب الفاخرة للكمبيوتر */}
           <AccountHero
             name={displayName}
@@ -162,9 +162,9 @@ export const TeacherAccountPage = () => {
           />
 
           {/* تخطيط الصفحة الرئيسي للكمبيوتر: 8 أعمدة للمحتوى التدريسي والمالي + 4 أعمدة للمعلومات والروابط */}
-          <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+          <div className="grid grid-cols-1 gap-4 sm:gap-6 lg:grid-cols-12">
             {/* العمود الرئيسي الأيمن (8 أعمدة) */}
-            <div className="space-y-6 lg:col-span-8">
+            <div className="space-y-4 sm:space-y-6 lg:col-span-8">
               {/* بطاقة التخصص ومسار الرتبة */}
               <SectionCard
                 title="بيانات التدريس ومسار الرتبة"
@@ -173,7 +173,7 @@ export const TeacherAccountPage = () => {
                 tone="primary"
                 delay={0.1}
               >
-                <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+                <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3 sm:gap-3">
                   <InfoTile
                     label="المادة الدراسية"
                     value={teacher?.subject || '—'}
@@ -209,7 +209,7 @@ export const TeacherAccountPage = () => {
                 </div>
 
                 {/* لوحة مسار الرتبة التفاعلية */}
-                <div className="relative mt-5 overflow-hidden rounded-2xl bg-gradient-to-br from-primary via-primary-active to-primary-deep p-5 shadow-elevation-2 sm:p-6">
+                <div className="relative mt-4 overflow-hidden rounded-2xl bg-gradient-to-br from-primary via-primary-active to-primary-deep p-4 shadow-elevation-2 sm:mt-5 sm:p-6">
                   <div className="pointer-events-none absolute -end-10 -top-10 h-36 w-36 rounded-full bg-white/10 blur-2xl" />
                   <div className="relative mb-3.5 flex flex-wrap items-center justify-between gap-3">
                     <div className="flex items-center gap-3">
