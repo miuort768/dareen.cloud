@@ -194,7 +194,7 @@ export const StatCard = ({
   return (
     <div
       className={cn(
-        'p-5.5 group relative overflow-hidden rounded-[24px] shadow-elevation-1 transition-all duration-normal hover:-translate-y-1 hover:shadow-elevation-2',
+        'group relative overflow-hidden rounded-[24px] p-5 shadow-elevation-1 transition-all duration-normal hover:-translate-y-1 hover:shadow-elevation-2',
         s.card,
         className,
       )}
