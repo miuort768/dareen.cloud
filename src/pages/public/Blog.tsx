@@ -350,7 +350,7 @@ export const Blog = () => {
               )}
             </div>
           ) : view === 'language-sections' ? (
-            <div className="pb-6">
+            <div className="pb-2">
               <BlogBreadcrumb
                 items={breadcrumbItems}
                 currentName={currentLanguageName}
@@ -362,7 +362,7 @@ export const Blog = () => {
               <LanguageQuizSection languageId={selectedLanguage} />
             </div>
           ) : view === 'results' ? (
-            <div className="pb-6">
+            <div className="pb-2">
               <BlogBreadcrumb
                 items={breadcrumbItems}
                 currentName={currentSubjectName}
