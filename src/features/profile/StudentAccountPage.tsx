@@ -146,6 +146,7 @@ export const StudentAccountPage = () => {
             name={displayName}
             roleLabel="طالب مسجل"
             subtitle="لوحة تحكم الطالب · المتابعة الدراسية ومسار التفوق والنقاط"
+            avatarSrc="/images/profiles/student-avatar.jpg"
             chipsBold
             chipsInline
             chipTones={['info', 'success', 'warning']}

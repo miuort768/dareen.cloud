@@ -141,6 +141,7 @@ export const ParentAccountPage = () => {
             name={displayName}
             roleLabel="ولي أمر معتمد"
             subtitle="لوحة تحكم ولي الأمر · متابعة المسار التعليمي والمدفوعات لجميع الأبناء"
+            avatarSrc="/images/profiles/parent-avatar.jpg"
             chipsBold
             chipsInline
             chipTones={['info', 'success', 'warning']}

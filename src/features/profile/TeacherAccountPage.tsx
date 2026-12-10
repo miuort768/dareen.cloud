@@ -124,6 +124,7 @@ export const TeacherAccountPage = () => {
             name={displayName}
             roleLabel="معلمة معتمدة"
             subtitle="لوحة تحكم المعلمة · الحساب والبيانات المهنية والمالية"
+            avatarSrc="/images/profiles/teacher-avatar.jpg"
             chipsBold
             chipsInline
             chipTones={['info', 'success', 'primary']}
