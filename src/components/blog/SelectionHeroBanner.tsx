@@ -41,14 +41,14 @@ export function SelectionHeroBanner({
         <div className="absolute -bottom-28 start-[-10%] h-56 w-56 rounded-full bg-accent-soft opacity-30 blur-[80px] lg:hidden" />
       </div>
 
-      <div className="relative p-4 sm:p-5 lg:px-0 lg:py-8">
+      <div className="relative p-3 sm:p-5 lg:px-0 lg:py-8">
         <div className="min-w-0">
-          <ol className="flex flex-wrap items-center gap-1.5" aria-label="مسار الاختيار">
+          <ol className="flex flex-wrap items-center gap-1 sm:gap-1.5" aria-label="مسار الاختيار">
             {steps.map((step, i) => (
-              <li key={`${step.label}-${i}`} className="flex items-center gap-1.5">
+              <li key={`${step.label}-${i}`} className="flex items-center gap-1 sm:gap-1.5">
                 {i > 0 && (
                   <ArrowLeft
-                    size={11}
+                    size={10}
                     className="shrink-0 text-white/40 lg:text-dim"
                     aria-hidden="true"
                   />
@@ -56,7 +56,7 @@ export function SelectionHeroBanner({
                 <span
                   aria-current={step.state === 'current' ? 'step' : undefined}
                   className={cn(
-                    'max-w-[45vw] truncate rounded-full px-2.5 py-1 text-[10px] font-light backdrop-blur-sm sm:text-[11px] lg:backdrop-blur-none',
+                    'max-w-[45vw] truncate rounded-full px-2 py-0.5 text-[9px] font-light backdrop-blur-sm sm:px-2.5 sm:py-1 sm:text-[11px] lg:backdrop-blur-none',
                     step.state === 'current'
                       ? 'bg-accent text-on-accent'
                       : 'border border-white/15 bg-white/10 text-white/75 lg:border-border lg:bg-card lg:text-muted',
@@ -68,16 +68,16 @@ export function SelectionHeroBanner({
             ))}
           </ol>
 
-          <div className="mt-3 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between sm:gap-6 lg:mt-5">
+          <div className="mt-2 flex flex-col gap-2 sm:mt-3 sm:flex-row sm:items-end sm:justify-between sm:gap-6 lg:mt-5">
             <div className="min-w-0">
               {/* h1: both hero surfaces stay mounted and CSS decides which one is
                   exposed (md:hidden / hidden md:block), so the selection views keep
                   exactly one h1 per rendered viewport. On desktop the open layout
                   flips the title to the page foreground and re-tints its accent word. */}
-              <h1 className="font-heading text-xl font-normal leading-tight text-on-primary sm:text-2xl lg:text-4xl lg:text-main lg:[&_span]:text-primary">
+              <h1 className="font-heading text-base font-normal leading-tight text-on-primary sm:text-2xl lg:text-4xl lg:text-main lg:[&_span]:text-primary">
                 {title}
               </h1>
-              <p className="mt-1 max-w-xl text-[11px] font-normal leading-relaxed text-white/75 sm:text-xs lg:max-w-2xl lg:text-sm lg:text-muted">
+              <p className="mt-0.5 max-w-xl text-[10px] font-normal leading-snug text-white/75 sm:mt-1 sm:text-xs sm:leading-relaxed lg:max-w-2xl lg:text-sm lg:text-muted">
                 {description}
               </p>
             </div>
