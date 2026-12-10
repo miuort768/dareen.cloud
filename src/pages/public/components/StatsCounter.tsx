@@ -10,7 +10,7 @@ interface StatData {
   iconBg: string
   iconColor: string
   numColor: string
-  accentBar: string
+  cardBorder: string
   duration?: number
 }
 
@@ -23,7 +23,7 @@ const stats: StatData[] = [
     iconBg: 'bg-primary-soft',
     iconColor: 'text-primary',
     numColor: 'text-primary',
-    accentBar: 'bg-primary',
+    cardBorder: 'border-primary',
   },
   {
     icon: GraduationCap,
@@ -33,7 +33,7 @@ const stats: StatData[] = [
     iconBg: 'bg-success-soft',
     iconColor: 'text-success',
     numColor: 'text-success',
-    accentBar: 'bg-success',
+    cardBorder: 'border-success',
   },
   {
     icon: BookOpen,
@@ -43,7 +43,7 @@ const stats: StatData[] = [
     iconBg: 'bg-info-soft',
     iconColor: 'text-info',
     numColor: 'text-info',
-    accentBar: 'bg-info',
+    cardBorder: 'border-info',
   },
   {
     icon: Award,
@@ -53,7 +53,7 @@ const stats: StatData[] = [
     iconBg: 'bg-warning-soft',
     iconColor: 'text-warning',
     numColor: 'text-warning',
-    accentBar: 'bg-warning',
+    cardBorder: 'border-warning',
   },
   {
     icon: Globe,
@@ -63,7 +63,7 @@ const stats: StatData[] = [
     iconBg: 'bg-primary-soft',
     iconColor: 'text-primary',
     numColor: 'text-primary',
-    accentBar: 'bg-primary',
+    cardBorder: 'border-primary',
     duration: 8000,
   },
 ]
@@ -76,7 +76,7 @@ const AnimatedStatCard = ({
   iconBg,
   iconColor,
   numColor,
-  accentBar,
+  cardBorder,
   duration,
 }: StatData) => {
   const { value, ref } = useAnimatedNumber(target, duration)
@@ -87,15 +87,13 @@ const AnimatedStatCard = ({
         ref.current = el
       }}
       className={cn(
-        'group relative flex flex-row items-center gap-2.5 overflow-hidden rounded-2xl border border-border sm:gap-3',
+        'group relative flex flex-row items-center gap-2.5 overflow-hidden rounded-2xl border sm:gap-3',
         'bg-card px-3 py-2.5 text-start shadow-elevation-1 sm:px-3.5 sm:py-3',
         'transition-all duration-normal hover:-translate-y-0.5 hover:shadow-elevation-2',
         'last:col-span-2 md:last:col-span-1',
+        cardBorder,
       )}
     >
-      {/* Top accent bar */}
-      <span className={cn('absolute start-0 top-0 h-0.5 w-full', accentBar)} aria-hidden="true" />
-
       {/* Icon badge */}
       <div
         className={cn(
