@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import { MessageCircle, Send, CheckCircle, Languages, ArrowLeft } from 'lucide-react'
 import { directTypes, languages } from './LibraryConfig'
 import type { ViewType, GridItem } from './LibraryConfig'
@@ -109,12 +110,12 @@ export const MobileHero = ({
                 >
                   حصة مجانية فردية
                 </a>
-                <a
-                  href="#mobile-categories"
+                <Link
+                  to="/courses"
                   className="inline-flex flex-1 cursor-pointer items-center justify-center gap-2 rounded-xl bg-white px-5 py-2.5 text-[11px] font-light text-primary-deep transition-all hover:bg-white/90 active:scale-[0.97]"
                 >
                   تصفح الدورات
-                </a>
+                </Link>
               </div>
             </div>
           </div>
@@ -373,12 +374,12 @@ export const DesktopHero = ({
                 >
                   طلب حصة مجانية
                 </a>
-                <a
-                  href="#library-categories"
+                <Link
+                  to="/courses"
                   className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/10 px-6 py-3 text-sm font-light text-white backdrop-blur-sm transition-all hover:bg-white/15 active:scale-[0.97] dark:bg-white/5"
                 >
                   تصفح الدورات
-                </a>
+                </Link>
               </div>
 
               {/* Stats */}
