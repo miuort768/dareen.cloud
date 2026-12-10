@@ -87,9 +87,8 @@ const AnimatedStatCard = ({
         ref.current = el
       }}
       className={cn(
-        'group relative flex flex-row items-center gap-2.5 overflow-hidden rounded-2xl border sm:gap-3',
+        'relative flex flex-row items-center gap-2.5 overflow-hidden rounded-2xl border sm:gap-3',
         'bg-card px-3 py-2.5 text-start shadow-elevation-1 sm:px-3.5 sm:py-3',
-        'transition-all duration-normal hover:-translate-y-0.5 hover:shadow-elevation-2',
         'last:col-span-2 md:last:col-span-1',
         cardBorder,
       )}
@@ -98,7 +97,6 @@ const AnimatedStatCard = ({
       <div
         className={cn(
           'flex h-9 w-9 shrink-0 items-center justify-center rounded-xl shadow-elevation-1 sm:h-10 sm:w-10',
-          'transition-transform duration-normal group-hover:scale-105',
           iconBg,
           iconColor,
         )}
