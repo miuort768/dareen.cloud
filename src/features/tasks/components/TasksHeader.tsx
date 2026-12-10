@@ -181,8 +181,8 @@ export const TasksHeader = ({
 
         {/* شريط الأدوات */}
         <div className="rounded-2xl border border-border bg-card p-3 shadow-elevation-1 md:p-4">
-          <div className="flex flex-col gap-2 lg:flex-row lg:items-center">
-            <div className="relative flex-1 lg:max-w-sm">
+          <div className="flex flex-wrap items-center gap-3">
+            <div className="relative min-w-[220px] flex-1 lg:max-w-xs">
               <Search size={14} className="absolute start-3 top-1/2 -translate-y-1/2 text-muted" />
               <input
                 type="text"
@@ -203,7 +203,7 @@ export const TasksHeader = ({
                     onClick={() => onFilterStatusChange(f.value as StatusFilter)}
                     aria-pressed={active}
                     className={cn(
-                      'whitespace-nowrap rounded-full px-3.5 py-1.5 text-micro font-normal transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus',
+                      'min-h-9 whitespace-nowrap rounded-full px-3.5 py-1.5 text-xs font-medium transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus',
                       active
                         ? 'bg-primary text-on-primary shadow-elevation-1'
                         : 'border border-border bg-card text-muted hover:border-primary/20 hover:text-main',
@@ -213,11 +213,15 @@ export const TasksHeader = ({
                   </button>
                 )
               })}
-              <button type="button" onClick={onAdd} className={cn('h-10 lg:ms-auto', ADD_BUTTON)}>
-                <Plus size={14} />
-                مهمة جديدة
-              </button>
             </div>
+            <button
+              type="button"
+              onClick={onAdd}
+              className={cn('ms-auto h-10 shrink-0', ADD_BUTTON)}
+            >
+              <Plus size={14} />
+              مهمة جديدة
+            </button>
           </div>
         </div>
 
