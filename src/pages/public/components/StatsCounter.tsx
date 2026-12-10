@@ -87,9 +87,10 @@ const AnimatedStatCard = ({
         ref.current = el
       }}
       className={cn(
-        'group relative flex flex-col items-center gap-3 overflow-hidden rounded-b-2xl rounded-t-none border border-border',
-        'bg-card px-3 py-5 text-center shadow-elevation-1',
-        'transition-all duration-normal hover:-translate-y-1 hover:shadow-elevation-2',
+        'group relative flex flex-row items-center gap-2.5 overflow-hidden rounded-2xl border border-border sm:gap-3',
+        'bg-card px-3 py-2.5 text-start shadow-elevation-1 sm:px-3.5 sm:py-3',
+        'transition-all duration-normal hover:-translate-y-0.5 hover:shadow-elevation-2',
+        'last:col-span-2 md:last:col-span-1',
       )}
     >
       {/* Top accent bar */}
@@ -98,29 +99,28 @@ const AnimatedStatCard = ({
       {/* Icon badge */}
       <div
         className={cn(
-          'flex h-12 w-12 shrink-0 items-center justify-center rounded-xl shadow-elevation-1',
-          'transition-transform duration-normal group-hover:scale-110',
+          'flex h-9 w-9 shrink-0 items-center justify-center rounded-xl shadow-elevation-1 sm:h-10 sm:w-10',
+          'transition-transform duration-normal group-hover:scale-105',
           iconBg,
           iconColor,
         )}
       >
-        <Icon size={22} strokeWidth={1.75} aria-hidden="true" />
+        <Icon size={18} strokeWidth={1.75} aria-hidden="true" />
       </div>
 
-      {/* Number */}
-      <div className="flex flex-col items-center gap-0.5">
+      {/* Number & Label */}
+      <div className="flex min-w-0 flex-col items-start">
         <p
           className={cn(
-            'font-dash text-3xl font-black tabular-nums leading-none tracking-tight sm:text-4xl',
+            'font-dash text-lg font-black tabular-nums leading-tight tracking-tight sm:text-xl',
             numColor,
           )}
         >
           {value.toLocaleString('en')}
-          <span className="ms-0.5 text-2xl">{suffix}</span>
+          {suffix && <span className="ms-0.5 text-sm sm:text-base">{suffix}</span>}
         </p>
 
-        {/* Label */}
-        <p className="mt-1 text-xs font-bold text-muted">{label}</p>
+        <p className="truncate text-[11px] font-bold leading-snug text-muted sm:text-xs">{label}</p>
       </div>
     </div>
   )
