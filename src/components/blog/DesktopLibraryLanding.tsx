@@ -307,12 +307,6 @@ export const DesktopLibraryLanding = ({
               >
                 <div
                   className={cn(
-                    'absolute bottom-0 end-0 top-0 w-1 rounded-l-xl opacity-0 transition-opacity duration-300 group-hover:opacity-100',
-                    s.dot,
-                  )}
-                />
-                <div
-                  className={cn(
                     'absolute inset-0 bg-gradient-to-br opacity-0 transition-opacity duration-300 group-hover:opacity-100',
                     s.gradient,
                   )}
