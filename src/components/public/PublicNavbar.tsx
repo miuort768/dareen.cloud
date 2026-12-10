@@ -155,7 +155,7 @@ export const PublicNavbar = () => {
                       <Image
                         src={currentUser.avatar}
                         alt={currentUser.name}
-                        className="h-full w-full"
+                        className="h-full w-full object-cover"
                       />
                     ) : (
                       <div className="flex h-full w-full items-center justify-center bg-primary-soft dark:bg-primary">
