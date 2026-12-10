@@ -140,8 +140,8 @@ export const Modal: React.FC<ModalProps> = ({ isOpen, onClose, title, children, 
               <button
                 onClick={handleClose}
                 className={cn(
-                  'ms-auto rounded-card text-muted outline-none transition-colors hover:bg-hover hover:text-main focus-visible:ring-2 focus-visible:ring-focus',
-                  isDesktop ? 'p-1.5' : 'flex h-11 w-11 items-center justify-center',
+                  'ms-auto flex shrink-0 items-center justify-center rounded-full bg-error text-on-error outline-none transition-colors hover:bg-error-hover focus-visible:ring-2 focus-visible:ring-focus',
+                  isDesktop ? 'h-8 w-8' : 'h-11 w-11',
                 )}
                 aria-label="إغلاق"
               >
