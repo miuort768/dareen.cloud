@@ -18,7 +18,7 @@ export const TaskCard = ({ task, onUpdateStatus, onDelete }: TaskCardProps) => {
   return (
     <div
       className={cn(
-        'group relative flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-border bg-card p-5 shadow-soft transition-all duration-normal hover:-translate-y-0.5 hover:shadow-elevation-1',
+        'group relative flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-border bg-card p-4 shadow-elevation-1 transition-all duration-normal hover:-translate-y-0.5 hover:shadow-elevation-2 sm:p-5',
         isCompleted && 'opacity-65',
         !isCompleted && priority.bar,
       )}
@@ -117,7 +117,7 @@ export const EmptyTaskState = () => (
     <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-primary shadow-soft">
       <ClipboardList size={24} className="text-on-primary" />
     </div>
-    <h2 className="mb-1 text-base font-light text-main">قائمة المهام</h2>
+    <h2 className="mb-1 text-sm font-bold text-main">لا توجد مهام مطابقة</h2>
     <p className="text-micro font-normal uppercase tracking-wider text-primary">
       لم يتم العثور على مهام تطابق معايير البحث
     </p>

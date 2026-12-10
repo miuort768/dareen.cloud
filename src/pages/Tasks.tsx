@@ -119,7 +119,7 @@ export const Tasks = () => {
         className="from-primary/8 relative hidden min-h-full bg-gradient-to-b via-background to-background md:block"
         dir="rtl"
       >
-        <div className="space-y-4 px-2 pb-16 md:pb-12">
+        <div className="mx-auto max-w-page space-y-5 px-4 pb-16 pt-4 md:px-6 md:pb-12">
           {/* Hero — بنفس لغة صفحة أبنائي */}
           <TasksHeader
             stats={stats}
