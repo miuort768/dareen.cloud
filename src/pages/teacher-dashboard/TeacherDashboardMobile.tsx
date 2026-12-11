@@ -210,10 +210,6 @@ export const TeacherDashboardMobile = ({
     [],
   )
 
-  const scrollToQuickActions = () => {
-    quickActionsRef.current?.scrollIntoView({ behavior: 'smooth' })
-  }
-
   return (
     <div
       className="overview-mobile-scope min-h-full overflow-x-hidden bg-background pb-8 font-teacher text-main transition-colors duration-500"
@@ -250,11 +246,11 @@ export const TeacherDashboardMobile = ({
           logoIcon={<GraduationCap size={22} className="text-on-accent" strokeWidth={2.2} />}
           notificationCount={lowBalanceStudents.length}
           onNotificationClick={() => navigate('/announcements')}
-          contextLabel="جدول الحصص والطلاب المسندين"
         />
 
         {/* 2. Petly Style Hero Banner */}
         <OverviewHero
+          compact
           badge="يوم دراسي متميز"
           badgeIcon={<BookOpen size={12} className="text-primary" />}
           title={`مرحباً، أ. ${firstName}`}
@@ -263,16 +259,7 @@ export const TeacherDashboardMobile = ({
               ? `حصتك التالية مع ${nextSession.studentName || 'الطالب'} في تمام الساعة ${nextSession.time || 'اليوم'}`
               : 'أهلاً بكِ في لوحة التعليم والتدريب، جاهزون لبدء حصص اليوم بكل نشاط!'
           }
-          metric={{
-            value: `${stats.todaySessions} حصص`,
-            label: 'حصص اليوم',
-          }}
-          chips={[
-            { label: 'الطلاب المسندين', value: stats.totalStudents },
-            { label: 'الحصص المكتملة', value: stats.completedSessions },
-          ]}
-          ctaText="إجراءات سريعة"
-          onCtaClick={scrollToQuickActions}
+          chips={[{ label: 'الحصص المكتملة', value: stats.completedSessions }]}
           illustration={
             <div className="backdrop-blur-xs relative flex h-24 w-24 items-center justify-center rounded-[24px] border border-primary/25 bg-gradient-to-br from-primary/20 via-primary/10 to-surface p-3 text-primary shadow-elevation-2">
               <div className="absolute inset-1 rounded-[20px] border border-dashed border-primary/30" />
@@ -290,6 +277,7 @@ export const TeacherDashboardMobile = ({
 
         {/* 4. Category Pills Row */}
         <OverviewCategoryPills
+          compact
           categories={categories}
           activeId={activeCategory}
           onSelect={setActiveCategory}

@@ -13,6 +13,7 @@ export interface OverviewCategoryPillsProps {
   categories: OverviewCategoryItem[]
   activeId: string
   onSelect: (id: string) => void
+  compact?: boolean
   className?: string
 }
 
@@ -20,6 +21,7 @@ export const OverviewCategoryPills: React.FC<OverviewCategoryPillsProps> = ({
   categories,
   activeId,
   onSelect,
+  compact = false,
   className,
 }) => {
   return (
@@ -40,7 +42,8 @@ export const OverviewCategoryPills: React.FC<OverviewCategoryPillsProps> = ({
             type="button"
             onClick={() => onSelect(cat.id)}
             className={cn(
-              'group relative flex min-h-[40px] shrink-0 flex-row items-center justify-center gap-2 rounded-full px-4 py-2 outline-none transition-all duration-normal focus-visible:ring-2 focus-visible:ring-focus active:scale-[0.96]',
+              'group relative flex shrink-0 flex-row items-center justify-center rounded-full outline-none transition-all duration-normal focus-visible:ring-2 focus-visible:ring-focus active:scale-[0.96]',
+              compact ? 'min-h-[32px] gap-1.5 px-2.5 py-1' : 'min-h-[40px] gap-2 px-4 py-2',
               isActive
                 ? 'bg-primary font-medium text-on-primary shadow-elevation-2 ring-1 ring-primary'
                 : 'border-border/80 border bg-card text-muted shadow-elevation-1 hover:border-primary/30 hover:text-main',
@@ -49,17 +52,25 @@ export const OverviewCategoryPills: React.FC<OverviewCategoryPillsProps> = ({
             {/* Icon container */}
             <div
               className={cn(
-                'flex h-8 w-8 items-center justify-center rounded-xl transition-colors',
+                'flex items-center justify-center rounded-xl transition-colors',
+                compact ? 'h-5 w-5' : 'h-8 w-8',
                 isActive
                   ? 'bg-black/10 text-on-accent dark:bg-white/10'
                   : 'text-muted group-hover:text-main',
               )}
             >
-              {Icon && <Icon size={18} strokeWidth={isActive ? 2.3 : 1.8} />}
+              {Icon && <Icon size={compact ? 14 : 18} strokeWidth={isActive ? 2.3 : 1.8} />}
             </div>
 
             {/* Label */}
-            <span className="whitespace-nowrap text-[11px] leading-none">{cat.label}</span>
+            <span
+              className={cn(
+                'whitespace-nowrap leading-none',
+                compact ? 'text-[10px]' : 'text-[11px]',
+              )}
+            >
+              {cat.label}
+            </span>
 
             {/* Optional count badge */}
             {typeof cat.count === 'number' && (

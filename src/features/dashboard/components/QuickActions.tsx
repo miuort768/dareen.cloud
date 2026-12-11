@@ -14,7 +14,8 @@ const actions = [
     subtitle: 'المستحقات المالية',
     icon: Wallet,
     href: '/teacher-payment-history',
-    iconTone: 'bg-warning-soft text-warning-strong',
+    iconTone: 'bg-warning text-on-warning',
+    cardTone: 'bg-warning-soft/50 border-warning/25 hover:bg-warning-soft',
     borderTone: 'hover:border-warning',
   },
   {
@@ -22,7 +23,8 @@ const actions = [
     subtitle: 'محادثات الطلاب',
     icon: MessageCircle,
     href: '/chat',
-    iconTone: 'bg-primary-soft text-primary',
+    iconTone: 'bg-primary text-on-primary',
+    cardTone: 'bg-primary-soft/50 border-primary/25 hover:bg-primary-soft',
     borderTone: 'hover:border-primary',
   },
   {
@@ -30,7 +32,8 @@ const actions = [
     subtitle: 'المجتمع التعليمي',
     icon: MessagesSquare,
     href: '/forum',
-    iconTone: 'bg-success-soft text-success-strong',
+    iconTone: 'bg-success text-on-success',
+    cardTone: 'bg-success-soft/50 border-success/25 hover:bg-success-soft',
     borderTone: 'hover:border-success',
   },
   {
@@ -38,7 +41,8 @@ const actions = [
     subtitle: 'المواعيد الأسبوعية',
     icon: CalendarDays,
     href: '/schedule',
-    iconTone: 'bg-info-soft text-info-strong',
+    iconTone: 'bg-info text-on-info',
+    cardTone: 'bg-info-soft/50 border-info/25 hover:bg-info-soft',
     borderTone: 'hover:border-info',
   },
 ]
@@ -69,8 +73,9 @@ export const QuickActions = ({ showQuickLinks = true, withHeader = true }: Quick
               onClick={() => navigate(action.href)}
               aria-label={action.title}
               className={cn(
-                'group relative flex min-h-[58px] flex-col items-center justify-center gap-1.5 rounded-2xl border border-border bg-card p-2.5 text-center transition-colors duration-normal',
-                'shadow-elevation-1 hover:-translate-y-0.5 hover:bg-surface hover:shadow-elevation-2',
+                'group relative flex min-h-[58px] flex-col items-center justify-center gap-1.5 rounded-2xl border p-2.5 text-center transition-colors duration-normal',
+                'shadow-elevation-1 hover:-translate-y-0.5 hover:shadow-elevation-2',
+                action.cardTone,
                 action.borderTone,
                 'outline-none focus-visible:ring-2 focus-visible:ring-focus active:scale-[0.98]',
               )}

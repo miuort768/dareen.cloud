@@ -107,6 +107,7 @@ export const SmartNotifications = ({
       <DashboardSectionHead
         icon={BellRing}
         title="مركز التنبيهات"
+        tone="error"
         afterTitle={
           urgencyLabel ? (
             <span

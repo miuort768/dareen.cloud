@@ -25,6 +25,7 @@ export interface OverviewHeroProps {
     label: string
     value: string | number
   }>
+  compact?: boolean
   className?: string
 }
 
@@ -38,6 +39,7 @@ export const OverviewHero: React.FC<OverviewHeroProps> = ({
   onCtaClick,
   metric,
   chips,
+  compact = false,
   className,
 }) => {
   return (
@@ -68,11 +70,28 @@ export const OverviewHero: React.FC<OverviewHeroProps> = ({
       <div className="relative z-10 flex items-center justify-between gap-4">
         {/* Main Info */}
         <div className="min-w-0 flex-1 space-y-2">
-          {/* Badge Pill */}
-          {badge && (
-            <div className="shadow-xs backdrop-blur-xs inline-flex items-center gap-1.5 rounded-full border border-primary/20 bg-primary/10 px-3 py-1 text-[11px] font-medium text-primary">
-              {badgeIcon || <Sparkles size={12} className="animate-pulse text-primary" />}
-              <span>{badge}</span>
+          {/* Badge Pill (+ inline chips when compact) */}
+          {(badge || (compact && chips && chips.length > 0)) && (
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              {badge && (
+                <div className="shadow-xs backdrop-blur-xs inline-flex items-center gap-1.5 rounded-full border border-primary/20 bg-primary/10 px-3 py-1 text-[11px] font-medium text-primary">
+                  {badgeIcon || <Sparkles size={12} className="animate-pulse text-primary" />}
+                  <span>{badge}</span>
+                </div>
+              )}
+              {compact && chips && chips.length > 0 && (
+                <div className="flex flex-wrap items-center gap-1.5">
+                  {chips.map((chip, idx) => (
+                    <div
+                      key={idx}
+                      className="border-border/80 bg-surface/90 backdrop-blur-xs inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-[10px] font-normal text-main"
+                    >
+                      <span className="text-muted">{chip.label}:</span>
+                      <span className="font-dash font-medium text-primary">{chip.value}</span>
+                    </div>
+                  ))}
+                </div>
+              )}
             </div>
           )}
 
@@ -80,10 +99,17 @@ export const OverviewHero: React.FC<OverviewHeroProps> = ({
           <h2 className="text-xl font-medium leading-tight tracking-tight text-main">{title}</h2>
 
           {/* Subtitle */}
-          <p className="line-clamp-2 text-xs font-medium leading-relaxed text-muted">{subtitle}</p>
+          <p
+            className={cn(
+              'line-clamp-2 font-medium leading-relaxed text-muted',
+              compact ? 'text-[11px]' : 'text-xs',
+            )}
+          >
+            {subtitle}
+          </p>
 
           {/* Chips Row (Optional quick insights) */}
-          {chips && chips.length > 0 && (
+          {!compact && chips && chips.length > 0 && (
             <div className="flex flex-wrap items-center gap-2 pt-1">
               {chips.map((chip, idx) => (
                 <div

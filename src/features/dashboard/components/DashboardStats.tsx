@@ -244,7 +244,7 @@ export const DashboardStats = ({ stats, isTeacher, carousel = false }: Dashboard
             variant={card.variant}
             watermark
             unit={card.prefix}
-            className="h-full"
+            className={isTeacher ? 'h-full !p-3 sm:!p-3.5' : 'h-full'}
           />
         </motion.div>
       ))}

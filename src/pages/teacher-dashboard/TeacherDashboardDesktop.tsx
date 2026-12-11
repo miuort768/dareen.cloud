@@ -95,10 +95,14 @@ export const TeacherDashboardDesktop = ({
 
       {/* ── Main 2-col grid ── */}
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-        {/* Primary: Live Sessions + Timeline + Top Attendance */}
+        {/* Primary: Live Sessions + Tasks + Timeline + Top Attendance */}
         <div className="space-y-6 lg:col-span-8">
           <SectionCard delay={0.1}>
             <LiveSessions />
+          </SectionCard>
+
+          <SectionCard delay={0.12}>
+            <TasksAndRequests tasks={tasks} limit={3} />
           </SectionCard>
 
           {timeline.length > 0 && (
@@ -112,7 +116,7 @@ export const TeacherDashboardDesktop = ({
           </SectionCard>
         </div>
 
-        {/* Sidebar: Quick Actions + Announcements + Notifications + Tasks */}
+        {/* Sidebar: Quick Actions + Announcements + Notifications */}
         <div className="space-y-6 lg:col-span-4">
           <SectionCard delay={0.12}>
             <QuickActions showQuickLinks={true} />
@@ -127,10 +131,6 @@ export const TeacherDashboardDesktop = ({
               lowBalanceStudents={lowBalanceStudents}
               focusStudents={focusStudents || []}
             />
-          </SectionCard>
-
-          <SectionCard delay={0.22}>
-            <TasksAndRequests tasks={tasks} limit={3} />
           </SectionCard>
         </div>
       </div>
