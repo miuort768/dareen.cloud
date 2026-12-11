@@ -232,7 +232,7 @@ export const StudentDashboardMobile = ({
         </div>
       </motion.div>
 
-      <div className="mx-auto max-w-page space-y-4 px-2.5 pb-8 pt-2 sm:px-4">
+      <div className="mx-auto max-w-page space-y-4 px-0.5 pb-8 pt-2 sm:px-4">
         {/* 1. Petly Style Top Header */}
         <OverviewHeader
           appName="أكاديمية دارين"

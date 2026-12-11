@@ -206,7 +206,7 @@ export const Announcements = () => {
         <div className="absolute -top-16 end-[8%] h-56 w-56 rounded-full bg-primary/5 blur-3xl" />
       </div>
 
-      <div className="relative z-10 mx-auto max-w-page space-y-4 px-4 pt-3 md:space-y-5 md:px-6 md:pt-8">
+      <div className="relative z-10 mx-auto max-w-page space-y-4 px-1 pt-3 sm:px-4 md:space-y-5 md:px-6 md:pt-8">
         {/* Header — unified PageHeader pattern */}
         <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
           <PageHeader

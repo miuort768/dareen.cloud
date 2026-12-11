@@ -72,7 +72,7 @@ export const TeacherDashboard = () => {
   // gated with `md:hidden` / `hidden md:block`; that double gate is what let the
   // 768–1023px band fall through to the desktop shell while CSS hid its wrapper.
   const nonCriticalBanner = nonCriticalErrors ? (
-    <div className="mx-auto w-full max-w-page px-2.5 pt-3 sm:px-4 md:px-6">
+    <div className="mx-auto w-full max-w-page px-0 pt-3 sm:px-4 md:px-6">
       <ErrorBanner message="تعذّر تحميل بعض البيانات (الفواتير / المصروفات). بقية اللوحة تعمل بشكل طبيعي." />
     </div>
   ) : null
