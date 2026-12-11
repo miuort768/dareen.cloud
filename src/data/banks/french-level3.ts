@@ -34,8 +34,12 @@ export const frenchLevel3: LevelBank = {
         ['Négociation', 'تفاوض'],
         ['Motivation', 'تحفيز'],
         ['Confiance', 'ثقة'],
-        ['Équilibre', 'توازن'],
+        ['Equilibre', 'توازن'],
         ['Progrès', 'تقدم'],
+        ['Intégrité', 'نزاهة'],
+        ['Diplomatie', 'دبلوماسية'],
+        ['Consensus', 'إجماع'],
+        ['Référence', 'مرجع'],
       ],
     },
     {

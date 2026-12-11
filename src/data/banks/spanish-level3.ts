@@ -36,6 +36,10 @@ export const spanishLevel3: LevelBank = {
         ['Confianza', 'ثقة'],
         ['Equilibrio', 'توازن'],
         ['Progreso', 'تقدم'],
+        ['Integridad', 'نزاهة'],
+        ['Diplomacia', 'دبلوماسية'],
+        ['Consenso', 'إجماع'],
+        ['Referencia', 'مرجع'],
       ],
     },
     {

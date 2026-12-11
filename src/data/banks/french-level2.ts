@@ -29,6 +29,10 @@ export const frenchLevel2: LevelBank = {
         ['Prenez soin de vous.', 'اعتنِ بنفسك.'],
         ['Bon appétit !', 'شهية طيبة!'],
         ['Félicitations !', 'تهانينا!'],
+        ['D’où venez-vous ?', 'من أين أنت؟'],
+        ['J’habite dans une grande ville.', 'أعيش في مدينة كبيرة.'],
+        ['Pouvez-vous répéter ?', 'هل يمكنك التكرار؟'],
+        ['Ce n’est pas grave.', 'لا بأس.'],
       ],
     },
     {

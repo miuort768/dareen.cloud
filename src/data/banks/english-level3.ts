@@ -38,6 +38,12 @@ export const englishLevel3: LevelBank = {
         ['Negotiation', 'تفاوض'],
         ['Leadership', 'قيادة'],
         ['Motivation', 'تحفيز'],
+        ['Resilience', 'مرونة'],
+        ['Integrity', 'نزاهة'],
+        ['Diplomacy', 'دبلوماسية'],
+        ['Consensus', 'إجماع'],
+        ['Benchmark', 'معيار مرجعي'],
+        ['Paradigm', 'نموذج فكري'],
       ],
     },
     {

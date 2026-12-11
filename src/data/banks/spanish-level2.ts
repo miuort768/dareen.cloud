@@ -29,6 +29,10 @@ export const spanishLevel2: LevelBank = {
         ['Cuídate mucho.', 'اعتنِ بنفسك.'],
         ['¡Buen provecho!', 'شهية طيبة!'],
         ['¡Felicidades!', 'تهانينا!'],
+        ['¿De dónde eres?', 'من أين أنت؟'],
+        ['Vivo en una ciudad grande.', 'أعيش في مدينة كبيرة.'],
+        ['¿Puede repetir eso?', 'هل يمكنك تكرار ذلك؟'],
+        ['No importa.', 'لا يهم.'],
       ],
     },
     {

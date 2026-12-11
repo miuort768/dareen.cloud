@@ -31,6 +31,12 @@ export const englishLevel2: LevelBank = {
         ['That sounds great!', 'هذا يبدو رائعاً!'],
         ['I agree with you.', 'أتفق معك.'],
         ['Take care of yourself.', 'اعتنِ بنفسك.'],
+        ['What is your favorite color?', 'ما هو لونك المفضل؟'],
+        ['I am learning English.', 'أنا أتعلم الإنجليزية.'],
+        ['Where are you from?', 'من أين أنت؟'],
+        ['I live in a big city.', 'أعيش في مدينة كبيرة.'],
+        ['Can you repeat that?', 'هل يمكنك تكرار ذلك؟'],
+        ['It doesn’t matter.', 'لا يهم.'],
       ],
     },
     {
