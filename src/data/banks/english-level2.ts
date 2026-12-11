@@ -37,6 +37,12 @@ export const englishLevel2: LevelBank = {
         ['I live in a big city.', 'أعيش في مدينة كبيرة.'],
         ['Can you repeat that?', 'هل يمكنك تكرار ذلك؟'],
         ['It doesn’t matter.', 'لا يهم.'],
+        ['I am sorry to hear that.', 'يؤسفني سماع ذلك.'],
+        ['Congratulations!', 'تهانينا!'],
+        ['Good luck!', 'حظاً موفقاً!'],
+        ['Be careful!', 'كن حذراً!'],
+        ['Everything will be fine.', 'سيكون كل شيء على ما يرام.'],
+        ['I appreciate your help.', 'أقدّر مساعدتك.'],
       ],
     },
     {

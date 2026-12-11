@@ -33,6 +33,10 @@ export const frenchLevel2: LevelBank = {
         ['J’habite dans une grande ville.', 'أعيش في مدينة كبيرة.'],
         ['Pouvez-vous répéter ?', 'هل يمكنك التكرار؟'],
         ['Ce n’est pas grave.', 'لا بأس.'],
+        ['Bonne chance !', 'حظاً موفقاً!'],
+        ['Faites attention !', 'انتبه!'],
+        ['Tout ira bien.', 'سيكون كل شيء على ما يرام.'],
+        ['Je vous remercie de votre aide.', 'أشكرك على مساعدتك.'],
       ],
     },
     {

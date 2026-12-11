@@ -33,6 +33,10 @@ export const spanishLevel2: LevelBank = {
         ['Vivo en una ciudad grande.', 'أعيش في مدينة كبيرة.'],
         ['¿Puede repetir eso?', 'هل يمكنك تكرار ذلك؟'],
         ['No importa.', 'لا يهم.'],
+        ['¡Buena suerte!', 'حظاً موفقاً!'],
+        ['¡Ten cuidado!', 'كن حذراً!'],
+        ['Todo estará bien.', 'سيكون كل شيء على ما يرام.'],
+        ['Agradezco tu ayuda.', 'أقدّر مساعدتك.'],
       ],
     },
     {

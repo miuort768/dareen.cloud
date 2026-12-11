@@ -40,6 +40,10 @@ export const spanishLevel3: LevelBank = {
         ['Diplomacia', 'دبلوماسية'],
         ['Consenso', 'إجماع'],
         ['Referencia', 'مرجع'],
+        ['Sinergia', 'تآزر'],
+        ['Trayectoria', 'مسار'],
+        ['Coherencia', 'تماسك'],
+        ['Ambigüedad', 'غموض'],
       ],
     },
     {

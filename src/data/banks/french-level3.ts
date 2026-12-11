@@ -40,6 +40,10 @@ export const frenchLevel3: LevelBank = {
         ['Diplomatie', 'دبلوماسية'],
         ['Consensus', 'إجماع'],
         ['Référence', 'مرجع'],
+        ['Synergie', 'تآزر'],
+        ['Trajectoire', 'مسار'],
+        ['Cohérence', 'تماسك'],
+        ['Ambiguïté', 'غموض'],
       ],
     },
     {

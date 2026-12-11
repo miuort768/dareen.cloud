@@ -44,6 +44,12 @@ export const englishLevel3: LevelBank = {
         ['Consensus', 'إجماع'],
         ['Benchmark', 'معيار مرجعي'],
         ['Paradigm', 'نموذج فكري'],
+        ['Synergy', 'تآزر'],
+        ['Trajectory', 'مسار'],
+        ['Volatility', 'تقلب'],
+        ['Equilibrium', 'توازن'],
+        ['Ambiguity', 'غموض'],
+        ['Coherence', 'تماسك'],
       ],
     },
     {
