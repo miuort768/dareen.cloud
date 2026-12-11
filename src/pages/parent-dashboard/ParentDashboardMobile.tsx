@@ -238,6 +238,7 @@ export const ParentDashboardMobile = ({
         />
         {/* 2. Petly Style Hero Banner */}
         <OverviewHero
+          compact
           badge="متابعة أداء الأبناء"
           badgeIcon={<HeartHandshake size={12} className="text-primary" />}
           title="أهلاً بك، ولي الأمر"
@@ -267,6 +268,7 @@ export const ParentDashboardMobile = ({
         />
         {/* 4. Category Pills Row */}
         <OverviewCategoryPills
+          compact
           categories={categories}
           activeId={activeCategory}
           onSelect={setActiveCategory}

@@ -245,6 +245,7 @@ export const StudentDashboardMobile = ({
 
         {/* 2. Petly Style Hero Banner */}
         <OverviewHero
+          compact
           badge={`الرتبة: ${rank.name}`}
           badgeIcon={<Trophy size={12} className="text-primary" />}
           title={`أهلاً بك، يا ${firstName}`}
@@ -280,6 +281,7 @@ export const StudentDashboardMobile = ({
 
         {/* 4. Category Pills Row */}
         <OverviewCategoryPills
+          compact
           categories={categories}
           activeId={activeCategory}
           onSelect={setActiveCategory}
