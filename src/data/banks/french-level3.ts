@@ -44,6 +44,8 @@ export const frenchLevel3: LevelBank = {
         ['Trajectoire', 'مسار'],
         ['Cohérence', 'تماسك'],
         ['Ambiguïté', 'غموض'],
+        ['Faisabilité', 'جدوى'],
+        ['Optimisation', 'تحسين'],
       ],
     },
     {

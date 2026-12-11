@@ -84,6 +84,12 @@ export const spanishLevel1: LevelBank = {
         ['Desayuno', 'فطور'],
         ['Almuerzo', 'غداء'],
         ['Cena', 'عشاء'],
+        ['Cocina', 'مطبخ'],
+        ['Habitación', 'غرفة نوم'],
+        ['Jardín', 'حديقة'],
+        ['Calle', 'شارع'],
+        ['Mercado', 'سوق'],
+        ['Hospital', 'مستشفى'],
       ],
     },
     {

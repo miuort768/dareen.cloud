@@ -50,6 +50,10 @@ export const englishLevel3: LevelBank = {
         ['Equilibrium', 'توازن'],
         ['Ambiguity', 'غموض'],
         ['Coherence', 'تماسك'],
+        ['Feasibility', 'جدوى'],
+        ['Mitigation', 'تخفيف'],
+        ['Optimization', 'تحسين'],
+        ['Compliance', 'امتثال'],
       ],
     },
     {

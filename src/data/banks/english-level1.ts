@@ -92,6 +92,13 @@ export const englishLevel1: LevelBank = {
         ['Breakfast', 'فطور'],
         ['Lunch', 'غداء'],
         ['Dinner', 'عشاء'],
+        ['Kitchen', 'مطبخ'],
+        ['Bedroom', 'غرفة نوم'],
+        ['Bathroom', 'حمام'],
+        ['Garden', 'حديقة'],
+        ['Street', 'شارع'],
+        ['Market', 'سوق'],
+        ['Hospital', 'مستشفى'],
       ],
     },
     {

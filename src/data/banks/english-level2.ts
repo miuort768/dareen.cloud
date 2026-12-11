@@ -43,6 +43,10 @@ export const englishLevel2: LevelBank = {
         ['Be careful!', 'كن حذراً!'],
         ['Everything will be fine.', 'سيكون كل شيء على ما يرام.'],
         ['I appreciate your help.', 'أقدّر مساعدتك.'],
+        ['What do you mean?', 'ماذا تقصد؟'],
+        ['I am not sure about that.', 'لست متأكداً من ذلك.'],
+        ['Please have a seat.', 'تفضل بالجلوس.'],
+        ['Enjoy your meal!', 'استمتع بوجبتك!'],
       ],
     },
     {

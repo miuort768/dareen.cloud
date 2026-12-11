@@ -37,6 +37,8 @@ export const frenchLevel2: LevelBank = {
         ['Faites attention !', 'انتبه!'],
         ['Tout ira bien.', 'سيكون كل شيء على ما يرام.'],
         ['Je vous remercie de votre aide.', 'أشكرك على مساعدتك.'],
+        ['Que voulez-vous dire ?', 'ماذا تقصد؟'],
+        ['Asseyez-vous, s’il vous plaît.', 'تفضل بالجلوس من فضلك.'],
       ],
     },
     {

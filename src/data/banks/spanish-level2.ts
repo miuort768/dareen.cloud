@@ -37,6 +37,8 @@ export const spanishLevel2: LevelBank = {
         ['¡Ten cuidado!', 'كن حذراً!'],
         ['Todo estará bien.', 'سيكون كل شيء على ما يرام.'],
         ['Agradezco tu ayuda.', 'أقدّر مساعدتك.'],
+        ['¿Qué quieres decir?', 'ماذا تقصد؟'],
+        ['Siéntate, por favor.', 'تفضل بالجلوس من فضلك.'],
       ],
     },
     {

@@ -84,6 +84,12 @@ export const frenchLevel1: LevelBank = {
         ['Petit-déjeuner', 'فطور'],
         ['Déjeuner', 'غداء'],
         ['Dîner', 'عشاء'],
+        ['Cuisine', 'مطبخ'],
+        ['Chambre', 'غرفة نوم'],
+        ['Jardin', 'حديقة'],
+        ['Rue', 'شارع'],
+        ['Marché', 'سوق'],
+        ['Hôpital', 'مستشفى'],
       ],
     },
     {
