@@ -6,7 +6,6 @@ import {
   CalendarDays,
   CheckCircle2,
   Clock,
-  Star,
   TrendingUp,
   Users,
   Zap,
@@ -64,182 +63,147 @@ export const TeacherHero = ({ name, stats, lowBalanceStudents }: TeacherHeroProp
   return (
     <section
       aria-label="ترحيب وإنجازات"
-      className="via-border/50 to-primary-soft/30 relative rounded-[30px] bg-gradient-to-br from-primary/20 p-1 shadow-elevation-1 transition-colors duration-normal hover:shadow-elevation-2 sm:p-1.5"
+      className="via-border/50 to-primary-soft/30 relative rounded-3xl bg-gradient-to-br from-primary/20 p-1 shadow-elevation-1 transition-colors duration-normal hover:shadow-elevation-2"
     >
-      <div className="border-border/80 relative overflow-hidden rounded-[26px] border bg-card">
+      <div className="border-border/80 relative overflow-hidden rounded-[22px] border bg-card">
         <div
           className="via-primary-soft/50 pointer-events-none absolute inset-0 bg-gradient-to-br from-primary-light to-transparent opacity-80"
           aria-hidden="true"
         />
         <div
-          className="pointer-events-none absolute -start-16 -top-16 h-64 w-64 rounded-full bg-primary/10 blur-3xl transition-opacity duration-slow lg:h-80 lg:w-80"
+          className="pointer-events-none absolute -start-12 -top-12 h-48 w-48 rounded-full bg-primary/10 blur-3xl"
           aria-hidden="true"
         />
         <div
-          className="pointer-events-none absolute -bottom-16 -end-16 h-64 w-64 rounded-full bg-accent opacity-15 blur-3xl transition-opacity duration-slow lg:h-80 lg:w-80"
-          aria-hidden="true"
-        />
-        <div
-          className="pointer-events-none absolute -end-14 -top-20 h-56 w-56 rounded-full border border-primary/10 lg:-end-20 lg:h-80 lg:w-80"
-          aria-hidden="true"
-        />
-        <div
-          className="pointer-events-none absolute -end-4 -top-8 h-28 w-28 rounded-full border border-primary/10 bg-primary/5 lg:-end-10 lg:h-40 lg:w-40"
+          className="pointer-events-none absolute -bottom-12 -end-12 h-48 w-48 rounded-full bg-accent opacity-15 blur-3xl"
           aria-hidden="true"
         />
 
-        <div className="relative z-10 flex flex-col gap-3 p-3.5 sm:gap-3.5 sm:p-4 lg:p-5">
-          <div className="grid gap-3.5 lg:grid-cols-12 lg:gap-4">
-            <div className="flex flex-col justify-between gap-3 lg:col-span-7">
-              <div className="flex flex-wrap items-start justify-between gap-2.5">
-                <div className="min-w-0">
-                  <div className="bg-surface/80 mb-1.5 inline-flex items-center gap-1.5 rounded-full border border-primary/20 px-3 py-0.5 text-[11px] font-normal text-muted shadow-soft backdrop-blur-sm">
-                    <span className="relative flex h-2 w-2">
-                      <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-success opacity-75" />
-                      <span className="relative inline-flex h-2 w-2 rounded-full bg-success" />
-                    </span>
-                    <CalendarDays size={12} className="text-primary" />
-                    <span className="font-dash">{today}</span>
-                  </div>
-
-                  <h1 className="font-teacher-heading text-lg font-black leading-tight tracking-tight text-main md:text-xl lg:text-2xl">
-                    {getGreeting()}، {firstName}
-                  </h1>
-
-                  <p className="mt-1 text-xs font-normal text-muted">
-                    ملخص يومك التعليمي وتقدم طلابك في مكان واحد
-                  </p>
-                </div>
-
-                <div
-                  className="border-border/80 bg-surface/80 flex shrink-0 flex-col items-center gap-0.5 rounded-2xl border p-2.5 shadow-elevation-1 backdrop-blur-sm transition-colors duration-normal hover:shadow-elevation-2"
-                  aria-label={`إنجاز حصص الشهر ${percent} بالمئة`}
-                >
-                  <div className="relative flex items-center justify-center">
-                    <svg
-                      width={RING_SIZE}
-                      height={RING_SIZE}
-                      viewBox={`0 0 ${RING_SIZE} ${RING_SIZE}`}
-                      className="h-11 w-11 sm:h-12 sm:w-12"
-                    >
-                      <circle
-                        cx={RING_SIZE / 2}
-                        cy={RING_SIZE / 2}
-                        r={RING_RADIUS}
-                        fill="none"
-                        stroke="currentColor"
-                        className="text-primary/15"
-                        strokeWidth={5}
-                      />
-                      <motion.circle
-                        cx={RING_SIZE / 2}
-                        cy={RING_SIZE / 2}
-                        r={RING_RADIUS}
-                        fill="none"
-                        stroke="currentColor"
-                        className="text-primary"
-                        strokeWidth={5}
-                        strokeLinecap="round"
-                        strokeDasharray={RING_CIRCUMFERENCE}
-                        initial={{ strokeDashoffset: RING_CIRCUMFERENCE }}
-                        animate={{ strokeDashoffset: RING_CIRCUMFERENCE * (1 - percent / 100) }}
-                        transition={{ duration: 1.2, ease: 'easeOut', delay: 0.3 }}
-                        transform={`rotate(-90 ${RING_SIZE / 2} ${RING_SIZE / 2})`}
-                      />
-                    </svg>
-                    <span className="absolute flex items-baseline gap-0.5">
-                      <CountUp
-                        value={percent}
-                        format={(n) => `${Math.round(n)}`}
-                        className="font-dash text-sm font-bold tabular-nums leading-none text-primary sm:text-base lg:text-lg"
-                      />
-                      <span className="text-[11px] font-bold leading-none text-primary">%</span>
-                    </span>
-                  </div>
-                  <span className="whitespace-nowrap text-[11px] font-medium text-muted">
-                    {showRing ? 'إنجاز الشهر' : 'لا حصص'}
-                  </span>
-                </div>
+        <div className="relative z-10 flex flex-col gap-3 p-3.5 sm:p-4 lg:p-5">
+          {/* Top Row: Greeting (start) + Progress & Rank (end) */}
+          <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
+            <div className="min-w-0 flex-1 space-y-1.5">
+              <div className="bg-surface/80 inline-flex items-center gap-1.5 rounded-full border border-primary/20 px-2.5 py-0.5 text-[11px] font-normal text-muted shadow-soft backdrop-blur-sm">
+                <span className="relative flex h-2 w-2">
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-success opacity-75" />
+                  <span className="relative inline-flex h-2 w-2 rounded-full bg-success" />
+                </span>
+                <CalendarDays size={12} className="text-primary" />
+                <span className="font-dash">{today}</span>
               </div>
 
-              <div className="w-full md:w-auto">
-                <div className="border-border/80 bg-surface/80 flex flex-col gap-1.5 rounded-2xl border p-2 shadow-soft backdrop-blur-sm md:flex-row md:flex-wrap md:items-center">
-                  <span className="inline-flex items-center gap-1.5 rounded-xl px-2.5 py-1 text-xs font-semibold text-main">
-                    <Users size={13} className="text-primary" />
-                    {stats.studentsCount === 1 ? 'طالب واحد' : `${stats.studentsCount} طلاب`}
-                  </span>
-                  <span className="inline-flex items-center gap-1.5 rounded-xl px-2.5 py-1 text-xs font-semibold text-main">
-                    <CalendarDays size={13} className="text-primary" />
-                    {stats.todaySessions > 0 ? `${stats.todaySessions} حصص اليوم` : 'لا حصص اليوم'}
-                  </span>
-                  <span className="inline-flex items-center gap-1.5 rounded-xl px-2.5 py-1 text-xs font-semibold text-main">
-                    <CheckCircle2 size={13} className="text-primary" />
-                    {showRing
-                      ? `${stats.monthCompletedSessions} من ${stats.monthTotalSessions}`
-                      : 'لا إنجاز بعد'}
-                  </span>
-                </div>
+              <h1 className="font-teacher-heading text-lg font-black leading-tight tracking-tight text-main sm:text-xl lg:text-2xl">
+                {getGreeting()}، {firstName}
+              </h1>
+
+              <p className="text-[11px] font-normal text-muted sm:text-xs">
+                ملخص يومك التعليمي وتقدم طلابك في مكان واحد
+              </p>
+
+              {/* Quick inline summary pills */}
+              <div className="flex flex-wrap items-center gap-1.5 pt-1">
+                <span className="border-border/70 bg-surface/80 inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[11px] font-medium text-main">
+                  <Users size={12} className="text-primary" />
+                  {stats.studentsCount === 1 ? 'طالب واحد' : `${stats.studentsCount} طلاب`}
+                </span>
+                <span className="border-border/70 bg-surface/80 inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[11px] font-medium text-main">
+                  <CalendarDays size={12} className="text-primary" />
+                  {stats.todaySessions > 0 ? `${stats.todaySessions} حصص اليوم` : 'لا حصص اليوم'}
+                </span>
+                <span className="border-border/70 bg-surface/80 inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[11px] font-medium text-main">
+                  <CheckCircle2 size={12} className="text-primary" />
+                  {showRing
+                    ? `${stats.monthCompletedSessions} من ${stats.monthTotalSessions}`
+                    : 'لا إنجاز بعد'}
+                </span>
               </div>
             </div>
 
-            <div className="lg:border-border/80 flex flex-col justify-between gap-3 lg:col-span-5 lg:gap-3.5 lg:border-s lg:ps-6">
-              <div className="flex items-center justify-between gap-2">
-                <div className="flex min-w-0 items-center gap-2.5">
-                  <div
-                    className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-accent text-on-accent shadow-gold"
-                    aria-hidden="true"
-                  >
-                    <Star size={17} fill="currentColor" />
-                  </div>
-                  <div className="min-w-0">
-                    <p className="truncate text-sm font-bold text-main">إنجازاتك التعليمية</p>
-                    <p className="text-[11px] text-muted">رتبتك وتقدمك هذا الشهر</p>
-                  </div>
-                </div>
-                <RankBadge rank={rank} size="sm" />
+            {/* Compact Progress + Rank Card */}
+            <div className="border-border/80 bg-surface/85 flex shrink-0 items-center gap-3 rounded-2xl border p-2.5 shadow-elevation-1 backdrop-blur-sm sm:p-3">
+              <div
+                className="relative flex shrink-0 items-center justify-center"
+                aria-label={`إنجاز حصص الشهر ${percent} بالمئة`}
+              >
+                <svg
+                  width={RING_SIZE}
+                  height={RING_SIZE}
+                  viewBox={`0 0 ${RING_SIZE} ${RING_SIZE}`}
+                  className="h-12 w-12"
+                >
+                  <circle
+                    cx={RING_SIZE / 2}
+                    cy={RING_SIZE / 2}
+                    r={RING_RADIUS}
+                    fill="none"
+                    stroke="currentColor"
+                    className="text-primary/15"
+                    strokeWidth={5}
+                  />
+                  <motion.circle
+                    cx={RING_SIZE / 2}
+                    cy={RING_SIZE / 2}
+                    r={RING_RADIUS}
+                    fill="none"
+                    stroke="currentColor"
+                    className="text-primary"
+                    strokeWidth={5}
+                    strokeLinecap="round"
+                    strokeDasharray={RING_CIRCUMFERENCE}
+                    initial={{ strokeDashoffset: RING_CIRCUMFERENCE }}
+                    animate={{ strokeDashoffset: RING_CIRCUMFERENCE * (1 - percent / 100) }}
+                    transition={{ duration: 1.2, ease: 'easeOut', delay: 0.3 }}
+                    transform={`rotate(-90 ${RING_SIZE / 2} ${RING_SIZE / 2})`}
+                  />
+                </svg>
+                <span className="absolute flex items-baseline gap-0.5">
+                  <CountUp
+                    value={percent}
+                    format={(n) => `${Math.round(n)}`}
+                    className="font-dash text-xs font-bold tabular-nums leading-none text-primary"
+                  />
+                  <span className="text-[10px] font-bold leading-none text-primary">%</span>
+                </span>
               </div>
 
-              {next && (
-                <div className="border-border/80 bg-surface/70 rounded-2xl border p-3.5 shadow-soft">
-                  <div className="mb-2 flex items-center justify-between">
-                    <span className="flex items-center gap-1.5 text-xs font-medium text-main">
-                      <Zap size={13} className="text-accent" />
-                      <CountUp
-                        value={points}
-                        className="font-dash font-bold tabular-nums text-primary"
-                      />
-                      <span className="text-micro font-medium text-muted">نقطة</span>
-                    </span>
-                    <span className="rounded-full bg-accent-soft px-2 py-0.5 text-[11px] font-bold tabular-nums text-accent">
-                      {xpProgress}%
-                    </span>
-                  </div>
-                  <div
-                    className="h-2.5 w-full overflow-hidden rounded-full bg-accent-soft"
-                    role="progressbar"
-                    aria-valuenow={xpProgress}
-                    aria-valuemin={0}
-                    aria-valuemax={100}
-                    aria-label="تقدم الرتبة"
-                  >
-                    <div
-                      className="h-full rounded-full bg-gradient-to-l from-accent to-accent-hover transition-colors duration-700"
-                      style={{ width: `${Math.max(xpProgress, 6)}%` }}
+              <div className="min-w-0 space-y-1.5">
+                <div className="flex items-center gap-2">
+                  <RankBadge rank={rank} size="sm" />
+                  <span className="flex items-center gap-1 text-[11px] font-semibold text-main">
+                    <Zap size={12} className="text-accent" />
+                    <CountUp
+                      value={points}
+                      className="font-dash font-bold tabular-nums text-primary"
                     />
-                  </div>
-                  <p className="mt-2 text-xs font-normal text-muted">
-                    باقي{' '}
-                    <span className="font-dash font-bold tabular-nums text-main">
-                      {pointsNeeded}
-                    </span>{' '}
-                    نقطة للترقية إلى «{next.name}»
-                  </p>
+                  </span>
                 </div>
-              )}
+                {next && (
+                  <div className="space-y-1">
+                    <div
+                      className="h-1.5 w-32 overflow-hidden rounded-full bg-accent-soft sm:w-36"
+                      role="progressbar"
+                      aria-valuenow={xpProgress}
+                      aria-valuemin={0}
+                      aria-valuemax={100}
+                      aria-label="تقدم الرتبة"
+                    >
+                      <div
+                        className="h-full rounded-full bg-gradient-to-l from-accent to-accent-hover transition-colors duration-700"
+                        style={{ width: `${Math.max(xpProgress, 6)}%` }}
+                      />
+                    </div>
+                    <p className="text-[10px] text-muted">
+                      باقي <span className="font-dash font-bold text-main">{pointsNeeded}</span> لـ
+                      «{next.name}»
+                    </p>
+                  </div>
+                )}
+              </div>
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-2.5 lg:grid-cols-4 lg:gap-3">
+          {/* Bottom 4 KPIs */}
+          <div className="grid grid-cols-2 gap-2.5 md:grid-cols-4">
             {/* صافي أرباح الشهر */}
             <div className="group rounded-2xl bg-gradient-to-br from-primary via-primary-deep to-primary-hover p-2.5 shadow-elevation-2 shadow-primary/20 transition-colors duration-normal hover:-translate-y-0.5 hover:shadow-elevation-3 lg:p-3">
               <div className="mb-1.5 flex items-center justify-between gap-2">

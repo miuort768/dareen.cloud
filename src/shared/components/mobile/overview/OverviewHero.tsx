@@ -102,7 +102,7 @@ export const OverviewHero: React.FC<OverviewHeroProps> = ({
           <p
             className={cn(
               'line-clamp-2 font-medium leading-relaxed text-muted',
-              compact ? 'text-[11px]' : 'text-xs',
+              compact ? 'text-[10px]' : 'text-xs',
             )}
           >
             {subtitle}

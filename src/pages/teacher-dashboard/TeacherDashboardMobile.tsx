@@ -8,7 +8,6 @@ import {
   Clock,
   Users,
   ListTodo,
-  AlertCircle,
   Sparkle,
   GraduationCap,
   BookOpen,
@@ -34,9 +33,7 @@ import {
   OverviewPromoBanner,
   MobileMetricGrid,
   MobileQuickActionsRow,
-  UniversalStatChipsRow,
   type OverviewCategoryItem,
-  type OverviewStatChip,
 } from '../../shared/components/mobile'
 import { DashboardStats } from '../../features/dashboard/components/DashboardStats'
 import { ModernAnnouncements } from '../../features/dashboard/components/ModernAnnouncements'
@@ -94,68 +91,13 @@ export const TeacherDashboardMobile = ({
     lastNotes: string[]
   } | null>(null)
 
-  const statChips: OverviewStatChip[] = useMemo(
-    () => [
-      {
-        label: 'حصص اليوم',
-        value: stats.todaySessions || 0,
-        icon: Calendar,
-        onClick: () => setActiveCategory('sessions'),
-        tone: 'text-info bg-info-soft',
-      },
-      {
-        label: 'نسبة الحضور',
-        value: `${stats.attendanceRate || 0}%`,
-        icon: CheckCircle,
-        onClick: () => setActiveCategory('sessions'),
-        tone:
-          (stats.attendanceRate || 0) >= 90
-            ? 'text-success bg-success-soft'
-            : 'text-warning bg-warning-soft',
-      },
-      {
-        label: 'الطلاب المسندين',
-        value: stats.totalStudents || 0,
-        icon: Users,
-        onClick: () => setActiveCategory('students'),
-        tone: 'text-primary bg-primary-soft',
-      },
-      {
-        label: 'الحصص المكتملة',
-        value: stats.completedSessions || 0,
-        icon: Clock,
-        onClick: () => setActiveCategory('sessions'),
-        tone: 'text-success bg-success-soft',
-      },
-      {
-        label: 'رصيد منخفض',
-        value: lowBalanceStudents.length,
-        icon: AlertCircle,
-        onClick: () => setActiveCategory('alerts'),
-        tone:
-          lowBalanceStudents.length > 0
-            ? 'text-error bg-error-soft'
-            : 'text-success bg-success-soft',
-      },
-    ],
-    [
-      stats.todaySessions,
-      stats.attendanceRate,
-      stats.totalStudents,
-      stats.completedSessions,
-      lowBalanceStudents.length,
-    ],
-  )
-
   const categories: OverviewCategoryItem[] = useMemo(
     () => [
       { id: 'all', label: 'الكل', icon: Sparkle },
       { id: 'sessions', label: 'حصص اليوم', icon: Clock, count: timeline.length },
-      { id: 'students', label: 'الطلاب', icon: Users, count: stats.studentsCount },
       { id: 'tasks', label: 'المهام', icon: ListTodo, count: tasks.length },
-      { id: 'alerts', label: 'التنبيهات', icon: AlertCircle, count: lowBalanceStudents.length },
     ],
-    [timeline.length, stats.studentsCount, tasks.length, lowBalanceStudents.length],
+    [timeline.length, tasks.length],
   )
 
   // Filter timeline sessions for the featured cards
@@ -246,6 +188,7 @@ export const TeacherDashboardMobile = ({
           logoIcon={<GraduationCap size={22} className="text-on-accent" strokeWidth={2.2} />}
           notificationCount={lowBalanceStudents.length}
           onNotificationClick={() => navigate('/announcements')}
+          contextLabel=""
         />
 
         {/* 2. Petly Style Hero Banner */}
@@ -283,7 +226,7 @@ export const TeacherDashboardMobile = ({
           onSelect={setActiveCategory}
         />
 
-        {/* Academy Finance Style Metric Grid (2x2) */}
+        {/* Academy Finance Style Metric Grid */}
         <MobileMetricGrid
           metrics={[
             {
@@ -295,28 +238,12 @@ export const TeacherDashboardMobile = ({
               onClick: () => navigate('/schedule'),
             },
             {
-              title: 'الطلاب المسندين',
-              value: stats.totalStudents,
-              icon: Users,
-              tone: 'success',
-              trend: { value: 'طالب نشط', isUp: true },
-              onClick: () => navigate('/students'),
-            },
-            {
               title: 'المكتملة هذا الأسبوع',
               value: stats.completedSessions,
               icon: CheckCircle,
               tone: 'info',
               trend: { value: 'مكتملة', isUp: true },
               onClick: () => navigate('/attendance'),
-            },
-            {
-              title: 'رصيد المحفظة',
-              value: (stats.walletBalance || 0) + ' د.ك',
-              icon: Wallet,
-              tone: 'accent',
-              trend: { value: 'متاح', isUp: true },
-              onClick: () => navigate('/teacher-payment-history'),
             },
           ]}
         />
@@ -327,17 +254,10 @@ export const TeacherDashboardMobile = ({
           actions={[
             { label: 'الجدول الأسبوعي', icon: Calendar, onClick: () => navigate('/schedule') },
             { label: 'تسجيل الحضور', icon: UserCheck, onClick: () => navigate('/attendance') },
-            { label: 'الطلاب المسندين', icon: Users, onClick: () => navigate('/students') },
-            {
-              label: 'التقارير الشهرية',
-              icon: FileText,
-              onClick: () => navigate('/teacher-reports'),
-            },
+            { label: 'المنتدى', icon: MessageSquare, onClick: () => navigate('/forum') },
+            { label: 'الدردشة', icon: MessageSquare, onClick: () => navigate('/chat') },
           ]}
         />
-
-        {/* Stat Chips Row - Admin Dashboard Style */}
-        <UniversalStatChipsRow chips={statChips} />
 
         {/* Announcements Banner */}
         <ModernAnnouncements />

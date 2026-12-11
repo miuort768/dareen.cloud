@@ -27,7 +27,8 @@ export const OverviewCategoryPills: React.FC<OverviewCategoryPillsProps> = ({
   return (
     <div
       className={cn(
-        'scrollbar-none -mx-1 flex snap-x snap-mandatory gap-2.5 overflow-x-auto px-1 py-1',
+        'scrollbar-none -mx-1 flex snap-x snap-mandatory overflow-x-auto px-1 py-1',
+        compact ? 'gap-1.5' : 'gap-2.5',
         className,
       )}
       dir="rtl"

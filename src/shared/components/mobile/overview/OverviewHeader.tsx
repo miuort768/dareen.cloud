@@ -69,23 +69,25 @@ export const OverviewHeader: React.FC<OverviewHeaderProps> = ({
       </div>
 
       {/* Context dropdown chip (like "Cairo, Egypt ⌄") */}
-      <div className="flex items-center">
-        <button
-          type="button"
-          onClick={() => hasOptions && setSheetOpen(true)}
-          disabled={!hasOptions}
-          className={cn(
-            'inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-normal outline-none transition-all duration-normal focus-visible:ring-2 focus-visible:ring-focus',
-            hasOptions
-              ? 'cursor-pointer text-main hover:bg-hover active:scale-[0.98]'
-              : 'cursor-default text-muted',
-          )}
-        >
-          <MapPin size={14} className="shrink-0 text-accent" />
-          <span className="truncate">{contextLabel}</span>
-          {hasOptions && <ChevronDown size={14} className="text-muted" />}
-        </button>
-      </div>
+      {contextLabel && (
+        <div className="flex items-center">
+          <button
+            type="button"
+            onClick={() => hasOptions && setSheetOpen(true)}
+            disabled={!hasOptions}
+            className={cn(
+              'inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-normal outline-none transition-all duration-normal focus-visible:ring-2 focus-visible:ring-focus',
+              hasOptions
+                ? 'cursor-pointer text-main hover:bg-hover active:scale-[0.98]'
+                : 'cursor-default text-muted',
+            )}
+          >
+            <MapPin size={14} className="shrink-0 text-accent" />
+            <span className="truncate">{contextLabel}</span>
+            {hasOptions && <ChevronDown size={14} className="text-muted" />}
+          </button>
+        </div>
+      )}
 
       {/* Context Selection Bottom Sheet */}
       {hasOptions && (
