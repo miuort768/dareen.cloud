@@ -1,34 +1,29 @@
 import { describe, expect, it } from 'vitest'
-import { getQuizData, languageQuizzes, type LanguageQuiz } from './languageQuizzes'
+import { getQuizData, type LanguageQuiz } from './languageQuizzes'
 
 const LANG_IDS = ['arabic', 'english', 'french', 'spanish'] as const
 
 const allSets = (quiz: LanguageQuiz) => [quiz.placement, ...quiz.levels]
 
 describe('quiz bank wiring', () => {
-  it('serves the full authored arabic bank, falling back per slot', () => {
+  it('serves the full authored arabic bank across placement and levels 1-3', () => {
     const arabic = getQuizData('arabic')
     expect(arabic.levels).toHaveLength(3)
 
-    // Placement + levels 1-2 are authored in the bank and should dwarf the static 8.
     expect(arabic.placement.questions.length).toBeGreaterThanOrEqual(25)
     expect(arabic.levels[0].questions.length).toBeGreaterThan(500)
     expect(arabic.levels[1].questions.length).toBeGreaterThan(300)
-
-    // Level 3 has no authored bank yet -> falls back to the static 8.
-    expect(arabic.levels[2].questions.length).toBe(
-      languageQuizzes.arabic.levels[2].questions.length,
-    )
+    expect(arabic.levels[2].questions.length).toBeGreaterThanOrEqual(80)
   })
 
-  it('merges authored placements over the static fallback for the other languages', () => {
+  it('serves authored placements and levels 1-3 for english, french, and spanish', () => {
     for (const id of ['english', 'french', 'spanish'] as const) {
       const data = getQuizData(id)
       expect(data.placement.questions.length).toBeGreaterThanOrEqual(25)
-      // No authored levels yet -> every level keeps the static count.
-      expect(data.levels.map((l) => l.questions.length)).toEqual(
-        languageQuizzes[id].levels.map((l) => l.questions.length),
-      )
+      expect(data.levels).toHaveLength(3)
+      for (const level of data.levels) {
+        expect(level.questions.length).toBeGreaterThanOrEqual(40)
+      }
     }
   })
 
@@ -50,8 +45,13 @@ describe('quiz bank wiring', () => {
     }
   })
 
-  it('keeps question ids unique across the merged arabic quizzes', () => {
-    const ids = allSets(getQuizData('arabic')).flatMap((s) => s.questions.map((q) => q.id))
-    expect(new Set(ids).size).toBe(ids.length)
+  it('keeps question ids and prompts unique across each language', () => {
+    for (const id of LANG_IDS) {
+      const questions = allSets(getQuizData(id)).flatMap((s) => s.questions)
+      const ids = questions.map((q) => q.id)
+      const prompts = questions.map((q) => q.prompt)
+      expect(new Set(ids).size, `duplicate ids in ${id}`).toBe(ids.length)
+      expect(new Set(prompts).size, `duplicate prompts in ${id}`).toBe(prompts.length)
+    }
   })
 })
