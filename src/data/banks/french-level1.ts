@@ -90,6 +90,13 @@ export const frenchLevel1: LevelBank = {
         ['Rue', 'شارع'],
         ['Marché', 'سوق'],
         ['Hôpital', 'مستشفى'],
+        ['Aéroport', 'مطار'],
+        ['Bibliothèque', 'مكتبة'],
+        ['Musée', 'متحف'],
+        ['Hôtel', 'فندق'],
+        ['Restaurant', 'مطعم'],
+        ['Banque', 'مصرف'],
+        ['Bureau', 'مكتب'],
       ],
     },
     {

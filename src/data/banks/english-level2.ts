@@ -47,6 +47,10 @@ export const englishLevel2: LevelBank = {
         ['I am not sure about that.', 'لست متأكداً من ذلك.'],
         ['Please have a seat.', 'تفضل بالجلوس.'],
         ['Enjoy your meal!', 'استمتع بوجبتك!'],
+        ['What is the date today?', 'ما هو تاريخ اليوم؟'],
+        ['I will be right back.', 'سأعود حالاً.'],
+        ['Can I open the window?', 'هل يمكنني فتح النافذة؟'],
+        ['Turn left at the corner.', 'انعطف يساراً عند الزاوية.'],
       ],
     },
     {

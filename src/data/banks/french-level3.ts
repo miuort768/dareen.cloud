@@ -46,6 +46,8 @@ export const frenchLevel3: LevelBank = {
         ['Ambiguïté', 'غموض'],
         ['Faisabilité', 'جدوى'],
         ['Optimisation', 'تحسين'],
+        ['Gouvernance', 'حوكمة'],
+        ['Conformité', 'امتثال'],
       ],
     },
     {

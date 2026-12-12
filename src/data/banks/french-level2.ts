@@ -39,6 +39,8 @@ export const frenchLevel2: LevelBank = {
         ['Je vous remercie de votre aide.', 'أشكرك على مساعدتك.'],
         ['Que voulez-vous dire ?', 'ماذا تقصد؟'],
         ['Asseyez-vous, s’il vous plaît.', 'تفضل بالجلوس من فضلك.'],
+        ['Quelle est la date aujourd’hui ?', 'ما هو تاريخ اليوم؟'],
+        ['Je reviens tout de suite.', 'سأعود حالاً.'],
       ],
     },
     {

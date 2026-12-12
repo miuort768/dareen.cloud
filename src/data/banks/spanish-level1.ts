@@ -90,6 +90,13 @@ export const spanishLevel1: LevelBank = {
         ['Calle', 'شارع'],
         ['Mercado', 'سوق'],
         ['Hospital', 'مستشفى'],
+        ['Aeropuerto', 'مطار'],
+        ['Biblioteca', 'مكتبة'],
+        ['Museo', 'متحف'],
+        ['Hotel', 'فندق'],
+        ['Restaurante', 'مطعم'],
+        ['Banco', 'مصرف'],
+        ['Oficina', 'مكتب'],
       ],
     },
     {

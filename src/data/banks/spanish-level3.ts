@@ -46,6 +46,8 @@ export const spanishLevel3: LevelBank = {
         ['Ambigüedad', 'غموض'],
         ['Viabilidad', 'جدوى'],
         ['Optimización', 'تحسين'],
+        ['Gobernanza', 'حوكمة'],
+        ['Cumplimiento', 'امتثال'],
       ],
     },
     {

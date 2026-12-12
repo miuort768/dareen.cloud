@@ -39,6 +39,8 @@ export const spanishLevel2: LevelBank = {
         ['Agradezco tu ayuda.', 'أقدّر مساعدتك.'],
         ['¿Qué quieres decir?', 'ماذا تقصد؟'],
         ['Siéntate, por favor.', 'تفضل بالجلوس من فضلك.'],
+        ['¿Qué fecha es hoy?', 'ما هو تاريخ اليوم؟'],
+        ['Vuelvo enseguida.', 'سأعود حالاً.'],
       ],
     },
     {

@@ -54,6 +54,10 @@ export const englishLevel3: LevelBank = {
         ['Mitigation', 'تخفيف'],
         ['Optimization', 'تحسين'],
         ['Compliance', 'امتثال'],
+        ['Governance', 'حوكمة'],
+        ['Scalability', 'قابلية التوسع'],
+        ['Interoperability', 'قابلية التشغيل البيني'],
+        ['Redundancy', 'تكرار احتياطي'],
       ],
     },
     {
