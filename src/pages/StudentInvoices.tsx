@@ -74,7 +74,7 @@ export const StudentInvoices = () => {
   // /invoices/me/student is role-aware: students get their own invoices,
   // parents their children's, admins the full list (server-side scoping).
   const { data: invoices = [], isLoading: loading } = useQuery<StudentInvoice[]>({
-    queryKey: ['student-invoices', currentUser?.role, period],
+    queryKey: ['student-invoices', currentUser?.role],
     queryFn: async () => {
       const data = await api.get<StudentInvoice[]>('/invoices/me/student')
       return Array.isArray(data) ? data : []
@@ -215,7 +215,7 @@ export const StudentInvoices = () => {
         render: (inv) => (
           <span className="font-mono text-sm font-normal tabular-nums text-main">
             {money(inv.amount).toLocaleString()}{' '}
-            <span className="text-xs text-muted">{CURRENCY_SYMBOL}</span>
+            <span className="text-xs text-muted">{inv.currency || CURRENCY_SYMBOL}</span>
           </span>
         ),
       },
@@ -235,7 +235,10 @@ export const StudentInvoices = () => {
           const norm = normalizeInvoiceStatus(inv.status)
           return (
             <span
-              className={cn('text-xs', norm === 'overdue' ? 'font-normal text-error' : 'text-muted')}
+              className={cn(
+                'text-xs',
+                norm === 'overdue' ? 'font-normal text-error' : 'text-muted',
+              )}
             >
               {formatDate(inv.dueDate)}
             </span>

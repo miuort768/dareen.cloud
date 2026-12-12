@@ -156,10 +156,16 @@ export const MonthlyClosing = () => {
       ?.map((teacher) => {
         const teacherSessions = filteredSessions.filter(
           (s) =>
-            s.teacherName?.trim() === teacher.name?.trim() && sessionOutcome(s.status) === 'done',
+            (s.teacherId === teacher.id ||
+              s.teacherName?.trim().toLowerCase() === teacher.name?.trim().toLowerCase()) &&
+            sessionOutcome(s.status) === 'done',
         )
         const baseAmount = teacherSessions.reduce(
-          (acc, curr) => acc + (Number(curr.teacherPrice) || Number(teacher.price) || 0),
+          (acc, curr) =>
+            acc +
+            (curr.teacherPrice != null
+              ? Number(curr.teacherPrice) || 0
+              : Number(teacher.price) || 0),
           0,
         )
         const adjustment = teacherAdjustments[teacher.id] || 0
@@ -181,8 +187,10 @@ export const MonthlyClosing = () => {
         (s) => s.subject === subj && sessionOutcome(s.status) === 'done',
       )
       const income = subjectSessions.reduce((acc, curr) => {
-        let price = Number(curr.price) || 0
-        if (price === 0) {
+        const studentCurrency = safeGet<string>(curr, 'studentCurrency')
+        if (studentCurrency && studentCurrency !== 'EGP') return acc
+        let price = curr.price != null ? Number(curr.price) || 0 : 0
+        if (curr.price == null) {
           const student = students?.find(
             (s) =>
               s.id === curr.studentId ||
@@ -190,19 +198,17 @@ export const MonthlyClosing = () => {
           )
           price = Number(student?.sessionPrice) || 0
         }
-        // Convert to teacher currency basis (EGP) for comparison — if studentCurrency is different, note it
         return acc + price
       }, 0)
       const payout = subjectSessions.reduce((acc, curr) => {
-        let tPrice = Number(curr.teacherPrice) || 0
-        if (tPrice === 0) {
-          const teacher = teachers?.find(
-            (t) =>
-              t.id === curr.teacherId ||
-              t.name?.trim().toLowerCase() === curr.teacherName?.trim().toLowerCase(),
-          )
-          tPrice = Number(teacher?.price) || 0
-        }
+        const teacher = teachers?.find(
+          (t) =>
+            t.id === curr.teacherId ||
+            t.name?.trim().toLowerCase() === curr.teacherName?.trim().toLowerCase(),
+        )
+        if (teacher?.currency && teacher.currency !== 'EGP') return acc
+        const tPrice =
+          curr.teacherPrice != null ? Number(curr.teacherPrice) || 0 : Number(teacher?.price) || 0
         return acc + tPrice
       }, 0)
       // Check if any sessions have mixed currencies (student currency != EGP)
@@ -309,17 +315,14 @@ export const MonthlyClosing = () => {
 
   let totalProjectedPayout = 0
   validSessions.forEach((curr) => {
-    let tPrice = Number(curr.teacherPrice) || 0
-    let currency: string | null = null
-    if (tPrice === 0) {
-      const teacher = teachers?.find(
-        (t) =>
-          t.id === curr.teacherId ||
-          t.name?.trim().toLowerCase() === curr.teacherName?.trim().toLowerCase(),
-      )
-      tPrice = Number(teacher?.price) || 0
-      currency = teacher?.currency ?? null
-    }
+    const teacher = teachers?.find(
+      (t) =>
+        t.id === curr.teacherId ||
+        t.name?.trim().toLowerCase() === curr.teacherName?.trim().toLowerCase(),
+    )
+    const tPrice =
+      curr.teacherPrice != null ? Number(curr.teacherPrice) || 0 : Number(teacher?.price) || 0
+    const currency = teacher?.currency ?? null
     if (isEgp(currency)) totalProjectedPayout += tPrice
     else mixedCurrencyCount += 1
   })

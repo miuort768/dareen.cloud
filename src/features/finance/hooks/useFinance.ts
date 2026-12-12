@@ -219,10 +219,9 @@ export const useFinance = () => {
       0,
     )
 
-    const totalFixedExpenses = fixedExpenses.reduce(
-      (sum, item) => sum + (Number(item.amount) || 0),
-      0,
-    )
+    const totalFixedExpenses = fixedExpenses
+      .filter((item) => (item.currency || 'EGP') === reportCurrency)
+      .reduce((sum, item) => sum + (Number(item.amount) || 0), 0)
 
     const manualExpenses = filteredManualTx
       .filter((t) => t.type === 'expense' && t.status === 'completed')
@@ -252,11 +251,13 @@ export const useFinance = () => {
     const effectiveTotalLabor = Math.max(invoiceExpenses, automatedLaborCost)
     const effectiveMonthLabor = Math.max(monthInvoiceExpenses, monthAutomatedLaborCost)
 
-    const totalExpenses = effectiveTotalLabor + manualExpenses + totalFixedExpenses
-    const monthExpensesValue = effectiveMonthLabor + monthManualExpenses + totalFixedExpenses
+    const totalExpenses =
+      Math.round((effectiveTotalLabor + manualExpenses + totalFixedExpenses) * 100) / 100
+    const monthExpensesValue =
+      Math.round((effectiveMonthLabor + monthManualExpenses + totalFixedExpenses) * 100) / 100
 
-    const netProfit = totalIncome - totalExpenses
-    const monthProfit = monthIncome - monthExpensesValue
+    const netProfit = Math.round((totalIncome - totalExpenses) * 100) / 100
+    const monthProfit = Math.round((monthIncome - monthExpensesValue) * 100) / 100
     const profitMargin = totalIncome > 0 ? ((netProfit / totalIncome) * 100).toFixed(1) : '0'
 
     return {

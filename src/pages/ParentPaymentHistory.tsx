@@ -278,7 +278,7 @@ export const ParentPaymentHistory = () => {
         render: (inv) => (
           <span className="font-mono text-xs font-normal tabular-nums text-main">
             {(Number(inv.amount) || 0).toLocaleString()}{' '}
-            <span className="text-[10px] text-muted">{CURRENCY_SYMBOL}</span>
+            <span className="text-[10px] text-muted">{inv.currency || CURRENCY_SYMBOL}</span>
           </span>
         ),
       },
@@ -529,7 +529,9 @@ export const ParentPaymentHistory = () => {
                     </div>
                     <div className="min-w-0">
                       <p className="truncate text-xs font-medium text-main">{inv.studentName}</p>
-                      <p className="truncate text-[10px] font-normal text-muted">{inv.description}</p>
+                      <p className="truncate text-[10px] font-normal text-muted">
+                        {inv.description}
+                      </p>
                       <p
                         className={cn(
                           'mt-0.5 text-[10px] font-normal',

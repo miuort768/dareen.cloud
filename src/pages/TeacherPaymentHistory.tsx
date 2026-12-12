@@ -120,11 +120,12 @@ export const TeacherPaymentHistory = () => {
   const stats = useMemo(() => {
     const result = { total: 0, paid: 0, processing: 0, unpaid: 0 }
     invoices.forEach((inv) => {
-      result.total += inv.amount
+      const amt = Number(inv.amount) || 0
+      result.total += amt
       const s = normalizeInvoiceStatus(inv.status)
-      if (s === INVOICE_STATUS.PAID) result.paid += inv.amount
-      else if (s === INVOICE_STATUS.PROCESSING) result.processing += inv.amount
-      else result.unpaid += inv.amount
+      if (s === INVOICE_STATUS.PAID) result.paid += amt
+      else if (s === INVOICE_STATUS.PROCESSING) result.processing += amt
+      else result.unpaid += amt
     })
     return result
   }, [invoices])
@@ -156,16 +157,17 @@ export const TeacherPaymentHistory = () => {
       unpaidCount: 0,
     }
     scopedInvoices.forEach((inv) => {
-      result.total += inv.amount
+      const amt = Number(inv.amount) || 0
+      result.total += amt
       const s = normalizeInvoiceStatus(inv.status)
       if (s === INVOICE_STATUS.PAID) {
-        result.paid += inv.amount
+        result.paid += amt
         result.paidCount += 1
       } else if (s === INVOICE_STATUS.PROCESSING) {
-        result.processing += inv.amount
+        result.processing += amt
         result.processingCount += 1
       } else {
-        result.unpaid += inv.amount
+        result.unpaid += amt
         result.unpaidCount += 1
       }
     })

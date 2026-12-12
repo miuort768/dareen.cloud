@@ -167,7 +167,11 @@ export const TeacherInvoices = () => {
                     sessionOutcome(sess.status) === 'done',
                 )
                 const totalAmount = teacherSessions.reduce(
-                  (sum, sess) => sum + (sess.teacherPrice || t.price || 0),
+                  (sum, sess) =>
+                    sum +
+                    (sess.teacherPrice != null
+                      ? Number(sess.teacherPrice) || 0
+                      : Number(t.price) || 0),
                   0,
                 )
                 return api.post('/invoices/teacher', {
@@ -178,7 +182,7 @@ export const TeacherInvoices = () => {
                   paymentMethod: 'نقدي',
                   status: INVOICE_STATUS.PROCESSING,
                   personalExpenses: 0,
-                  currency: 'EGP',
+                  currency: t.currency || 'EGP',
                   date: formatLocalDate(new Date()),
                 })
               }),
@@ -240,7 +244,7 @@ export const TeacherInvoices = () => {
 
   // Currency policy: admin scope sums EGP only; teacher scope sums the dominant
   // currency of their own invoices. Others excluded from totals (warning shown).
-  const { mixedCount, scopedInvoices } = useMemo(() => {
+  const { mixedCount } = useMemo(() => {
     const byCur: Record<string, number> = {}
     invoices.forEach((inv) => {
       const c = inv.currency || 'EGP'
@@ -253,20 +257,21 @@ export const TeacherInvoices = () => {
   }, [invoices, isTeacher])
 
   const stats = useMemo(() => {
-    const result = scopedInvoices.reduce(
+    const result = filteredInvoices.reduce(
       (acc, inv) => {
-        acc.totalAmount += inv.amount
-        acc.personalExpenses += inv.personalExpenses || 0
-        if (normalizeInvoiceStatus(inv.status) === INVOICE_STATUS.PAID) acc.paidAmount += inv.amount
-        else acc.unpaidAmount += inv.amount
+        const amt = Number(inv.amount) || 0
+        acc.totalAmount += amt
+        acc.personalExpenses += Number(inv.personalExpenses) || 0
+        if (normalizeInvoiceStatus(inv.status) === INVOICE_STATUS.PAID) acc.paidAmount += amt
+        else acc.unpaidAmount += amt
         return acc
       },
       { totalAmount: 0, paidAmount: 0, unpaidAmount: 0, personalExpenses: 0 },
     )
     const unpaidPercentage =
       result.totalAmount > 0 ? Math.round((result.unpaidAmount / result.totalAmount) * 100) : 0
-    return { totalTeachers: scopedInvoices.length, ...result, unpaidPercentage }
-  }, [scopedInvoices])
+    return { totalTeachers: filteredInvoices.length, ...result, unpaidPercentage }
+  }, [filteredInvoices])
 
   const handleEdit = useCallback(
     (invoice: TeacherInvoice) => {
@@ -430,7 +435,9 @@ export const TeacherInvoices = () => {
                 <p className="text-lg font-medium tabular-nums leading-none text-primary">
                   {stats.totalAmount.toLocaleString()}
                 </p>
-                <p className="mt-1 text-[10px] font-normal text-muted">الإجمالي {CURRENCY_SYMBOL}</p>
+                <p className="mt-1 text-[10px] font-normal text-muted">
+                  الإجمالي {CURRENCY_SYMBOL}
+                </p>
               </div>
               <div className="rounded-xl border border-border bg-surface px-3 py-2.5 text-center">
                 <p className="text-lg font-medium tabular-nums leading-none text-success">

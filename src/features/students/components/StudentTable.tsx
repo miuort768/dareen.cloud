@@ -153,7 +153,7 @@ export const StudentTable = memo(
             return (
               <span className="text-xs font-normal tabular-nums text-main">
                 {totalUsed} <span className="text-muted">/</span> {totalExpected}
-                {remaining <= 2 && remaining > 0 && (
+                {totalExpected > 0 && remaining <= 2 && (
                   <span className="block text-[9px] text-error">{remaining} رصيد</span>
                 )}
               </span>
