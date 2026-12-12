@@ -143,8 +143,17 @@ export const ChildPanel = ({ child, stats }: ChildPanelProps) => {
             </div>
           </div>
 
-          {notes && (
-            <p className="mt-3 truncate rounded-xl bg-card p-2.5 text-xs text-muted">{notes}</p>
+          {notes.length > 0 && (
+            <div className="mt-3 space-y-1.5">
+              {notes.map((note, idx) => (
+                <p
+                  key={`${note.subject}-${idx}`}
+                  className="truncate rounded-xl bg-card p-2.5 text-xs text-muted"
+                >
+                  <span className="font-bold text-main">{note.subject}:</span> {note.text}
+                </p>
+              ))}
+            </div>
           )}
         </div>
       </div>
