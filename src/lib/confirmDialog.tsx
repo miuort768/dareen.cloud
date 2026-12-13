@@ -137,12 +137,17 @@ export function confirm(opts: ConfirmProps | string): Promise<boolean> {
           {/* Modal Container */}
           <div
             className={cn(
-              'border-border/80 relative w-full max-w-sm overflow-hidden rounded-t-3xl border bg-gradient-to-b from-card via-card to-surface p-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] shadow-elevation-4 transition-all duration-300 sm:rounded-[28px] sm:pb-6',
+              'border-border/80 ease-[cubic-bezier(0.34,1.56,0.64,1)] relative w-full max-w-sm overflow-hidden rounded-t-3xl border bg-gradient-to-b from-card via-card to-surface p-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] shadow-elevation-4 transition-all duration-300 sm:rounded-[28px] sm:pb-6',
               isOpen
                 ? 'translate-y-0 scale-100 opacity-100'
-                : 'translate-y-4 scale-95 opacity-0 sm:translate-y-0',
+                : 'translate-y-8 scale-95 opacity-0 sm:translate-y-0',
             )}
           >
+            {/* Mobile drag handle */}
+            <div
+              aria-hidden="true"
+              className="mx-auto mb-3 h-1.5 w-10 rounded-full bg-border sm:hidden"
+            />
             {/* Ambient subtle glow blob */}
             <div
               className={cn(
@@ -152,20 +157,21 @@ export function confirm(opts: ConfirmProps | string): Promise<boolean> {
               aria-hidden="true"
             />
 
-            {/* Close button */}
+            {/* Close button (right side in RTL = start-4) */}
             <button
               onClick={handleClose}
-              className="absolute end-4 top-4 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-error text-on-error shadow-elevation-1 outline-none transition-colors hover:bg-error-hover focus-visible:ring-2 focus-visible:ring-focus active:scale-95"
+              className="absolute start-4 top-4 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-error text-on-error shadow-elevation-1 outline-none transition-transform duration-200 hover:scale-105 hover:bg-error-hover focus-visible:ring-2 focus-visible:ring-focus active:scale-95"
               aria-label="إغلاق"
             >
               <X size={16} strokeWidth={2.2} />
             </button>
 
             <div className="relative z-10 flex flex-col items-center pt-2 text-center">
-              {/* Icon Container with multi-layered squircle */}
+              {/* Icon Container with spring entrance */}
               <div
                 className={cn(
-                  'mb-4 flex h-16 w-16 items-center justify-center rounded-2xl border shadow-elevation-1 transition-transform',
+                  'ease-[cubic-bezier(0.34,1.56,0.64,1)] relative mb-4 flex h-16 w-16 items-center justify-center rounded-2xl border shadow-elevation-2 transition-all duration-500',
+                  isOpen ? 'rotate-0 scale-100' : '-rotate-12 scale-50',
                   isDestructive
                     ? 'border-error/30 bg-error-soft text-error'
                     : 'border-primary/30 bg-primary-soft text-primary',
