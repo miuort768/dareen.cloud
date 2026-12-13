@@ -1,5 +1,5 @@
-import { useEffect } from 'react'
-import { Settings as SettingsIcon, Wrench } from 'lucide-react'
+import { useEffect, useState } from 'react'
+import { ChevronRight, Settings as SettingsIcon, Wrench } from 'lucide-react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Skeleton } from '../../../shared/components/ui'
 import { cn } from '../../../lib/utils'
@@ -9,6 +9,7 @@ import { MaintenanceModal } from '../components/MaintenanceModal'
 import { PasswordConfirmModal } from '../components/PasswordConfirmModal'
 import { SuccessToast } from '../components/SuccessToast'
 import { TABS, SettingsTabContent } from './settings-page'
+import { MobileIOSSettings } from './settings-page/MobileIOSSettings'
 import type { TabId } from './settings-page'
 import { useSettingsHandlers } from '../hooks/useSettingsHandlers'
 import { useAcademyName } from '../../../context/AppContext'
@@ -28,6 +29,7 @@ export const Settings = () => {
     document.title = `الإعدادات | ${academyName} للتعليم والتدريب`
   }, [academyName])
   const h = useSettingsHandlers()
+  const [mobileView, setMobileView] = useState<'menu' | 'detail'>('menu')
 
   const activeTabLabel = TABS.find((t) => t.id === h.activeTab)?.label || ''
 
@@ -46,8 +48,8 @@ export const Settings = () => {
       dir="rtl"
     >
       <div className="mx-auto max-w-page">
-        {/* Header strip */}
-        <div className="mb-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-3 rounded-2xl border border-border bg-card p-4 shadow-elevation-1 md:p-5">
+        {/* Header strip (Desktop only) */}
+        <div className="mb-4 hidden flex-wrap items-center justify-between gap-x-4 gap-y-3 rounded-2xl border border-border bg-card p-4 shadow-elevation-1 md:flex md:p-5">
           <div className="flex items-center gap-3">
             <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary-soft">
               <SettingsIcon size={20} strokeWidth={1.9} className="text-primary" />
@@ -74,31 +76,34 @@ export const Settings = () => {
           </div>
         </div>
 
-        {/* Mobile — grouped native select (OS picker, zero layout cost) */}
-        <div className="mb-4 md:hidden">
-          <label className="sr-only" htmlFor="settings-tab-select">
-            اختيار قسم الإعدادات
-          </label>
-          <select
-            id="settings-tab-select"
-            value={h.activeTab}
-            onChange={(e) => h.setActiveTab(e.target.value as TabId)}
-            className="h-11 w-full appearance-none rounded-xl border border-border bg-card px-4 text-sm font-normal text-main shadow-elevation-1 outline-none transition-all focus:border-primary/60 focus:ring-2 focus:ring-primary/10 dark:[color-scheme:dark]"
-          >
-            {tabGroups.map((group) => (
-              <optgroup key={group.label} label={group.label}>
-                {group.items.map((tabId) => {
-                  const tab = TABS.find((t) => t.id === tabId)
-                  if (!tab) return null
-                  return (
-                    <option key={tab.id} value={tab.id}>
-                      {tab.label}
-                    </option>
-                  )
-                })}
-              </optgroup>
-            ))}
-          </select>
+        {/* Mobile — Native iOS Settings Experience */}
+        <div className="md:hidden">
+          {mobileView === 'menu' ? (
+            <MobileIOSSettings
+              tabGroups={tabGroups as { label: string; items: TabId[] }[]}
+              activeTab={h.activeTab}
+              onSelectTab={(tabId) => {
+                h.setActiveTab(tabId)
+                setMobileView('detail')
+                window.scrollTo({ top: 0, behavior: 'smooth' })
+              }}
+              maintenanceMode={h.maintenanceMode}
+              academyName={academyName}
+            />
+          ) : (
+            <div className="bg-background/85 sticky top-0 z-20 -mx-4 mb-4 flex items-center justify-between border-b border-border px-3 py-2.5 backdrop-blur-md">
+              <button
+                type="button"
+                onClick={() => setMobileView('menu')}
+                className="active:bg-surface-active inline-flex min-h-[40px] items-center gap-1 rounded-xl px-2 text-sm font-bold text-primary"
+              >
+                <ChevronRight size={18} />
+                <span>الإعدادات</span>
+              </button>
+              <span className="truncate text-sm font-black text-main">{activeTabLabel}</span>
+              <span className="w-16" aria-hidden="true" />
+            </div>
+          )}
         </div>
 
         {/* Tabs — single scrollable row (desktop) */}
@@ -140,111 +145,113 @@ export const Settings = () => {
           </div>
         </div>
 
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={h.activeTab}
-            initial={{ opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.2 }}
-          >
-            <SettingsTabContent
-              activeTab={h.activeTab}
-              localAcademyName={h.localAcademyName}
-              setLocalAcademyName={h.setLocalAcademyName}
-              localAcademyLogo={h.localAcademyLogo}
-              setLocalAcademyLogo={h.setLocalAcademyLogo}
-              localAcademyTagline={h.localAcademyTagline}
-              setLocalAcademyTagline={h.setLocalAcademyTagline}
-              localAdminPhone={h.localAdminPhone}
-              setLocalAdminPhone={h.setLocalAdminPhone}
-              localTelegramHandle={h.localTelegramHandle}
-              setLocalTelegramHandle={h.setLocalTelegramHandle}
-              localSemesterName={h.localSemesterName}
-              setLocalSemesterName={h.setLocalSemesterName}
-              localSemesters={h.localSemesters}
-              setLocalSemesters={h.setLocalSemesters}
-              localPrice={h.localPrice}
-              localTeacherPrice={h.localTeacherPrice}
-              localCurrency={h.localCurrency}
-              localThreshold={h.localThreshold}
-              localAutoFreeze={h.localAutoFreeze}
-              localBackdateLock={h.localBackdateLock}
-              setLocalPrice={h.setLocalPrice}
-              setLocalTeacherPrice={h.setLocalTeacherPrice}
-              setLocalCurrency={h.setLocalCurrency}
-              setLocalThreshold={h.setLocalThreshold}
-              setLocalAutoFreeze={h.setLocalAutoFreeze}
-              setLocalBackdateLock={h.setLocalBackdateLock}
-              setMaintenanceTarget={h.setMaintenanceTarget}
-              setShowBackdateModal={h.setShowBackdateModal}
-              setBackdateTarget={h.setBackdateTarget}
-              localLibraryTelegram={h.localLibraryTelegram}
-              setLocalLibraryTelegram={h.setLocalLibraryTelegram}
-              localAcademicYear={h.localAcademicYear}
-              setLocalAcademicYear={h.setLocalAcademicYear}
-              localSemesterStart={h.localSemesterStart}
-              setLocalSemesterStart={h.setLocalSemesterStart}
-              localSemesterEnd={h.localSemesterEnd}
-              setLocalSemesterEnd={h.setLocalSemesterEnd}
-              localFooterDescription={h.localFooterDescription}
-              setLocalFooterDescription={h.setLocalFooterDescription}
-              localFooterAddress={h.localFooterAddress}
-              setLocalFooterAddress={h.setLocalFooterAddress}
-              localFooterInstagram={h.localFooterInstagram}
-              setLocalFooterInstagram={h.setLocalFooterInstagram}
-              academyAddress={h.academyAddress}
-              setAcademyAddress={h.setAcademyAddress}
-              localHeroBanners={h.localHeroBanners}
-              setLocalHeroBanners={h.setLocalHeroBanners}
-              themeColor={h.themeColor}
-              setThemeColor={h.setThemeColor}
-              notificationsEnabled={h.notificationsEnabled}
-              setNotificationsEnabled={h.setNotificationsEnabled}
-              newUser={h.newUser}
-              setNewUser={h.setNewUser}
-              editingUserId={h.editingUserId}
-              setEditingUserId={h.setEditingUserId}
-              setShowDeleteModal={h.setShowDeleteModal}
-              handleUserAction={h.handleUserAction}
-              handleSaveGeneral={h.handleSaveGeneral}
-              isSaving={h.isSaving}
-              showNotify={h.showNotify}
-              maintenanceMode={h.maintenanceMode}
-              setShowMaintenanceModal={h.setShowMaintenanceModal}
-              setMaintenanceMode={h.setMaintenanceMode}
-              handleExportBackup={h.handleExportBackup}
-              handleImportBackup={h.handleImportBackup}
-              triggerReset={h.triggerReset}
-              triggerArchive={h.triggerArchive}
-              setSecureAction={h.setSecureAction}
-              setWhatsappTemplate={h.setWhatsappTemplate}
-              whatsappAutoNotify={h.whatsappAutoNotify}
-              setWhatsappAutoNotify={h.setWhatsappAutoNotify}
-              localWhatsappTemplate={h.localWhatsappTemplate}
-              setLocalWhatsappTemplate={h.setLocalWhatsappTemplate}
-              academyName={h.academyName}
-              academyLogo={h.academyLogo}
-              academyTagline={h.academyTagline}
-              user={h.user}
-              users={h.users}
-              whatsappNumbers={h.whatsappNumbers}
-              setWhatsappNumbers={h.setWhatsappNumbers}
-              backdateLockEnabled={h.backdateLockEnabled}
-              setBackdateLockEnabled={h.setBackdateLockEnabled}
-              teacherCommissionType={h.teacherCommissionType}
-              setTeacherCommissionType={h.setTeacherCommissionType}
-              autoFreezeThreshold={h.autoFreezeThreshold}
-              setAutoFreezeThreshold={h.setAutoFreezeThreshold}
-              reminderMinutesBefore={h.reminderMinutesBefore}
-              setReminderMinutesBefore={h.setReminderMinutesBefore}
-              setSemesterName={h.setSemesterName}
-              setSemesters={h.setSemesters}
-              auditLogs={h.auditLogs}
-              fetchLogs={h.fetchLogs}
-            />
-          </motion.div>
-        </AnimatePresence>
+        <div className={mobileView === 'menu' ? 'hidden md:block' : 'block'}>
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={h.activeTab}
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.2 }}
+            >
+              <SettingsTabContent
+                activeTab={h.activeTab}
+                localAcademyName={h.localAcademyName}
+                setLocalAcademyName={h.setLocalAcademyName}
+                localAcademyLogo={h.localAcademyLogo}
+                setLocalAcademyLogo={h.setLocalAcademyLogo}
+                localAcademyTagline={h.localAcademyTagline}
+                setLocalAcademyTagline={h.setLocalAcademyTagline}
+                localAdminPhone={h.localAdminPhone}
+                setLocalAdminPhone={h.setLocalAdminPhone}
+                localTelegramHandle={h.localTelegramHandle}
+                setLocalTelegramHandle={h.setLocalTelegramHandle}
+                localSemesterName={h.localSemesterName}
+                setLocalSemesterName={h.setLocalSemesterName}
+                localSemesters={h.localSemesters}
+                setLocalSemesters={h.setLocalSemesters}
+                localPrice={h.localPrice}
+                localTeacherPrice={h.localTeacherPrice}
+                localCurrency={h.localCurrency}
+                localThreshold={h.localThreshold}
+                localAutoFreeze={h.localAutoFreeze}
+                localBackdateLock={h.localBackdateLock}
+                setLocalPrice={h.setLocalPrice}
+                setLocalTeacherPrice={h.setLocalTeacherPrice}
+                setLocalCurrency={h.setLocalCurrency}
+                setLocalThreshold={h.setLocalThreshold}
+                setLocalAutoFreeze={h.setLocalAutoFreeze}
+                setLocalBackdateLock={h.setLocalBackdateLock}
+                setMaintenanceTarget={h.setMaintenanceTarget}
+                setShowBackdateModal={h.setShowBackdateModal}
+                setBackdateTarget={h.setBackdateTarget}
+                localLibraryTelegram={h.localLibraryTelegram}
+                setLocalLibraryTelegram={h.setLocalLibraryTelegram}
+                localAcademicYear={h.localAcademicYear}
+                setLocalAcademicYear={h.setLocalAcademicYear}
+                localSemesterStart={h.localSemesterStart}
+                setLocalSemesterStart={h.setLocalSemesterStart}
+                localSemesterEnd={h.localSemesterEnd}
+                setLocalSemesterEnd={h.setLocalSemesterEnd}
+                localFooterDescription={h.localFooterDescription}
+                setLocalFooterDescription={h.setLocalFooterDescription}
+                localFooterAddress={h.localFooterAddress}
+                setLocalFooterAddress={h.setLocalFooterAddress}
+                localFooterInstagram={h.localFooterInstagram}
+                setLocalFooterInstagram={h.setLocalFooterInstagram}
+                academyAddress={h.academyAddress}
+                setAcademyAddress={h.setAcademyAddress}
+                localHeroBanners={h.localHeroBanners}
+                setLocalHeroBanners={h.setLocalHeroBanners}
+                themeColor={h.themeColor}
+                setThemeColor={h.setThemeColor}
+                notificationsEnabled={h.notificationsEnabled}
+                setNotificationsEnabled={h.setNotificationsEnabled}
+                newUser={h.newUser}
+                setNewUser={h.setNewUser}
+                editingUserId={h.editingUserId}
+                setEditingUserId={h.setEditingUserId}
+                setShowDeleteModal={h.setShowDeleteModal}
+                handleUserAction={h.handleUserAction}
+                handleSaveGeneral={h.handleSaveGeneral}
+                isSaving={h.isSaving}
+                showNotify={h.showNotify}
+                maintenanceMode={h.maintenanceMode}
+                setShowMaintenanceModal={h.setShowMaintenanceModal}
+                setMaintenanceMode={h.setMaintenanceMode}
+                handleExportBackup={h.handleExportBackup}
+                handleImportBackup={h.handleImportBackup}
+                triggerReset={h.triggerReset}
+                triggerArchive={h.triggerArchive}
+                setSecureAction={h.setSecureAction}
+                setWhatsappTemplate={h.setWhatsappTemplate}
+                whatsappAutoNotify={h.whatsappAutoNotify}
+                setWhatsappAutoNotify={h.setWhatsappAutoNotify}
+                localWhatsappTemplate={h.localWhatsappTemplate}
+                setLocalWhatsappTemplate={h.setLocalWhatsappTemplate}
+                academyName={h.academyName}
+                academyLogo={h.academyLogo}
+                academyTagline={h.academyTagline}
+                user={h.user}
+                users={h.users}
+                whatsappNumbers={h.whatsappNumbers}
+                setWhatsappNumbers={h.setWhatsappNumbers}
+                backdateLockEnabled={h.backdateLockEnabled}
+                setBackdateLockEnabled={h.setBackdateLockEnabled}
+                teacherCommissionType={h.teacherCommissionType}
+                setTeacherCommissionType={h.setTeacherCommissionType}
+                autoFreezeThreshold={h.autoFreezeThreshold}
+                setAutoFreezeThreshold={h.setAutoFreezeThreshold}
+                reminderMinutesBefore={h.reminderMinutesBefore}
+                setReminderMinutesBefore={h.setReminderMinutesBefore}
+                setSemesterName={h.setSemesterName}
+                setSemesters={h.setSemesters}
+                auditLogs={h.auditLogs}
+                fetchLogs={h.fetchLogs}
+              />
+            </motion.div>
+          </AnimatePresence>
+        </div>
       </div>
 
       <SecureActionModal
