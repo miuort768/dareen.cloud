@@ -1,8 +1,8 @@
 import { useState, useMemo } from 'react'
 import { ChevronLeft, Search, Wrench, X } from 'lucide-react'
 import { cn } from '../../../../lib/utils'
-import { TABS } from './tabs'
-import type { TabId } from './tabs'
+import { TABS } from './index'
+import type { TabId } from './index'
 
 interface TabGroup {
   label: string
