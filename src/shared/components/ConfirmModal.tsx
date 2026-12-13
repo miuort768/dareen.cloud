@@ -108,34 +108,45 @@ export const ConfirmModal: React.FC<ConfirmModalProps> = ({
         onClick={onClose}
       ></div>
 
-      <div className="relative max-h-[92dvh] w-full overflow-y-auto border-x-0 border-t-2 border-error bg-card shadow-elevation-3 duration-normal animate-in slide-in-from-bottom dark:bg-card md:max-h-none md:max-w-md md:overflow-hidden md:border-x-2 md:border-b-2 md:animate-in md:zoom-in-95">
-        {/* Accent bar */}
-        <div className={cn('h-1 w-full', isDestructive ? 'bg-error' : 'bg-primary')}></div>
+      <div
+        className={cn(
+          'relative max-h-[92dvh] w-full overflow-y-auto rounded-t-3xl border border-border bg-card shadow-elevation-4 duration-normal animate-in slide-in-from-bottom dark:bg-card md:max-h-none md:max-w-md md:overflow-hidden md:rounded-2xl md:animate-in md:zoom-in-95',
+        )}
+      >
+        {/* Mobile drag handle */}
+        <div
+          aria-hidden="true"
+          className="mx-auto mt-2.5 h-1.5 w-10 shrink-0 rounded-full bg-border md:hidden"
+        />
+        {/* Accent bar (desktop) */}
+        <div
+          className={cn('hidden h-1 w-full md:block', isDestructive ? 'bg-error' : 'bg-primary')}
+        />
 
         <div className="relative p-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] md:p-6">
           {/* Close button */}
           <button
             onClick={onClose}
-            className="absolute start-4 top-4 flex h-10 w-10 items-center justify-center rounded-2xl bg-error text-on-error outline-none transition-all hover:scale-110 hover:bg-error-hover focus-visible:ring-2 focus-visible:ring-focus active:scale-95 md:h-8 md:w-8"
+            className="absolute start-4 top-4 flex h-10 w-10 items-center justify-center rounded-full bg-error text-on-error shadow-elevation-1 outline-none transition-colors hover:bg-error-hover focus-visible:ring-2 focus-visible:ring-focus active:scale-95 md:h-8 md:w-8"
             aria-label="إغلاق"
           >
-            <X size={16} />
+            <X size={16} strokeWidth={2.2} />
           </button>
 
           <div className="flex flex-col items-center pt-2 text-center">
             {/* Icon */}
             <div
               className={cn(
-                'mb-5 flex h-16 w-16 items-center justify-center rounded-2xl',
+                'mb-4 flex h-14 w-14 items-center justify-center rounded-2xl border shadow-elevation-1',
                 isDestructive
-                  ? 'bg-error-soft text-error dark:bg-error-soft'
-                  : 'bg-primary/10 text-primary dark:bg-primary/15',
+                  ? 'border-error/20 bg-error-soft text-error'
+                  : 'border-primary/20 bg-primary-soft text-primary',
               )}
             >
               {isDestructive ? (
-                <Trash2 size={28} strokeWidth={1.5} />
+                <Trash2 size={24} strokeWidth={2} />
               ) : (
-                <AlertCircle size={28} strokeWidth={1.5} />
+                <AlertCircle size={24} strokeWidth={2} />
               )}
             </div>
 
