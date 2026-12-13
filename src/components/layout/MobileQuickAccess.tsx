@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { NavLink, Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { LogOut, CalendarDays, ChevronLeft, X, User } from 'lucide-react'
@@ -63,6 +64,8 @@ const item = {
   show: { opacity: 1, y: 0, transition: { duration: 0.25 } },
 }
 
+const ADMIN_GROUPS = ['دارين', 'تميم', 'ياسمين'] as const
+
 export const MobileQuickAccess = ({
   navigation,
   mobileMenuOpen,
@@ -74,6 +77,8 @@ export const MobileQuickAccess = ({
 }: MobileQuickAccessProps) => {
   const currentUser = useCurrentUser()
   const role = currentUser?.role ?? 'admin'
+  const isAdmin = role === 'admin'
+  const [adminGroup, setAdminGroup] = useState<number>(0)
 
   const priorityIds = FEATURED_BY_ROLE[role] ?? FEATURED_BY_ROLE['admin'] ?? []
 
@@ -84,6 +89,10 @@ export const MobileQuickAccess = ({
     .slice(0, 4)
   const featuredIds = new Set(featured.map((f) => f.id))
   const rest = navigation.filter((n) => !featuredIds.has(n.id))
+  const chunkSize = Math.ceil(rest.length / 3)
+  const visibleRest = isAdmin
+    ? rest.slice(adminGroup * chunkSize, (adminGroup + 1) * chunkSize)
+    : rest
 
   return (
     <Sheet open={mobileMenuOpen} onOpenChange={(open) => !open && onCloseMenu()}>
@@ -197,8 +206,33 @@ export const MobileQuickAccess = ({
               >
                 جميع الصفحات
               </motion.p>
+              {isAdmin && (
+                <div
+                  className="mb-2 grid grid-cols-3 gap-1.5"
+                  role="tablist"
+                  aria-label="تقسيم الصفحات"
+                >
+                  {ADMIN_GROUPS.map((label, idx) => (
+                    <button
+                      key={label}
+                      type="button"
+                      role="tab"
+                      aria-selected={adminGroup === idx}
+                      onClick={() => setAdminGroup(idx)}
+                      className={cn(
+                        'min-h-[38px] rounded-xl border text-xs font-bold outline-none transition-all focus-visible:ring-2 focus-visible:ring-focus active:scale-95',
+                        adminGroup === idx
+                          ? 'border-primary bg-primary text-on-primary shadow-elevation-1'
+                          : 'border-border bg-surface text-muted hover:bg-hover hover:text-main',
+                      )}
+                    >
+                      {label}
+                    </button>
+                  ))}
+                </div>
+              )}
               <div>
-                {rest.map((navItem) => {
+                {visibleRest.map((navItem) => {
                   const Icon = navItem.icon
                   return (
                     <motion.div key={`row-${navItem.id}`} variants={item}>
