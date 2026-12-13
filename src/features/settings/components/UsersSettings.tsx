@@ -193,9 +193,9 @@ export const UsersSettings = ({
             >
               <div className="mb-3 flex items-start justify-between">
                 <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary-soft text-sm font-normal text-primary">
-                  {u.username[0]?.toUpperCase()}
+                  {u.username?.[0]?.toUpperCase() || '?'}
                 </div>
-                <div className="flex gap-1.5 opacity-0 transition-opacity group-hover:opacity-100">
+                <div className="flex gap-1.5 opacity-100 transition-opacity md:opacity-0 md:group-hover:opacity-100">
                   <button
                     onClick={() => {
                       setEditingUserId(u.id)

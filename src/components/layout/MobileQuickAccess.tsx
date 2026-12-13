@@ -1,7 +1,16 @@
 import { useState } from 'react'
 import { NavLink, Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { LogOut, CalendarDays, ChevronLeft, X, User } from 'lucide-react'
+import {
+  LogOut,
+  CalendarDays,
+  ChevronLeft,
+  X,
+  User,
+  GraduationCap,
+  Wallet,
+  Settings,
+} from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 import { Image, Button } from '../../shared/components/ui'
 import { Badge } from '../ui/badge'
@@ -64,7 +73,11 @@ const item = {
   show: { opacity: 1, y: 0, transition: { duration: 0.25 } },
 }
 
-const ADMIN_GROUPS = ['دارين', 'تميم', 'ياسمين'] as const
+const ADMIN_GROUPS = [
+  { label: 'الأكاديمية', icon: GraduationCap },
+  { label: 'المالية', icon: Wallet },
+  { label: 'الإدارة', icon: Settings },
+] as const
 
 export const MobileQuickAccess = ({
   navigation,
@@ -212,7 +225,7 @@ export const MobileQuickAccess = ({
                   role="tablist"
                   aria-label="تقسيم الصفحات"
                 >
-                  {ADMIN_GROUPS.map((label, idx) => (
+                  {ADMIN_GROUPS.map(({ label, icon: GroupIcon }, idx) => (
                     <button
                       key={label}
                       type="button"
@@ -220,13 +233,14 @@ export const MobileQuickAccess = ({
                       aria-selected={adminGroup === idx}
                       onClick={() => setAdminGroup(idx)}
                       className={cn(
-                        'min-h-[38px] rounded-xl text-xs font-bold outline-none transition-all duration-normal focus-visible:ring-2 focus-visible:ring-focus active:scale-95',
+                        'flex min-h-[38px] items-center justify-center gap-1.5 rounded-xl text-xs font-bold outline-none transition-colors duration-fast focus-visible:ring-2 focus-visible:ring-focus',
                         adminGroup === idx
                           ? 'bg-primary text-on-primary shadow-elevation-2'
                           : 'hover:bg-hover/60 text-muted hover:text-main',
                       )}
                     >
-                      {label}
+                      <GroupIcon size={14} strokeWidth={2} />
+                      <span>{label}</span>
                     </button>
                   ))}
                 </div>
