@@ -16,6 +16,7 @@ import {
   Phone,
   ChevronDown,
   Languages,
+  MessageCircle,
   X,
 } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
@@ -560,6 +561,26 @@ export const DesktopLibraryLanding = ({
                 </form>
               )}
             </div>
+          </div>
+
+          {/* Free Trial Session CTA Card */}
+          <div className="border-success/20 mt-5 overflow-hidden rounded-2xl border bg-success-soft p-5 shadow-elevation-1">
+            <span className="mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-success text-on-success">
+              <MessageCircle size={18} />
+            </span>
+            <h3 className="mb-1 text-sm font-bold text-main">طلب حصة مجانية</h3>
+            <p className="mb-4 text-xs leading-relaxed text-muted">
+              جرّب حصة تقييمية مجانية مع نخبة معلمي {academyName} عبر واتساب.
+            </p>
+            <a
+              href={`https://wa.me/201023449915?text=${encodeURIComponent(`السلام عليكم، أرغب في طلب حصة مجانية في ${academyName}`)}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-success py-2.5 text-sm font-bold text-on-success shadow-elevation-2 transition-all hover:bg-success-dark hover:shadow-elevation-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"
+            >
+              <MessageCircle size={15} />
+              <span>احجز عبر واتساب</span>
+            </a>
           </div>
         </aside>
 

@@ -74,7 +74,7 @@ export const Contact = () => {
     {
       icon: MapPin,
       title: 'المقر الرئيسي',
-      value: 'بني سويف — مصر',
+      value: 'قلب كل مبدع و مبدعة',
       href: '#',
       gradient: 'from-warning to-warning',
       bg: 'bg-warning-light dark:bg-warning-soft',

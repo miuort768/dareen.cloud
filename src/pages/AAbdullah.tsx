@@ -228,7 +228,7 @@ export const AAbdullah = () => {
               يناسب المراحل الدراسية المختلفة، ويساعد الطلاب على المذاكرة، فهم الدروس، مراجعة
               المواد، وحل الكتب والاختبارات.
             </p>
-            <p className="text-sm font-normal text-primary">
+            <p className="whitespace-nowrap text-[11px] font-normal text-primary sm:text-sm">
               دارين السابعة – منصة تعليمية أونلاين للطلاب في الخليج.
             </p>
           </div>

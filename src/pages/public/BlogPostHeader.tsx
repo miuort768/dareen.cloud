@@ -90,7 +90,7 @@ export const BlogPostHeader = ({ post }: BlogPostHeaderProps) => (
               <Clock size={14} /> <span>{post.readingTime} دقيقة قراءة</span>
             </div>
           ) : null}
-          <div className="rounded-lg bg-error-light px-2.5 py-1 text-xs font-normal text-error sm:px-3 sm:py-1.5 sm:text-xs">
+          <div className="rounded-lg bg-error-light px-2 py-0.5 text-[10px] font-normal text-error sm:px-3 sm:py-1.5 sm:text-xs">
             <User size={12} className="inline" /> {post.author}
           </div>
           <div className="mt-2 flex items-center gap-2 md:hidden">

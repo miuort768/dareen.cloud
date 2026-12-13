@@ -71,7 +71,7 @@ export const HeroSection = ({
                 <Link
                   to="/courses"
                   onClick={() => window.scrollTo(0, 0)}
-                  className="group flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-primary to-primary px-6 py-3 text-base font-light text-on-primary shadow-elevation-3 transition-all hover:-translate-y-0.5 hover:brightness-90 dark:from-primary dark:to-sky-400 dark:text-on-primary dark:shadow-primary/20 sm:px-10 sm:py-4 sm:text-lg"
+                  className="group flex items-center justify-center gap-2 rounded-xl bg-primary px-6 py-3 text-base font-bold text-on-primary shadow-elevation-3 transition-all hover:-translate-y-0.5 hover:bg-primary-hover dark:bg-primary dark:text-on-primary dark:shadow-primary/20 dark:hover:bg-primary-hover sm:px-10 sm:py-4 sm:text-lg"
                   aria-label="تصفح الدورات التعليمية"
                 >
                   <span>تصفح الدورات</span>
