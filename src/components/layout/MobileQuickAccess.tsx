@@ -208,7 +208,7 @@ export const MobileQuickAccess = ({
               </motion.p>
               {isAdmin && (
                 <div
-                  className="mb-2 grid grid-cols-3 gap-1.5"
+                  className="mb-2.5 grid grid-cols-3 gap-1 rounded-2xl border border-border bg-surface p-1 shadow-elevation-1"
                   role="tablist"
                   aria-label="تقسيم الصفحات"
                 >
@@ -220,10 +220,10 @@ export const MobileQuickAccess = ({
                       aria-selected={adminGroup === idx}
                       onClick={() => setAdminGroup(idx)}
                       className={cn(
-                        'min-h-[38px] rounded-xl border text-xs font-bold outline-none transition-all focus-visible:ring-2 focus-visible:ring-focus active:scale-95',
+                        'min-h-[38px] rounded-xl text-xs font-bold outline-none transition-all duration-normal focus-visible:ring-2 focus-visible:ring-focus active:scale-95',
                         adminGroup === idx
-                          ? 'border-primary bg-primary text-on-primary shadow-elevation-1'
-                          : 'border-border bg-surface text-muted hover:bg-hover hover:text-main',
+                          ? 'bg-primary text-on-primary shadow-elevation-2'
+                          : 'hover:bg-hover/60 text-muted hover:text-main',
                       )}
                     >
                       {label}
