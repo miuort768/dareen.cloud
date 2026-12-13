@@ -116,7 +116,7 @@ export function confirm(opts: ConfirmProps | string): Promise<boolean> {
         <div
           ref={containerRef}
           className={cn(
-            'fixed inset-0 z-[1000] flex items-end justify-center p-3 transition-all duration-300 sm:items-center sm:p-6',
+            'fixed inset-0 z-[1000] flex items-end justify-center transition-all duration-300 sm:items-center sm:p-6',
             isOpen ? 'opacity-100' : 'pointer-events-none opacity-0',
           )}
           dir="rtl"
@@ -137,7 +137,7 @@ export function confirm(opts: ConfirmProps | string): Promise<boolean> {
           {/* Modal Container */}
           <div
             className={cn(
-              'border-border/80 relative w-full max-w-sm overflow-hidden rounded-t-[28px] border bg-gradient-to-b from-card via-card to-surface p-6 shadow-elevation-4 transition-all duration-300 sm:rounded-[28px]',
+              'border-border/80 relative w-full max-w-sm overflow-hidden rounded-t-3xl border bg-gradient-to-b from-card via-card to-surface p-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] shadow-elevation-4 transition-all duration-300 sm:rounded-[28px] sm:pb-6',
               isOpen
                 ? 'translate-y-0 scale-100 opacity-100'
                 : 'translate-y-4 scale-95 opacity-0 sm:translate-y-0',
@@ -155,7 +155,7 @@ export function confirm(opts: ConfirmProps | string): Promise<boolean> {
             {/* Close button */}
             <button
               onClick={handleClose}
-              className="absolute end-4 top-4 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-surface text-muted outline-none transition-all hover:bg-hover hover:text-main focus-visible:ring-2 focus-visible:ring-focus active:scale-95"
+              className="absolute end-4 top-4 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-error text-on-error shadow-elevation-1 outline-none transition-colors hover:bg-error-hover focus-visible:ring-2 focus-visible:ring-focus active:scale-95"
               aria-label="إغلاق"
             >
               <X size={16} strokeWidth={2.2} />
@@ -165,17 +165,17 @@ export function confirm(opts: ConfirmProps | string): Promise<boolean> {
               {/* Icon Container with multi-layered squircle */}
               <div
                 className={cn(
-                  'h-18 w-18 mb-4 flex items-center justify-center rounded-[22px] border shadow-elevation-1 transition-transform',
+                  'mb-4 flex h-16 w-16 items-center justify-center rounded-2xl border shadow-elevation-1 transition-transform',
                   isDestructive
-                    ? 'border-error/30 bg-error/10 text-error'
-                    : 'border-primary/30 bg-primary/10 text-primary',
+                    ? 'border-error/30 bg-error-soft text-error'
+                    : 'border-primary/30 bg-primary-soft text-primary',
                 )}
               >
                 {options.icon ||
                   (isDestructive ? (
-                    <Trash2 size={32} strokeWidth={2} />
+                    <Trash2 size={26} strokeWidth={2} />
                   ) : (
-                    <AlertCircle size={32} strokeWidth={2} />
+                    <AlertCircle size={26} strokeWidth={2} />
                   ))}
               </div>
 
