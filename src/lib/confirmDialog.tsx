@@ -116,7 +116,7 @@ export function confirm(opts: ConfirmProps | string): Promise<boolean> {
         <div
           ref={containerRef}
           className={cn(
-            'fixed inset-0 z-[1000] flex items-end justify-center transition-all duration-300 sm:items-center sm:p-6',
+            'fixed inset-0 z-[1000] flex items-center justify-center p-4 transition-all duration-300 sm:p-6',
             isOpen ? 'opacity-100' : 'pointer-events-none opacity-0',
           )}
           dir="rtl"
@@ -137,10 +137,8 @@ export function confirm(opts: ConfirmProps | string): Promise<boolean> {
           {/* Modal Container */}
           <div
             className={cn(
-              'border-border/80 ease-[cubic-bezier(0.34,1.56,0.64,1)] relative w-full max-w-sm overflow-hidden rounded-t-3xl border bg-gradient-to-b from-card via-card to-surface p-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] shadow-elevation-4 transition-all duration-300 sm:rounded-[28px] sm:pb-6',
-              isOpen
-                ? 'translate-y-0 scale-100 opacity-100'
-                : 'translate-y-8 scale-95 opacity-0 sm:translate-y-0',
+              'border-border/80 ease-[cubic-bezier(0.34,1.56,0.64,1)] relative w-full max-w-sm overflow-hidden rounded-[28px] border bg-gradient-to-b from-card via-card to-surface p-6 shadow-elevation-4 transition-all duration-300',
+              isOpen ? 'scale-100 opacity-100' : 'scale-95 opacity-0',
             )}
           >
             {/* Mobile drag handle */}
@@ -208,7 +206,7 @@ export function confirm(opts: ConfirmProps | string): Promise<boolean> {
                 </button>
                 <button
                   onClick={handleClose}
-                  className="h-11 w-full rounded-2xl border border-border bg-surface text-xs font-bold text-muted outline-none transition-all hover:bg-hover hover:text-main focus-visible:ring-2 focus-visible:ring-focus active:scale-[0.98]"
+                  className="h-11 w-full rounded-2xl bg-primary text-xs font-bold text-on-primary shadow-elevation-1 outline-none transition-all hover:bg-primary-hover focus-visible:ring-2 focus-visible:ring-focus active:scale-[0.98]"
                 >
                   {options.cancelText || 'إلغاء'}
                 </button>
