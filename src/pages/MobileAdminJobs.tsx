@@ -11,6 +11,7 @@ import {
   X,
 } from 'lucide-react'
 import { cn } from '../lib/utils'
+import { FilterDropdown } from '../shared/components/ui'
 
 interface JobApplication {
   id: string
@@ -63,7 +64,7 @@ export const MobileAdminJobs = ({
   return (
     <div className="space-y-4 pb-24 pt-2 md:hidden" dir="rtl">
       {/* Mobile App Header */}
-      <div className="px-4">
+      <div className="px-2.5">
         <div className="flex items-center justify-between gap-2">
           <div>
             <h1 className="text-2xl font-black tracking-tight text-main">طلبات التوظيف</h1>
@@ -103,79 +104,60 @@ export const MobileAdminJobs = ({
             <span className="text-[11px] font-medium text-muted">الإجمالي</span>
             <p className="mt-0.5 font-dash text-lg font-black text-main">{apps.length}</p>
           </div>
-          <div className="border-warning/20 bg-warning-soft/50 rounded-2xl border p-3">
-            <span className="text-[11px] font-medium text-warning-strong">قيد المراجعة</span>
-            <p className="mt-0.5 font-dash text-lg font-black text-warning-strong">
+          <div className="border-warning/30 rounded-2xl border bg-warning-soft p-3">
+            <span className="text-[11px] font-bold text-warning">قيد المراجعة</span>
+            <p className="mt-0.5 font-dash text-lg font-black tabular-nums text-warning">
               {pendingCount}
             </p>
           </div>
-          <div className="border-success/20 bg-success-soft/50 rounded-2xl border p-3">
-            <span className="text-[11px] font-medium text-success-strong">تم التواصل</span>
-            <p className="mt-0.5 font-dash text-lg font-black text-success-strong">
+          <div className="border-success/30 rounded-2xl border bg-success-soft p-3">
+            <span className="text-[11px] font-bold text-success">تم التواصل</span>
+            <p className="mt-0.5 font-dash text-lg font-black tabular-nums text-success">
               {contactedCount}
             </p>
           </div>
         </div>
 
-        {/* Search Bar */}
-        <div className="relative mt-3">
-          <Search
-            size={15}
-            className="pointer-events-none absolute start-3.5 top-1/2 -translate-y-1/2 text-muted"
-          />
-          <input
-            type="search"
-            value={search}
-            onChange={(e) => onSearchChange(e.target.value)}
-            placeholder="ابحث بالاسم، الهاتف، التخصص..."
-            className="h-11 w-full rounded-xl border border-border bg-card pe-9 ps-10 text-sm text-main outline-none transition-all placeholder:text-muted focus:border-primary/50 focus:ring-2 focus:ring-primary/10"
-          />
-          {search && (
-            <button
-              type="button"
-              onClick={() => onSearchChange('')}
-              aria-label="مسح البحث"
-              className="absolute end-2.5 top-1/2 -translate-y-1/2 rounded-full p-1 text-muted"
-            >
-              <X size={14} />
-            </button>
-          )}
-        </div>
-
-        {/* Subject Filter Chips */}
-        <div className="scrollbar-none mt-2.5 flex gap-1.5 overflow-x-auto pb-1">
-          <button
-            type="button"
-            onClick={() => onSubjectFilterChange('')}
-            className={cn(
-              'shrink-0 rounded-full px-3.5 py-1.5 text-xs font-bold transition-colors',
-              !subjectFilter
-                ? 'bg-primary text-on-primary shadow-elevation-1'
-                : 'border border-border bg-card text-muted',
+        {/* Search + Subject Dropdown */}
+        <div className="mt-3 flex items-center gap-2">
+          <div className="relative min-w-0 flex-1">
+            <Search
+              size={15}
+              className="pointer-events-none absolute start-3 top-1/2 -translate-y-1/2 text-muted"
+            />
+            <input
+              type="search"
+              value={search}
+              onChange={(e) => onSearchChange(e.target.value)}
+              placeholder="ابحث بالاسم، الهاتف..."
+              className="h-11 w-full rounded-xl border border-border bg-card pe-8 ps-9 text-sm text-main outline-none transition-all placeholder:text-muted focus:border-primary/50 focus:ring-2 focus:ring-primary/10"
+            />
+            {search && (
+              <button
+                type="button"
+                onClick={() => onSearchChange('')}
+                aria-label="مسح البحث"
+                className="absolute end-2 top-1/2 -translate-y-1/2 rounded-full p-1 text-muted"
+              >
+                <X size={14} />
+              </button>
             )}
-          >
-            الكل
-          </button>
-          {subjects.map((subj) => (
-            <button
-              key={subj}
-              type="button"
-              onClick={() => onSubjectFilterChange(subj)}
-              className={cn(
-                'shrink-0 rounded-full px-3.5 py-1.5 text-xs font-bold transition-colors',
-                subjectFilter === subj
-                  ? 'bg-primary text-on-primary shadow-elevation-1'
-                  : 'border border-border bg-card text-muted',
-              )}
-            >
-              {subj}
-            </button>
-          ))}
+          </div>
+          <FilterDropdown
+            value={subjectFilter}
+            onChange={onSubjectFilterChange}
+            options={[
+              { value: '', label: 'كل الأقسام' },
+              ...subjects.map((subj) => ({ value: subj, label: subj })),
+            ]}
+            placeholder="كل الأقسام"
+            className="w-32 shrink-0"
+          />
         </div>
       </div>
 
       {/* Applications List */}
-      <div className="space-y-3 px-4">
+      <div className="space-y-3 px-2.5">
         {loading ? (
           <div className="space-y-3">
             {[1, 2, 3].map((i) => (
@@ -230,7 +212,7 @@ export const MobileAdminJobs = ({
                       href={`https://wa.me/${waNumber}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex h-10 flex-1 items-center justify-center gap-1.5 rounded-xl bg-success text-xs font-bold text-on-success shadow-elevation-1"
+                      className="flex h-10 flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-xl bg-success px-2.5 text-xs font-bold text-on-success shadow-elevation-1 transition-colors hover:bg-success-hover"
                     >
                       <MessageCircle size={14} />
                       <span>واتساب</span>
@@ -239,7 +221,7 @@ export const MobileAdminJobs = ({
                   {app.phone && (
                     <a
                       href={`tel:${app.phone}`}
-                      className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-border bg-surface text-main"
+                      className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-border bg-surface text-main transition-colors hover:bg-hover"
                       aria-label="اتصال"
                     >
                       <Phone size={15} />
@@ -249,10 +231,10 @@ export const MobileAdminJobs = ({
                     type="button"
                     onClick={() => onContacted(app.id)}
                     className={cn(
-                      'flex h-10 flex-1 items-center justify-center gap-1.5 rounded-xl border text-xs font-bold transition-colors',
+                      'flex h-10 flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-xl px-2.5 font-bold shadow-elevation-1 transition-colors',
                       app.contacted
-                        ? 'border-border bg-surface text-muted'
-                        : 'border-primary/20 bg-primary-soft text-primary',
+                        ? 'border border-border bg-surface text-[11px] text-muted hover:text-main'
+                        : 'bg-primary text-xs text-on-primary hover:bg-primary-hover',
                     )}
                   >
                     <CheckCircle2 size={14} />
@@ -262,7 +244,7 @@ export const MobileAdminJobs = ({
                     type="button"
                     onClick={() => onDelete(app.id)}
                     aria-label="حذف الطلب"
-                    className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-error-soft text-error"
+                    className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-error text-on-error shadow-elevation-1 transition-colors hover:bg-error-hover"
                   >
                     <Trash2 size={15} />
                   </button>
