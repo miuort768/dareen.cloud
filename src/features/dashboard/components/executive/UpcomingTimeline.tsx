@@ -38,7 +38,7 @@ export const UpcomingTimeline = memo(function UpcomingTimeline({
             <Calendar size={16} className="text-info" />
           </div>
           <div>
-            <h3 className="text-xs font-semibold text-main">الجلسات القادمة اليوم</h3>
+            <h3 className="text-sm font-black text-main">الجلسات القادمة اليوم</h3>
             <p className="text-[11px] text-muted">الجدول الزمني للحصص المرتقبة</p>
           </div>
         </div>
@@ -49,7 +49,7 @@ export const UpcomingTimeline = memo(function UpcomingTimeline({
         )}
       </div>
 
-      <div className="custom-scrollbar max-h-72 min-h-36 flex-1 space-y-1 overflow-y-auto pe-1">
+      <div className="custom-scrollbar max-h-[340px] min-h-36 flex-1 space-y-1 overflow-y-auto pe-1">
         {sorted.length === 0 && (
           <div className="py-8 text-center">
             <div className="mx-auto mb-2 flex h-10 w-10 items-center justify-center rounded-xl bg-success-soft shadow-soft">

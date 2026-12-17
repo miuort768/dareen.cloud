@@ -80,7 +80,7 @@ export const ExecutiveAlerts = memo(function ExecutiveAlerts({ alerts }: { alert
             <Bell size={16} className="text-warning" />
           </div>
           <div>
-            <h3 className="text-xs font-semibold text-main">تنبيهات النظام والمتابعة</h3>
+            <h3 className="text-sm font-black text-main">تنبيهات النظام والمتابعة</h3>
             <p className="text-[11px] text-muted">مراقبة فورية للأحداث العاجلة</p>
           </div>
         </div>
