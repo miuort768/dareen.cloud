@@ -58,16 +58,16 @@ export const MobileMetricGrid: React.FC<MobileMetricGridProps> = ({ metrics, cla
             role={item.onClick ? 'button' : undefined}
             tabIndex={item.onClick ? 0 : undefined}
             className={cn(
-              'border-border/80 group relative flex items-center justify-between gap-3 rounded-2xl border bg-card p-3.5 shadow-elevation-1 transition-all duration-normal hover:-translate-y-0.5 hover:border-primary/25 hover:shadow-elevation-2',
-              item.onClick && 'cursor-pointer active:scale-[0.98]',
+              'group relative flex items-center justify-between gap-3 rounded-2xl border border-border bg-card p-3.5 shadow-elevation-1 transition-all duration-normal hover:border-primary/30 hover:shadow-elevation-2',
+              item.onClick && 'cursor-pointer active:scale-[0.97]',
             )}
           >
             {/* Value + Title */}
             <div className="min-w-0 flex-1">
-              <p className="truncate font-dash text-xl font-semibold leading-tight tracking-tight text-main sm:text-2xl">
+              <p className="truncate font-dash text-xl font-black tabular-nums leading-tight tracking-tight text-main sm:text-2xl">
                 {item.value}
               </p>
-              <p className="mt-0.5 truncate text-xs font-medium text-muted">{item.title}</p>
+              <p className="mt-0.5 truncate text-xs font-semibold text-muted">{item.title}</p>
               {item.trend && (
                 <div
                   className={cn(

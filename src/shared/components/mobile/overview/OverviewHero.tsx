@@ -46,7 +46,7 @@ export const OverviewHero: React.FC<OverviewHeroProps> = ({
     <section
       aria-label="البنر الترحيبي"
       className={cn(
-        'group relative overflow-hidden rounded-[28px] border border-primary/20 bg-gradient-to-br from-primary/[0.08] via-card to-card p-5 shadow-elevation-2 transition-all duration-normal hover:shadow-elevation-3',
+        'group relative overflow-hidden rounded-3xl border border-white/15 bg-gradient-to-br from-primary via-primary-active to-primary-deep p-5 text-on-primary shadow-elevation-3 transition-all duration-normal',
         className,
       )}
       dir="rtl"
@@ -74,8 +74,8 @@ export const OverviewHero: React.FC<OverviewHeroProps> = ({
           {(badge || (compact && chips && chips.length > 0)) && (
             <div className="flex flex-wrap items-center justify-between gap-2">
               {badge && (
-                <div className="shadow-xs backdrop-blur-xs inline-flex items-center gap-1.5 rounded-full border border-primary/20 bg-primary/10 px-3 py-1 text-[11px] font-medium text-primary">
-                  {badgeIcon || <Sparkles size={12} className="animate-pulse text-primary" />}
+                <div className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/15 px-3 py-1 text-[11px] font-bold text-white backdrop-blur-md">
+                  {badgeIcon || <Sparkles size={12} className="animate-pulse text-white" />}
                   <span>{badge}</span>
                 </div>
               )}
@@ -84,10 +84,10 @@ export const OverviewHero: React.FC<OverviewHeroProps> = ({
                   {chips.map((chip, idx) => (
                     <div
                       key={idx}
-                      className="border-border/80 bg-surface/90 backdrop-blur-xs inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-[10px] font-normal text-main"
+                      className="inline-flex items-center gap-1 rounded-full border border-white/20 bg-white/15 px-2.5 py-1 text-[10px] font-medium text-white backdrop-blur-md"
                     >
-                      <span className="text-muted">{chip.label}:</span>
-                      <span className="font-dash font-medium text-primary">{chip.value}</span>
+                      <span className="text-white/80">{chip.label}:</span>
+                      <span className="font-dash font-bold text-white">{chip.value}</span>
                     </div>
                   ))}
                 </div>
@@ -95,13 +95,13 @@ export const OverviewHero: React.FC<OverviewHeroProps> = ({
             </div>
           )}
 
-          {/* Title with subtle gradient feel */}
-          <h2 className="text-xl font-medium leading-tight tracking-tight text-main">{title}</h2>
+          {/* Title */}
+          <h2 className="text-xl font-bold leading-tight tracking-tight text-white">{title}</h2>
 
           {/* Subtitle */}
           <p
             className={cn(
-              'line-clamp-2 font-medium leading-relaxed text-muted',
+              'line-clamp-2 font-medium leading-relaxed text-white/90',
               compact ? 'text-[10px]' : 'text-xs',
             )}
           >
@@ -114,10 +114,10 @@ export const OverviewHero: React.FC<OverviewHeroProps> = ({
               {chips.map((chip, idx) => (
                 <div
                   key={idx}
-                  className="border-border/80 bg-surface/90 backdrop-blur-xs inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-[10px] font-normal text-main"
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-white/20 bg-white/15 px-2.5 py-1 text-[10px] font-medium text-white backdrop-blur-md"
                 >
-                  <span className="text-muted">{chip.label}:</span>
-                  <span className="font-dash font-medium text-primary">{chip.value}</span>
+                  <span className="text-white/80">{chip.label}:</span>
+                  <span className="font-dash font-bold text-white">{chip.value}</span>
                 </div>
               ))}
             </div>
