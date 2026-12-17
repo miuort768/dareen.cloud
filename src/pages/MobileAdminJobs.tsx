@@ -146,11 +146,10 @@ export const MobileAdminJobs = ({
           <FilterDropdown
             value={subjectFilter}
             onChange={onSubjectFilterChange}
-            options={[
-              { value: '', label: 'كل الأقسام' },
-              ...subjects.map((subj) => ({ value: subj, label: subj })),
+            items={[
+              { key: '', label: 'كل الأقسام' },
+              ...subjects.map((subj) => ({ key: subj, label: subj })),
             ]}
-            placeholder="كل الأقسام"
             className="w-32 shrink-0"
           />
         </div>
