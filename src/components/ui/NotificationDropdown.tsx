@@ -16,6 +16,7 @@ import {
   Clock,
   Trash2,
   Smartphone,
+  X,
 } from 'lucide-react'
 import { formatDistanceToNow } from 'date-fns'
 import { ar } from 'date-fns/locale'
@@ -245,12 +246,12 @@ export const NotificationDropdown = ({
                   'flex flex-col border border-border bg-card shadow-elevation-3 duration-slow animate-in fade-in',
                   tray
                     ? // Fixed tray — viewport anchored, immune to ancestor clipping (chat sidebar)
-                      'fixed inset-x-2 bottom-4 top-[calc(66px+var(--safe-area-top))] z-[200] w-auto overflow-hidden rounded-2xl slide-in-from-bottom-4 md:inset-x-auto md:bottom-auto md:end-4 md:h-fit md:w-[400px]'
+                      'fixed inset-x-2 bottom-4 top-[calc(66px+var(--safe-area-top))] z-[200] w-auto overflow-hidden rounded-2xl slide-in-from-bottom-4 md:inset-x-auto md:bottom-auto md:end-4 md:h-fit md:max-h-[min(78vh,560px)] md:w-[min(400px,calc(100vw-2rem))]'
                     : cn(
                         // Phone: bottom sheet (full width, tall, swipe-safe area)
                         'fixed inset-x-0 bottom-0 z-[200] max-h-[85dvh] overflow-hidden rounded-t-3xl pb-[env(safe-area-inset-bottom)] shadow-elevation-4 slide-in-from-bottom-4',
-                        // Desktop: anchored popover under the bell
-                        'md:absolute md:inset-auto md:bottom-auto md:end-0 md:top-full md:mt-3 md:max-h-none md:w-[420px] md:overflow-visible md:rounded-2xl md:pb-0 md:shadow-elevation-3 md:slide-in-from-top-2',
+                        // Tablet & Desktop: anchored popover under the bell
+                        'md:absolute md:inset-auto md:bottom-auto md:end-0 md:top-full md:mt-3 md:max-h-none md:w-[min(420px,calc(100vw-2rem))] md:overflow-visible md:rounded-2xl md:pb-0 md:shadow-elevation-3 md:slide-in-from-top-2',
                       ),
                 )}
               >
@@ -265,24 +266,34 @@ export const NotificationDropdown = ({
                 )}
 
                 {/* Header */}
-                <div className="flex flex-col gap-3 border-b border-border bg-surface p-4 md:flex-row md:items-center md:justify-between md:gap-2">
-                  <div className="flex items-center gap-3">
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary text-on-primary shadow-elevation-1">
-                      <Bell size={17} />
+                <div className="flex flex-col gap-3 border-b border-border bg-surface p-4 md:flex-row md:items-center md:justify-between md:gap-2 md:rounded-t-2xl">
+                  <div className="flex items-center justify-between gap-3">
+                    <div className="flex min-w-0 items-center gap-3">
+                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary text-on-primary shadow-elevation-1">
+                        <Bell size={17} />
+                      </div>
+                      <div className="min-w-0">
+                        <h3 className="flex items-center gap-2 text-sm font-bold text-main">
+                          الإشعارات
+                          {unreadCount > 0 && (
+                            <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-error px-1.5 text-micro font-bold leading-none text-on-error">
+                              {unreadCount}
+                            </span>
+                          )}
+                        </h3>
+                        <p className="mt-0.5 truncate text-[11px] font-normal text-muted">
+                          {unreadCount > 0 ? `${unreadCount} غير مقروء` : 'لا توجد إشعارات جديدة'}
+                        </p>
+                      </div>
                     </div>
-                    <div className="min-w-0">
-                      <h3 className="flex items-center gap-2 text-sm font-medium text-main">
-                        الإشعارات
-                        {unreadCount > 0 && (
-                          <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-error px-1.5 text-micro font-medium leading-none text-on-error">
-                            {unreadCount}
-                          </span>
-                        )}
-                      </h3>
-                      <p className="mt-0.5 truncate text-[11px] font-normal text-muted">
-                        {unreadCount > 0 ? `${unreadCount} غير مقروء` : 'لا توجد إشعارات جديدة'}
-                      </p>
-                    </div>
+                    <button
+                      type="button"
+                      onClick={() => setIsOpen(false)}
+                      className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-muted outline-none transition-colors hover:bg-hover hover:text-main focus-visible:ring-2 focus-visible:ring-focus md:hidden"
+                      aria-label="إغلاق الإشعارات"
+                    >
+                      <X size={18} />
+                    </button>
                   </div>
 
                   {(unreadCount > 0 ||
@@ -313,7 +324,7 @@ export const NotificationDropdown = ({
                 </div>
 
                 {/* Notifications List */}
-                <div className="custom-scrollbar min-h-0 flex-1 overflow-y-auto md:max-h-[min(70vh,520px)]">
+                <div className="custom-scrollbar min-h-0 flex-1 overflow-y-auto overscroll-contain md:max-h-[min(70vh,520px)] md:rounded-b-2xl">
                   {!notificationsEnabled ? (
                     <div className="flex flex-col items-center gap-3 py-10 text-center">
                       <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-warning-soft text-warning">
@@ -334,9 +345,9 @@ export const NotificationDropdown = ({
                         <div
                           key={group.id}
                           className={cn(
-                            'group/notif cursor-pointer border-b border-s-2 border-border transition-colors last:border-b-0 hover:bg-hover',
+                            'group/notif cursor-pointer border-b border-s-[3px] border-border transition-colors last:border-b-0 hover:bg-hover',
                             isUnread
-                              ? 'border-s-info bg-info-soft'
+                              ? 'bg-primary-soft/40 border-s-primary'
                               : 'border-s-transparent bg-card',
                           )}
                           onClick={() => {
@@ -358,24 +369,32 @@ export const NotificationDropdown = ({
                             {getIcon(n.type)}
                             <div className="min-w-0 flex-1">
                               <div className="flex items-start justify-between gap-2">
-                                <h4
-                                  className={cn(
-                                    'min-w-0 text-sm leading-snug text-main',
-                                    isUnread ? 'font-medium' : 'font-normal',
+                                <div className="flex min-w-0 items-center gap-2">
+                                  {isUnread && (
+                                    <span
+                                      className="h-2 w-2 shrink-0 rounded-full bg-primary"
+                                      aria-hidden="true"
+                                    />
                                   )}
-                                >
-                                  {n.title}
-                                </h4>
+                                  <h4
+                                    className={cn(
+                                      'min-w-0 truncate text-[13px] leading-snug text-main',
+                                      isUnread ? 'font-bold' : 'font-semibold',
+                                    )}
+                                  >
+                                    {n.title}
+                                  </h4>
+                                </div>
                                 {count > 1 && (
-                                  <span className="flex h-5 min-w-5 shrink-0 items-center justify-center rounded-full bg-primary-soft px-1.5 text-[10px] font-medium leading-none text-primary">
+                                  <span className="flex h-5 min-w-5 shrink-0 items-center justify-center rounded-full bg-primary-soft px-2 text-[11px] font-bold leading-none text-primary">
                                     ×{count}
                                   </span>
                                 )}
                               </div>
-                              <p className="mt-0.5 line-clamp-2 text-xs leading-relaxed text-muted">
+                              <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-muted">
                                 {n.message}
                               </p>
-                              <div className="mt-2.5 flex items-center justify-between gap-2">
+                              <div className="mt-2 flex items-center justify-between gap-2">
                                 <span className="inline-flex items-center gap-1 text-[11px] font-normal text-dim">
                                   <Clock size={11} />
                                   {formatDistanceToNow(new Date(n.time), {
@@ -388,12 +407,12 @@ export const NotificationDropdown = ({
                                     e.stopPropagation()
                                     deleteNotification(groupIds)
                                   }}
-                                  className="flex h-11 w-11 items-center justify-center rounded-xl text-muted outline-none transition-colors hover:bg-error-soft hover:text-error focus-visible:ring-2 focus-visible:ring-focus md:h-7 md:w-7 md:rounded-lg"
+                                  className="flex h-11 w-11 items-center justify-center rounded-xl text-muted outline-none transition-all hover:bg-error-soft hover:text-error focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-focus md:h-7 md:w-7 md:rounded-lg md:opacity-0 md:group-hover/notif:opacity-100"
                                   aria-label={
                                     count > 1 ? `حذف ${count} إشعارات متطابقة` : 'حذف الإشعار'
                                   }
                                 >
-                                  <Trash2 size={16} />
+                                  <Trash2 size={15} />
                                 </button>
                               </div>
                             </div>
