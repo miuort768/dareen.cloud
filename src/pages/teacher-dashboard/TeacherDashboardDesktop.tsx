@@ -117,7 +117,7 @@ export const TeacherDashboardDesktop = ({
         </div>
 
         {/* Sidebar: Quick Actions + Announcements + Notifications */}
-        <div className="space-y-6 lg:col-span-4">
+        <div className="space-y-6 lg:sticky lg:top-20 lg:col-span-4 lg:self-start">
           <SectionCard delay={0.12}>
             <QuickActions showQuickLinks={true} />
           </SectionCard>

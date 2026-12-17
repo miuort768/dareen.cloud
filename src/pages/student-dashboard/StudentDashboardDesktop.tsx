@@ -60,7 +60,7 @@ export const StudentDashboardDesktop = ({
       className="min-h-screen bg-background font-student transition-colors duration-slow"
       dir="rtl"
     >
-      <div className="mx-auto max-w-page space-y-5 px-2.5 pb-12 pt-2 sm:px-4 md:px-6">
+      <div className="mx-auto max-w-page space-y-6 px-2.5 pb-12 pt-4 sm:px-4 md:px-6">
         <motion.div {...fadeUp(0)}>
           <GreetingStrip
             name={studentData?.name || 'الطالب'}
@@ -78,8 +78,8 @@ export const StudentDashboardDesktop = ({
 
         <LiveSessionBanner session={activeSession} />
 
-        <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-12">
-          <div className="space-y-5 md:col-span-1 lg:col-span-8">
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-12">
+          <div className="space-y-6 md:col-span-1 lg:col-span-8">
             <motion.div {...fadeUp(0.05)}>
               <NextSessionRadar session={nextSession} />
             </motion.div>
@@ -95,7 +95,7 @@ export const StudentDashboardDesktop = ({
             )}
           </div>
 
-          <div className="space-y-5 md:col-span-1 lg:col-span-4">
+          <div className="space-y-6 md:col-span-1 lg:sticky lg:top-20 lg:col-span-4 lg:self-start">
             <motion.div {...fadeUp(0.08)}>
               <RankJourney
                 points={points}

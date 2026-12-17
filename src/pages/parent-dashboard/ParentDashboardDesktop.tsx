@@ -41,7 +41,7 @@ export const ParentDashboardDesktop = ({
       className="min-h-screen bg-background font-parent transition-colors duration-slow"
       dir="rtl"
     >
-      <div className="mx-auto max-w-page space-y-5 px-2.5 pb-12 pt-2 sm:px-4 md:px-6 md:pt-4">
+      <div className="mx-auto max-w-page space-y-6 px-2.5 pb-12 pt-2 sm:px-4 md:px-6 md:pt-4">
         <motion.div {...fadeUp(0)}>
           <GreetingStrip
             childCount={kids.length}
@@ -63,8 +63,8 @@ export const ParentDashboardDesktop = ({
           <WeeklyPulse stats={weekly} />
         </motion.div>
 
-        <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-12">
-          <div className="space-y-5 md:col-span-1 lg:col-span-8">
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-12">
+          <div className="space-y-6 md:col-span-1 lg:col-span-8">
             {kids.length > 0 && (
               <>
                 <motion.div {...fadeUp(0.1)}>
@@ -98,7 +98,7 @@ export const ParentDashboardDesktop = ({
             )}
           </div>
 
-          <div className="space-y-5 md:col-span-1 lg:col-span-4">
+          <div className="space-y-6 md:col-span-1 lg:sticky lg:top-20 lg:col-span-4 lg:self-start">
             <motion.div {...fadeUp(0.12)}>
               <PointsActivityCard
                 points={points}

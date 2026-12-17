@@ -121,7 +121,7 @@ export const ExecutiveDashboard = memo(function ExecutiveDashboard({
       variants={containerVariants}
       initial="hidden"
       animate="visible"
-      className="space-y-5"
+      className="space-y-6 pb-8"
       dir="rtl"
     >
       {/* Executive Command Hero */}
@@ -139,11 +139,11 @@ export const ExecutiveDashboard = memo(function ExecutiveDashboard({
       {/* Degraded services strip — server reported partial failures */}
       {degraded.length > 0 && (
         <div
-          className="flex items-center gap-2 rounded-2xl border border-warning-soft bg-warning-soft px-4 py-3"
+          className="border-warning/30 flex items-center gap-2.5 rounded-2xl border bg-warning-soft px-4 py-3"
           role="status"
         >
           <AlertTriangle size={15} className="shrink-0 text-warning" />
-          <p className="text-xs font-normal text-main">
+          <p className="text-xs font-medium text-main">
             بعض الأقسام تعرض بيانات جزئية بسبب خطأ مؤقت في الخادم: {degradedNames}
           </p>
         </div>
