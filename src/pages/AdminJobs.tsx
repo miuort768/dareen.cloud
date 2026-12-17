@@ -1,4 +1,5 @@
 import { useState, useEffect, useMemo, useCallback } from 'react'
+import { MobileAdminJobs } from './MobileAdminJobs'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import {
   Briefcase,
@@ -140,6 +141,7 @@ export const AdminJobs = () => {
 
   const [search, setSearch] = useState('')
   const [subjectFilter, setSubjectFilter] = useState('')
+  const [selectedId, setSelectedId] = useState<string | null>(null)
 
   useEffect(() => {
     const socket = socketService.connect()
@@ -261,7 +263,24 @@ export const AdminJobs = () => {
 
   return (
     <div className="min-h-full bg-background pb-8" dir="rtl">
-      <div className="mx-auto max-w-5xl px-4 sm:px-6">
+      <MobileAdminJobs
+        apps={apps}
+        filtered={filtered}
+        loading={loading}
+        search={search}
+        onSearchChange={setSearch}
+        subjectFilter={subjectFilter}
+        onSubjectFilterChange={setSubjectFilter}
+        subjects={SUBJECTS}
+        pendingCount={pendingCount}
+        contactedCount={contactedCount}
+        onContacted={handleContacted}
+        onDelete={handleDelete}
+        onDeleteAll={handleDeleteAll}
+        onExportCsv={() => exportToCsv(filtered)}
+        onExportPdf={handleExportPdf}
+      />
+      <div className="mx-auto hidden max-w-5xl px-4 sm:px-6 md:block">
         <motion.div
           initial={{ opacity: 0, y: -10 }}
           animate={{ opacity: 1, y: 0 }}
@@ -447,156 +466,372 @@ export const AdminJobs = () => {
                 <p className="text-xs text-muted">جرّب تغيير كلمات البحث أو الفلتر</p>
               </motion.div>
             ) : (
-              <AnimatePresence>
-                {filtered.map((app, index) => (
-                  <motion.div
-                    key={app.id}
-                    layout
-                    initial={{ opacity: 0, y: 12 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -10, transition: { duration: 0.15 } }}
-                    transition={{ duration: 0.2, delay: index * 0.02 }}
-                    className={cn(
-                      'overflow-hidden rounded-2xl border border-border bg-card transition-shadow duration-normal hover:shadow-elevation-1',
-                      app.contacted
-                        ? 'border-s-4 border-s-success'
-                        : 'border-s-4 border-s-primary/40',
-                    )}
-                  >
-                    <div className="p-3.5 sm:p-4">
-                      <div className="mb-3 flex items-start justify-between gap-3">
-                        <div className="flex min-w-0 items-center gap-3">
-                          <div
-                            className={cn(
-                              'flex h-10 w-10 shrink-0 items-center justify-center rounded-xl',
-                              app.contacted ? 'border border-border bg-surface' : 'bg-primary/10',
+              <>
+                {/* Tablet: 2-column card grid (md to lg) */}
+                <div className="grid grid-cols-2 gap-4 lg:hidden">
+                  <AnimatePresence>
+                    {filtered.map((app, index) => (
+                      <motion.div
+                        key={app.id}
+                        layout
+                        initial={{ opacity: 0, y: 12 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, y: -10, transition: { duration: 0.15 } }}
+                        transition={{ duration: 0.2, delay: index * 0.02 }}
+                        className={cn(
+                          'overflow-hidden rounded-2xl border border-border bg-card transition-shadow duration-normal hover:shadow-elevation-1',
+                          app.contacted
+                            ? 'border-s-4 border-s-success'
+                            : 'border-s-4 border-s-primary/40',
+                        )}
+                      >
+                        <div className="p-3.5 sm:p-4">
+                          <div className="mb-3 flex items-start justify-between gap-3">
+                            <div className="flex min-w-0 items-center gap-3">
+                              <div
+                                className={cn(
+                                  'flex h-10 w-10 shrink-0 items-center justify-center rounded-xl',
+                                  app.contacted
+                                    ? 'border border-border bg-surface'
+                                    : 'bg-primary/10',
+                                )}
+                              >
+                                <span
+                                  className={cn(
+                                    'text-sm font-normal',
+                                    app.contacted ? 'text-muted' : 'text-primary',
+                                  )}
+                                >
+                                  {(app.name || '?').charAt(0)}
+                                </span>
+                              </div>
+                              <div className="min-w-0">
+                                <h3
+                                  className={cn(
+                                    'truncate text-sm font-normal',
+                                    app.contacted ? 'text-muted' : 'text-main',
+                                  )}
+                                >
+                                  {app.name}
+                                </h3>
+                                <p
+                                  className={cn(
+                                    'truncate text-micro font-normal',
+                                    app.contacted ? 'text-muted' : 'text-primary',
+                                  )}
+                                >
+                                  {app.position}
+                                </p>
+                              </div>
+                            </div>
+                            <div className="flex shrink-0 items-center gap-1.5">
+                              {!app.contacted && (
+                                <button
+                                  onClick={() => handleContacted(app.id)}
+                                  className="flex h-9 items-center gap-1.5 rounded-lg bg-success px-3 text-micro font-normal text-on-success outline-none transition-colors duration-fast hover:bg-success-hover focus-visible:ring-2 focus-visible:ring-focus active:scale-95 sm:h-auto sm:py-1.5"
+                                  title="تم التواصل"
+                                  aria-label="تم التواصل"
+                                >
+                                  <CheckCircle2 size={13} />
+                                  <span>تم التواصل</span>
+                                </button>
+                              )}
+                              <button
+                                onClick={() => handleDelete(app.id)}
+                                className="flex h-9 items-center gap-1.5 rounded-lg bg-error px-3 text-micro font-normal text-on-error outline-none transition-colors duration-fast hover:bg-error-hover focus-visible:ring-2 focus-visible:ring-focus active:scale-95 sm:py-1.5"
+                                title="حذف الطلب"
+                                aria-label="حذف الطلب"
+                              >
+                                <Trash2 size={13} />
+                                <span>حذف</span>
+                              </button>
+                            </div>
+                          </div>
+
+                          <div className="grid grid-cols-2 gap-x-4 gap-y-2.5 border-t border-border pt-3 text-xs sm:grid-cols-4">
+                            <DetailRow
+                              icon={Phone}
+                              label="الهاتف"
+                              value={app.phone}
+                              contacted={!!app.contacted}
+                              phoneLink
+                            />
+                            <DetailRow
+                              icon={MessageCircle}
+                              label="واتساب"
+                              value={app.whatsapp || '-'}
+                              contacted={!!app.contacted}
+                              phoneLink={!!app.whatsapp}
+                              whatsappLink
+                            />
+                            <DetailRow
+                              icon={GraduationCap}
+                              label="المؤهل"
+                              value={app.qualification}
+                              contacted={!!app.contacted}
+                            />
+                            <DetailRow
+                              icon={Award}
+                              label="التقدير"
+                              value={app.grade || '-'}
+                              contacted={!!app.contacted}
+                            />
+                            {app.subject && (
+                              <DetailRow
+                                icon={BookMarked}
+                                label="المادة"
+                                value={app.subject}
+                                contacted={!!app.contacted}
+                              />
                             )}
-                          >
-                            <span
-                              className={cn(
-                                'text-sm font-normal',
-                                app.contacted ? 'text-muted' : 'text-primary',
-                              )}
-                            >
-                              {(app.name || '?').charAt(0)}
-                            </span>
-                          </div>
-                          <div className="min-w-0">
-                            <h3
-                              className={cn(
-                                'truncate text-sm font-normal',
-                                app.contacted ? 'text-muted' : 'text-main',
-                              )}
-                            >
-                              {app.name}
-                            </h3>
-                            <p
-                              className={cn(
-                                'truncate text-micro font-normal',
-                                app.contacted ? 'text-muted' : 'text-primary',
-                              )}
-                            >
-                              {app.position}
-                            </p>
+                            <DetailRow
+                              icon={Calendar}
+                              label="سنة التخرج"
+                              value={app.graduationYear || '-'}
+                              contacted={!!app.contacted}
+                            />
+                            <DetailRow
+                              icon={Globe}
+                              label="خبرة أون لاين"
+                              value={(app.onlineYears || '0') + ' سنة'}
+                              contacted={!!app.contacted}
+                            />
+                            <DetailRow
+                              icon={Calendar}
+                              label="التاريخ"
+                              value={formatDate12h(app.createdAt)}
+                              contacted={!!app.contacted}
+                            />
+                            <div className="col-span-2 mt-1 flex items-start gap-2.5 border-t border-border pt-3 sm:col-span-4">
+                              <div className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-lg bg-primary/10">
+                                <BookOpen
+                                  size={10}
+                                  className={app.contacted ? 'text-muted' : 'text-primary'}
+                                />
+                              </div>
+                              <div className="min-w-0">
+                                <p className="mb-0.5 text-micro font-normal text-muted">المناهج</p>
+                                <span className="text-micro font-normal text-main">
+                                  {app.curriculums || '-'}
+                                </span>
+                              </div>
+                            </div>
                           </div>
                         </div>
-                        <div className="flex shrink-0 items-center gap-1.5">
-                          {!app.contacted && (
+                      </motion.div>
+                    ))}
+                  </AnimatePresence>
+                </div>
+
+                {/* Desktop: Master-Detail Split Workspace (lg+) */}
+                {(() => {
+                  const activeApp = filtered.find((a) => a.id === selectedId) ?? filtered[0]
+                  return (
+                    <div className="hidden lg:grid lg:grid-cols-12 lg:gap-6">
+                      {/* Master List */}
+                      <div className="custom-scrollbar max-h-[calc(100vh-300px)] space-y-2 overflow-y-auto pe-1 lg:col-span-5 xl:col-span-4">
+                        {filtered.map((app) => {
+                          const isSelected = activeApp?.id === app.id
+                          return (
                             <button
-                              onClick={() => handleContacted(app.id)}
-                              className="flex h-9 items-center gap-1.5 rounded-lg bg-success px-3 text-micro font-normal text-on-success outline-none transition-colors duration-fast hover:bg-success-hover focus-visible:ring-2 focus-visible:ring-focus active:scale-95 sm:h-auto sm:py-1.5"
-                              title="تم التواصل"
-                              aria-label="تم التواصل"
+                              key={app.id}
+                              type="button"
+                              onClick={() => setSelectedId(app.id)}
+                              className={cn(
+                                'flex w-full items-center gap-3 rounded-2xl border p-3.5 text-start outline-none transition-all duration-normal focus-visible:ring-2 focus-visible:ring-focus',
+                                isSelected
+                                  ? 'bg-primary-soft/50 border-primary shadow-elevation-1'
+                                  : 'border-border bg-card hover:bg-hover',
+                                app.contacted
+                                  ? 'border-s-4 border-s-success'
+                                  : 'border-s-4 border-s-primary/50',
+                              )}
                             >
-                              <CheckCircle2 size={13} />
-                              <span>تم التواصل</span>
+                              <div
+                                className={cn(
+                                  'flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-sm font-bold',
+                                  app.contacted
+                                    ? 'border border-border bg-surface text-muted'
+                                    : 'bg-primary text-on-primary',
+                                )}
+                              >
+                                {(app.name || '?').charAt(0)}
+                              </div>
+                              <div className="min-w-0 flex-1">
+                                <div className="flex items-center justify-between gap-2">
+                                  <p className="truncate text-sm font-bold text-main">{app.name}</p>
+                                  <span
+                                    className={cn(
+                                      'shrink-0 rounded-full px-2 py-0.5 text-[10px] font-bold',
+                                      app.contacted
+                                        ? 'bg-success-soft text-success'
+                                        : 'bg-warning-soft text-warning',
+                                    )}
+                                  >
+                                    {app.contacted ? 'تم التواصل' : 'جديد'}
+                                  </span>
+                                </div>
+                                <p className="mt-0.5 truncate text-xs text-muted">
+                                  {app.position}
+                                  {app.subject ? ` • ${app.subject}` : ''}
+                                </p>
+                                <p className="mt-1 text-[11px] text-dim">
+                                  {formatDate12h(app.createdAt)}
+                                </p>
+                              </div>
                             </button>
-                          )}
-                          <button
-                            onClick={() => handleDelete(app.id)}
-                            className="flex h-9 items-center gap-1.5 rounded-lg bg-error px-3 text-micro font-normal text-on-error outline-none transition-colors duration-fast hover:bg-error-hover focus-visible:ring-2 focus-visible:ring-focus active:scale-95 sm:py-1.5"
-                            title="حذف الطلب"
-                            aria-label="حذف الطلب"
-                          >
-                            <Trash2 size={13} />
-                            <span>حذف</span>
-                          </button>
-                        </div>
+                          )
+                        })}
                       </div>
 
-                      <div className="grid grid-cols-2 gap-x-4 gap-y-2.5 border-t border-border pt-3 text-xs sm:grid-cols-4">
-                        <DetailRow
-                          icon={Phone}
-                          label="الهاتف"
-                          value={app.phone}
-                          contacted={!!app.contacted}
-                          phoneLink
-                        />
-                        <DetailRow
-                          icon={MessageCircle}
-                          label="واتساب"
-                          value={app.whatsapp || '-'}
-                          contacted={!!app.contacted}
-                          phoneLink={!!app.whatsapp}
-                          whatsappLink
-                        />
-                        <DetailRow
-                          icon={GraduationCap}
-                          label="المؤهل"
-                          value={app.qualification}
-                          contacted={!!app.contacted}
-                        />
-                        <DetailRow
-                          icon={Award}
-                          label="التقدير"
-                          value={app.grade || '-'}
-                          contacted={!!app.contacted}
-                        />
-                        {app.subject && (
-                          <DetailRow
-                            icon={BookMarked}
-                            label="المادة"
-                            value={app.subject}
-                            contacted={!!app.contacted}
-                          />
-                        )}
-                        <DetailRow
-                          icon={Calendar}
-                          label="سنة التخرج"
-                          value={app.graduationYear || '-'}
-                          contacted={!!app.contacted}
-                        />
-                        <DetailRow
-                          icon={Globe}
-                          label="خبرة أون لاين"
-                          value={(app.onlineYears || '0') + ' سنة'}
-                          contacted={!!app.contacted}
-                        />
-                        <DetailRow
-                          icon={Calendar}
-                          label="التاريخ"
-                          value={formatDate12h(app.createdAt)}
-                          contacted={!!app.contacted}
-                        />
-                        <div className="col-span-2 mt-1 flex items-start gap-2.5 border-t border-border pt-3 sm:col-span-4">
-                          <div className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-lg bg-primary/10">
-                            <BookOpen
-                              size={10}
-                              className={app.contacted ? 'text-muted' : 'text-primary'}
-                            />
-                          </div>
-                          <div className="min-w-0">
-                            <p className="mb-0.5 text-micro font-normal text-muted">المناهج</p>
-                            <span className="text-micro font-normal text-main">
-                              {app.curriculums || '-'}
-                            </span>
+                      {/* Detail Panel */}
+                      {activeApp && (
+                        <div className="lg:sticky lg:top-20 lg:col-span-7 lg:self-start xl:col-span-8">
+                          <div className="rounded-2xl border border-border bg-card p-6 shadow-elevation-1">
+                            <div className="flex flex-wrap items-start justify-between gap-4 border-b border-border pb-5">
+                              <div className="flex items-center gap-4">
+                                <div
+                                  className={cn(
+                                    'flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl text-xl font-black',
+                                    activeApp.contacted
+                                      ? 'border border-border bg-surface text-muted'
+                                      : 'bg-primary text-on-primary shadow-elevation-1',
+                                  )}
+                                >
+                                  {(activeApp.name || '?').charAt(0)}
+                                </div>
+                                <div>
+                                  <div className="flex items-center gap-2.5">
+                                    <h2 className="text-lg font-black text-main">
+                                      {activeApp.name}
+                                    </h2>
+                                    <span
+                                      className={cn(
+                                        'rounded-full px-2.5 py-0.5 text-xs font-bold',
+                                        activeApp.contacted
+                                          ? 'bg-success-soft text-success'
+                                          : 'bg-warning-soft text-warning',
+                                      )}
+                                    >
+                                      {activeApp.contacted ? 'تم التواصل' : 'بانتظار التواصل'}
+                                    </span>
+                                  </div>
+                                  <p className="mt-1 text-sm font-medium text-primary">
+                                    {activeApp.position}
+                                  </p>
+                                </div>
+                              </div>
+
+                              <div className="flex flex-wrap items-center gap-2">
+                                {activeApp.phone && (
+                                  <a
+                                    href={`tel:${activeApp.phone.replace(/\s/g, '')}`}
+                                    className="inline-flex h-10 items-center gap-1.5 rounded-xl border border-border bg-surface px-3.5 text-xs font-bold text-main transition-colors hover:bg-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"
+                                  >
+                                    <Phone size={14} className="text-primary" />
+                                    اتصال
+                                  </a>
+                                )}
+                                {activeApp.whatsapp && (
+                                  <a
+                                    href={`https://wa.me/${activeApp.whatsapp.replace(/[^0-9]/g, '')}`}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="border-success/30 inline-flex h-10 items-center gap-1.5 rounded-xl border bg-success-soft px-3.5 text-xs font-bold text-success transition-colors hover:bg-success hover:text-on-success focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"
+                                  >
+                                    <MessageCircle size={14} />
+                                    واتساب
+                                  </a>
+                                )}
+                                <button
+                                  type="button"
+                                  onClick={() => toggleContacted(activeApp.id)}
+                                  className={cn(
+                                    'inline-flex h-10 items-center gap-1.5 rounded-xl px-3.5 text-xs font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus',
+                                    activeApp.contacted
+                                      ? 'border border-border bg-surface text-muted hover:text-main'
+                                      : 'bg-primary text-on-primary hover:bg-primary-hover',
+                                  )}
+                                >
+                                  <CheckCircle2 size={14} />
+                                  {activeApp.contacted ? 'إلغاء التواصل' : 'تحديد كـ تم التواصل'}
+                                </button>
+                                <button
+                                  type="button"
+                                  onClick={() => handleDelete(activeApp.id)}
+                                  aria-label="حذف الطلب"
+                                  className="border-error/30 inline-flex h-10 w-10 items-center justify-center rounded-xl border bg-error-soft text-error transition-colors hover:bg-error hover:text-on-error focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"
+                                >
+                                  <Trash2 size={15} />
+                                </button>
+                              </div>
+                            </div>
+
+                            <div className="mt-5 grid grid-cols-2 gap-4">
+                              <DetailRow
+                                icon={BookOpen}
+                                label="المادة"
+                                value={activeApp.subject || '—'}
+                                contacted={!!activeApp.contacted}
+                              />
+                              <DetailRow
+                                icon={GraduationCap}
+                                label="المؤهل"
+                                value={activeApp.qualification || '—'}
+                                contacted={!!activeApp.contacted}
+                              />
+                              <DetailRow
+                                icon={Award}
+                                label="التقدير"
+                                value={activeApp.grade || '—'}
+                                contacted={!!activeApp.contacted}
+                              />
+                              <DetailRow
+                                icon={Calendar}
+                                label="سنة التخرج"
+                                value={activeApp.graduationYear || '—'}
+                                contacted={!!activeApp.contacted}
+                              />
+                              <DetailRow
+                                icon={Briefcase}
+                                label="خبرة أون لاين"
+                                value={
+                                  activeApp.onlineYears ? `${activeApp.onlineYears} سنوات` : '—'
+                                }
+                                contacted={!!activeApp.contacted}
+                              />
+                              <DetailRow
+                                icon={Globe}
+                                label="المناهج"
+                                value={activeApp.curriculums || '—'}
+                                contacted={!!activeApp.contacted}
+                              />
+                              <DetailRow
+                                icon={Phone}
+                                label="رقم الهاتف"
+                                value={activeApp.phone || '—'}
+                                contacted={!!activeApp.contacted}
+                                phoneLink={!!activeApp.phone}
+                              />
+                              <DetailRow
+                                icon={MessageCircle}
+                                label="واتساب"
+                                value={activeApp.whatsapp || '—'}
+                                contacted={!!activeApp.contacted}
+                                whatsappLink={!!activeApp.whatsapp}
+                              />
+                            </div>
+
+                            <div className="mt-5 flex items-center justify-between border-t border-border pt-4 text-xs text-muted">
+                              <span>تاريخ التقديم: {formatDate12h(activeApp.createdAt)}</span>
+                            </div>
                           </div>
                         </div>
-                      </div>
+                      )}
                     </div>
-                  </motion.div>
-                ))}
-              </AnimatePresence>
+                  )
+                })()}
+              </>
             )}
           </div>
         </motion.div>
