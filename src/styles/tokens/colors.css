@@ -32,19 +32,19 @@
   --stat-violet-text: #6d28d9;
   --stat-violet-on:   #ffffff;
   
-  --sidebar-background: #f8fafc;
+  --sidebar-background: #e8eef6;
   --sidebar-foreground: #0f172a;
   --sidebar-primary: #2563eb;
   --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #f1f5f9;
+  --sidebar-accent: #dce5f2;
   --sidebar-accent-foreground: #0f172a;
-  --sidebar-border: #e2e8f0;
+  --sidebar-border: #cbd5e1;
   --sidebar-ring: #2563eb;
 
-  --bg-surface: #f1f5f9;
-  --bg-background: #e8eef5;
-  --bg-card: #f8fafc;
-  --bg-hover: #e2e8f0;
+  --bg-surface: #e2e8f0;
+  --bg-background: #d6e0ec;
+  --bg-card: #eef3f9;
+  --bg-hover: #d8e2ef;
 
   --bg-primary: #2563eb; /* Primary Blue */
   --bg-primary-deep: #1e3a8a; /* Deep Blue */
@@ -82,9 +82,9 @@
 
   --ring-focus: #2563eb;
 
-  --border: #e2e8f0;
-  --border-strong: #cbd5e1;
-  --divider: #e2e8f0;
+  --border: #cbd5e1;
+  --border-strong: #94a3b8;
+  --divider: #cbd5e1;
 
   --bg-success: #16a34a; /* Solid Green */
   --bg-success-dark: #15803d;
@@ -243,9 +243,9 @@
 .dark .form-light {
   --bg-card: #ffffff;
   --bg-hover: #e2e8f0;
-  --border: #e2e8f0;
-  --border-strong: #cbd5e1;
-  --divider: #e2e8f0;
+  --border: #cbd5e1;
+  --border-strong: #94a3b8;
+  --divider: #cbd5e1;
   --text-main: #0f172a;
   --text-muted: #64748b;
   --text-dim: #94a3b8;
