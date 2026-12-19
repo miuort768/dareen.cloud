@@ -55,7 +55,7 @@ export const OverviewFeaturedCard: React.FC<OverviewFeaturedCardProps> = ({
         }
       }}
       className={cn(
-        'group relative flex flex-col justify-between overflow-hidden rounded-[24px] border border-border bg-card p-3 shadow-elevation-1 outline-none transition-all duration-normal hover:shadow-elevation-2 focus-visible:ring-2 focus-visible:ring-focus',
+        'group relative flex min-w-[235px] max-w-[265px] shrink-0 snap-start flex-col justify-between overflow-hidden rounded-[24px] border border-border bg-card p-3 shadow-elevation-1 outline-none transition-all duration-normal hover:shadow-elevation-2 focus-visible:ring-2 focus-visible:ring-focus',
         onClick && 'cursor-pointer active:scale-[0.98]',
         className,
       )}

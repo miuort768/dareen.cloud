@@ -157,8 +157,9 @@ export function confirm(opts: ConfirmProps | string): Promise<boolean> {
 
             {/* Close button (right side in RTL = start-4) */}
             <button
+              type="button"
               onClick={handleClose}
-              className="absolute start-4 top-4 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-error text-on-error shadow-elevation-1 outline-none transition-transform duration-200 hover:scale-105 hover:bg-error-hover focus-visible:ring-2 focus-visible:ring-focus active:scale-95"
+              className="absolute start-4 top-4 z-20 flex h-9 w-9 cursor-pointer items-center justify-center rounded-full bg-error text-on-error shadow-elevation-1 outline-none transition-transform duration-200 hover:scale-105 hover:bg-error-hover focus-visible:ring-2 focus-visible:ring-focus active:scale-95"
               aria-label="إغلاق"
             >
               <X size={16} strokeWidth={2.2} />

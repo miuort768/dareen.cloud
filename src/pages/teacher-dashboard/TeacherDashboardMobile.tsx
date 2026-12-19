@@ -180,7 +180,7 @@ export const TeacherDashboardMobile = ({
         </div>
       </motion.div>
 
-      <div className="mx-auto max-w-page space-y-4 px-0.5 pb-8 pt-2 sm:px-4">
+      <div className="mx-auto max-w-page space-y-4 px-3.5 pb-24 pt-1 sm:px-4">
         {/* 1. Petly Style Top Header */}
         <OverviewHeader
           appName="أكاديمية دارين"
@@ -276,7 +276,7 @@ export const TeacherDashboardMobile = ({
             </div>
 
             {filteredSessions.length > 0 ? (
-              <div className="grid grid-cols-2 gap-2.5">
+              <div className="scrollbar-none -mx-3.5 flex snap-x snap-mandatory gap-3 overflow-x-auto px-3.5 pb-2 sm:mx-0 sm:px-0">
                 {filteredSessions.slice(0, 4).map((s) => {
                   const isScheduled = s.status === 'scheduled' || !s.status
                   const isCompleted = s.status === 'completed'

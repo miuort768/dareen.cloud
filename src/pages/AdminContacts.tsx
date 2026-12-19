@@ -70,6 +70,7 @@ export const AdminContacts = () => {
 
   const [search, setSearch] = useState('')
   const [filterRead, setFilterRead] = useState<'all' | 'unread' | 'read'>('all')
+  const [selectedId, setSelectedId] = useState<string | null>(null)
   const [readIds, setReadIds] = useState<string[]>(() => {
     try {
       return JSON.parse(localStorage.getItem(READ_STORAGE_KEY) || '[]')
@@ -407,123 +408,285 @@ export const AdminContacts = () => {
                 </p>
               </motion.div>
             ) : (
-              <AnimatePresence>
-                {filtered.map((msg, index) => {
-                  const isMsgRead = readIds.includes(msg.id)
-                  const safePhone = msg.phone || ''
-                  return (
-                    <motion.div
-                      key={msg.id}
-                      layout
-                      initial={{ opacity: 0, y: 12 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: -10, transition: { duration: 0.15 } }}
-                      transition={{ duration: 0.2, delay: index * 0.02 }}
-                      className={cn(
-                        'overflow-hidden rounded-xl border border-border bg-card transition-shadow duration-normal hover:shadow-elevation-1',
-                        !isMsgRead && 'border-primary/20',
-                      )}
-                    >
-                      <div className="p-4 sm:p-5">
-                        <div className="mb-3 flex items-start justify-between gap-3">
-                          <div className="flex min-w-0 items-center gap-3">
-                            <div
-                              className={cn(
-                                'flex h-9 w-9 shrink-0 items-center justify-center rounded-xl',
-                                isMsgRead ? 'bg-success-soft' : 'bg-primary/10',
-                              )}
-                            >
-                              <User
-                                size={15}
-                                className={isMsgRead ? 'text-success' : 'text-primary'}
-                              />
-                            </div>
-                            <div className="min-w-0">
-                              <div className="flex items-center gap-2">
-                                <h3 className="truncate text-sm font-normal text-main">
-                                  {msg.name || 'بدون اسم'}
-                                </h3>
-                                {isMsgRead && (
-                                  <span className="rounded-lg bg-success-soft px-1.5 py-0.5 text-micro font-normal text-success">
-                                    مقروءة
-                                  </span>
-                                )}
+              <>
+                {/* Mobile (1-col) & Tablet (2-col) Card Grid */}
+                <div className="grid grid-cols-1 gap-3 md:grid-cols-2 lg:hidden">
+                  <AnimatePresence>
+                    {filtered.map((msg, index) => {
+                      const isMsgRead = readIds.includes(msg.id)
+                      const safePhone = msg.phone || ''
+                      return (
+                        <motion.div
+                          key={msg.id}
+                          layout
+                          initial={{ opacity: 0, y: 12 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          exit={{ opacity: 0, y: -10, transition: { duration: 0.15 } }}
+                          transition={{ duration: 0.2, delay: index * 0.02 }}
+                          className={cn(
+                            'overflow-hidden rounded-xl border border-border bg-card transition-shadow duration-normal hover:shadow-elevation-1',
+                            !isMsgRead && 'border-primary/20',
+                          )}
+                        >
+                          <div className="p-4 sm:p-5">
+                            <div className="mb-3 flex items-start justify-between gap-3">
+                              <div className="flex min-w-0 items-center gap-3">
+                                <div
+                                  className={cn(
+                                    'flex h-9 w-9 shrink-0 items-center justify-center rounded-xl',
+                                    isMsgRead ? 'bg-success-soft' : 'bg-primary/10',
+                                  )}
+                                >
+                                  <User
+                                    size={15}
+                                    className={isMsgRead ? 'text-success' : 'text-primary'}
+                                  />
+                                </div>
+                                <div className="min-w-0">
+                                  <div className="flex items-center gap-2">
+                                    <h3 className="truncate text-sm font-normal text-main">
+                                      {msg.name || 'بدون اسم'}
+                                    </h3>
+                                    {isMsgRead && (
+                                      <span className="rounded-lg bg-success-soft px-1.5 py-0.5 text-micro font-normal text-success">
+                                        مقروءة
+                                      </span>
+                                    )}
+                                  </div>
+                                  <p className="truncate text-micro text-muted">
+                                    {msg.subject || 'بدون موضوع'}
+                                  </p>
+                                </div>
                               </div>
-                              <p className="truncate text-micro text-muted">
-                                {msg.subject || 'بدون موضوع'}
+                              <div className="flex shrink-0 items-center gap-1.5">
+                                {safePhone.replace(/\D/g, '') && (
+                                  <>
+                                    <a
+                                      href={`tel:${safePhone.replace(/\s/g, '')}`}
+                                      className="flex h-10 w-10 items-center justify-center rounded-lg bg-success-soft text-success transition-colors duration-fast hover:bg-success hover:text-on-success active:scale-95 sm:h-8 sm:w-8"
+                                      aria-label={`اتصال بـ ${safePhone}`}
+                                    >
+                                      <Phone size={14} />
+                                    </a>
+                                    <a
+                                      href={`https://wa.me/${safePhone.replace(/\D/g, '')}`}
+                                      target="_blank"
+                                      rel="noopener noreferrer"
+                                      className="flex h-10 w-10 items-center justify-center rounded-lg bg-success-soft text-success transition-colors duration-fast hover:bg-success hover:text-on-success active:scale-95 sm:h-8 sm:w-8"
+                                      aria-label="مراسلة عبر واتساب"
+                                    >
+                                      <MessageCircle size={14} />
+                                    </a>
+                                  </>
+                                )}
+                                <button
+                                  type="button"
+                                  onClick={() => markAsRead(msg.id)}
+                                  className={cn(
+                                    'flex h-10 w-10 items-center justify-center rounded-lg outline-none transition-colors duration-fast focus-visible:ring-2 focus-visible:ring-focus active:scale-95 sm:h-8 sm:w-8',
+                                    isMsgRead
+                                      ? 'bg-success-soft text-success hover:bg-success hover:text-on-success'
+                                      : 'bg-surface text-muted hover:bg-hover',
+                                  )}
+                                  aria-label={isMsgRead ? 'مقروءة' : 'تحديد كمقروءة'}
+                                >
+                                  <MailOpen size={14} />
+                                </button>
+                                <button
+                                  type="button"
+                                  onClick={() => handleDelete(msg.id)}
+                                  className="flex h-10 w-10 items-center justify-center rounded-lg bg-error-soft text-error outline-none transition-colors duration-fast hover:bg-error hover:text-on-error focus-visible:ring-2 focus-visible:ring-focus active:scale-95 sm:h-8 sm:w-8"
+                                  aria-label="حذف الرسالة"
+                                >
+                                  <Trash2 size={14} />
+                                </button>
+                              </div>
+                            </div>
+
+                            <div className="mb-3 rounded-xl border border-divider bg-gradient-to-b from-info-soft via-background to-background p-3.5">
+                              <p className="whitespace-pre-wrap text-xs font-normal leading-relaxed text-main">
+                                {msg.message || 'لا توجد رسالة'}
                               </p>
                             </div>
+
+                            <div className="flex flex-wrap items-center gap-1.5">
+                              <span className="inline-flex items-center gap-1 rounded-lg bg-success px-2 py-1 text-micro font-normal text-on-success">
+                                <span className="max-w-[120px] truncate">{safePhone}</span>
+                                <Phone size={10} />
+                              </span>
+                              <span className="inline-flex items-center gap-1 rounded-lg bg-primary px-2 py-1 text-micro font-normal text-on-primary">
+                                <span className="max-w-[100px] truncate">
+                                  {msg.curriculum || '-'}
+                                </span>
+                                <BookOpen size={10} />
+                              </span>
+                              <span className="inline-flex items-center gap-1 rounded-lg bg-info px-2 py-1 text-micro font-normal text-on-info">
+                                <span>{formatDateNumeric(msg.createdAt)}</span>
+                                <Clock size={10} />
+                              </span>
+                            </div>
                           </div>
-                          <div className="flex shrink-0 items-center gap-1.5">
-                            {safePhone.replace(/\D/g, '') && (
-                              <>
+                        </motion.div>
+                      )
+                    })}
+                  </AnimatePresence>
+                </div>
+
+                {/* Desktop: Master-Detail Split Workspace (lg+) */}
+                {(() => {
+                  const activeMsg = filtered.find((m) => m.id === selectedId) ?? filtered[0]
+                  if (!activeMsg) return null
+                  const isRead = readIds.includes(activeMsg.id)
+                  const safePhone = String(activeMsg.phone || '')
+                  const waNumber = safePhone.replace(/[^0-9]/g, '')
+                  return (
+                    <div className="hidden lg:grid lg:grid-cols-12 lg:gap-6">
+                      {/* Master List */}
+                      <div className="custom-scrollbar max-h-[calc(100vh-300px)] space-y-2 overflow-y-auto pe-1 lg:col-span-5 xl:col-span-4">
+                        {filtered.map((msg) => {
+                          const msgRead = readIds.includes(msg.id)
+                          const isSelected = activeMsg.id === msg.id
+                          return (
+                            <button
+                              key={msg.id}
+                              type="button"
+                              onClick={() => {
+                                setSelectedId(msg.id)
+                                markAsRead(msg.id)
+                              }}
+                              className={cn(
+                                'flex w-full items-start gap-3 rounded-2xl border p-3.5 text-start outline-none transition-all duration-normal focus-visible:ring-2 focus-visible:ring-focus',
+                                isSelected
+                                  ? 'bg-primary-soft/50 border-primary shadow-elevation-1'
+                                  : 'border-border bg-card hover:bg-hover',
+                                !msgRead
+                                  ? 'border-s-4 border-s-primary'
+                                  : 'border-s-4 border-s-transparent',
+                              )}
+                            >
+                              <div
+                                className={cn(
+                                  'flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-sm font-bold',
+                                  !msgRead
+                                    ? 'bg-primary text-on-primary'
+                                    : 'border border-border bg-surface text-muted',
+                                )}
+                              >
+                                {(msg.name || '?').charAt(0)}
+                              </div>
+                              <div className="min-w-0 flex-1">
+                                <div className="flex items-center justify-between gap-2">
+                                  <p className="truncate text-sm font-bold text-main">{msg.name}</p>
+                                  {!msgRead && (
+                                    <span className="h-2 w-2 shrink-0 rounded-full bg-primary" />
+                                  )}
+                                </div>
+                                <p className="mt-0.5 truncate text-xs font-medium text-primary">
+                                  {msg.subject || 'رسالة تواصل'}
+                                </p>
+                                <p className="mt-1 line-clamp-1 text-xs text-muted">
+                                  {msg.message}
+                                </p>
+                                <p className="mt-1 text-[11px] text-dim">
+                                  {formatDateNumeric(msg.createdAt)}
+                                </p>
+                              </div>
+                            </button>
+                          )
+                        })}
+                      </div>
+
+                      {/* Detail Panel */}
+                      <div className="lg:sticky lg:top-20 lg:col-span-7 lg:self-start xl:col-span-8">
+                        <div className="rounded-2xl border border-border bg-card p-6 shadow-elevation-1">
+                          <div className="flex flex-wrap items-start justify-between gap-4 border-b border-border pb-5">
+                            <div className="flex items-center gap-4">
+                              <div
+                                className={cn(
+                                  'flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl text-xl font-black',
+                                  !isRead
+                                    ? 'bg-primary text-on-primary shadow-elevation-1'
+                                    : 'border border-border bg-surface text-muted',
+                                )}
+                              >
+                                {(activeMsg.name || '?').charAt(0)}
+                              </div>
+                              <div>
+                                <div className="flex items-center gap-2.5">
+                                  <h2 className="text-lg font-black text-main">{activeMsg.name}</h2>
+                                  <span
+                                    className={cn(
+                                      'rounded-full px-2.5 py-0.5 text-xs font-bold',
+                                      isRead
+                                        ? 'bg-surface text-muted'
+                                        : 'bg-primary-soft text-primary',
+                                    )}
+                                  >
+                                    {isRead ? 'مقروءة' : 'جديدة'}
+                                  </span>
+                                </div>
+                                <p className="mt-1 text-sm font-medium text-primary">
+                                  {activeMsg.subject || 'رسالة تواصل'}
+                                </p>
+                              </div>
+                            </div>
+
+                            <div className="flex flex-wrap items-center gap-2">
+                              {safePhone && (
                                 <a
                                   href={`tel:${safePhone.replace(/\s/g, '')}`}
-                                  className="flex h-10 w-10 items-center justify-center rounded-lg bg-success-soft text-success transition-colors duration-fast hover:bg-success hover:text-on-success active:scale-95 sm:h-8 sm:w-8"
-                                  aria-label={`اتصال بـ ${safePhone}`}
+                                  className="inline-flex h-10 items-center gap-1.5 rounded-xl border border-border bg-surface px-3.5 text-xs font-bold text-main transition-colors hover:bg-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"
                                 >
-                                  <Phone size={14} />
+                                  <Phone size={14} className="text-primary" />
+                                  اتصال
                                 </a>
+                              )}
+                              {waNumber && (
                                 <a
-                                  href={`https://wa.me/${safePhone.replace(/\D/g, '')}`}
+                                  href={`https://wa.me/${waNumber}`}
                                   target="_blank"
                                   rel="noopener noreferrer"
-                                  className="flex h-10 w-10 items-center justify-center rounded-lg bg-success-soft text-success transition-colors duration-fast hover:bg-success hover:text-on-success active:scale-95 sm:h-8 sm:w-8"
-                                  aria-label="مراسلة عبر واتساب"
+                                  className="inline-flex h-10 items-center gap-1.5 rounded-xl bg-success px-3.5 text-xs font-bold text-on-success shadow-elevation-1 transition-colors hover:bg-success-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"
                                 >
                                   <MessageCircle size={14} />
+                                  واتساب
                                 </a>
-                              </>
-                            )}
-                            <button
-                              type="button"
-                              onClick={() => markAsRead(msg.id)}
-                              className={cn(
-                                'flex h-10 w-10 items-center justify-center rounded-lg outline-none transition-colors duration-fast focus-visible:ring-2 focus-visible:ring-focus active:scale-95 sm:h-8 sm:w-8',
-                                isMsgRead
-                                  ? 'bg-success-soft text-success hover:bg-success hover:text-on-success'
-                                  : 'bg-surface text-muted hover:bg-hover',
                               )}
-                              aria-label={isMsgRead ? 'مقروءة' : 'تحديد كمقروءة'}
-                            >
-                              <MailOpen size={14} />
-                            </button>
-                            <button
-                              type="button"
-                              onClick={() => handleDelete(msg.id)}
-                              className="flex h-10 w-10 items-center justify-center rounded-lg bg-error-soft text-error outline-none transition-colors duration-fast hover:bg-error hover:text-on-error focus-visible:ring-2 focus-visible:ring-focus active:scale-95 sm:h-8 sm:w-8"
-                              aria-label="حذف الرسالة"
-                            >
-                              <Trash2 size={14} />
-                            </button>
+                              <button
+                                type="button"
+                                onClick={() => handleDelete(activeMsg.id)}
+                                aria-label="حذف الرسالة"
+                                className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-error text-on-error shadow-elevation-1 transition-colors hover:bg-error-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"
+                              >
+                                <Trash2 size={15} />
+                              </button>
+                            </div>
+                          </div>
+
+                          <div className="mt-5 rounded-2xl bg-surface p-4 text-sm leading-relaxed text-main">
+                            {activeMsg.message}
+                          </div>
+
+                          <div className="mt-5 flex flex-wrap items-center gap-3 border-t border-border pt-4 text-xs text-muted">
+                            <span className="inline-flex items-center gap-1.5">
+                              <Phone size={13} className="text-primary" />
+                              {safePhone || '—'}
+                            </span>
+                            <span className="inline-flex items-center gap-1.5">
+                              <BookOpen size={13} className="text-primary" />
+                              {activeMsg.curriculum || '—'}
+                            </span>
+                            <span className="inline-flex items-center gap-1.5">
+                              <Clock size={13} className="text-primary" />
+                              {formatDateNumeric(activeMsg.createdAt)}
+                            </span>
                           </div>
                         </div>
-
-                        <div className="mb-3 rounded-xl border border-divider bg-gradient-to-b from-info-soft via-background to-background p-3.5">
-                          <p className="whitespace-pre-wrap text-xs font-normal leading-relaxed text-main">
-                            {msg.message || 'لا توجد رسالة'}
-                          </p>
-                        </div>
-
-                        <div className="flex flex-wrap items-center gap-1.5">
-                          <span className="inline-flex items-center gap-1 rounded-lg bg-success px-2 py-1 text-micro font-normal text-on-success">
-                            <span className="max-w-[120px] truncate">{safePhone}</span>
-                            <Phone size={10} />
-                          </span>
-                          <span className="inline-flex items-center gap-1 rounded-lg bg-primary px-2 py-1 text-micro font-normal text-on-primary">
-                            <span className="max-w-[100px] truncate">{msg.curriculum || '-'}</span>
-                            <BookOpen size={10} />
-                          </span>
-                          <span className="inline-flex items-center gap-1 rounded-lg bg-info px-2 py-1 text-micro font-normal text-on-info">
-                            <span>{formatDateNumeric(msg.createdAt)}</span>
-                            <Clock size={10} />
-                          </span>
-                        </div>
                       </div>
-                    </motion.div>
+                    </div>
                   )
-                })}
-              </AnimatePresence>
+                })()}
+              </>
             )}
           </div>
         </motion.div>

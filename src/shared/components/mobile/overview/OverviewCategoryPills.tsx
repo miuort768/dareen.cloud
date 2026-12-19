@@ -27,7 +27,7 @@ export const OverviewCategoryPills: React.FC<OverviewCategoryPillsProps> = ({
   return (
     <div
       className={cn(
-        'scrollbar-none -mx-1 flex snap-x snap-mandatory overflow-x-auto px-1 py-1',
+        'scrollbar-none -mx-3.5 flex snap-x snap-mandatory overflow-x-auto px-3.5 py-1 sm:mx-0 sm:px-0',
         compact ? 'gap-1.5' : 'gap-2.5',
         className,
       )}
@@ -44,7 +44,7 @@ export const OverviewCategoryPills: React.FC<OverviewCategoryPillsProps> = ({
             onClick={() => onSelect(cat.id)}
             className={cn(
               'group relative flex shrink-0 flex-row items-center justify-center rounded-full outline-none transition-all duration-normal focus-visible:ring-2 focus-visible:ring-focus active:scale-[0.96]',
-              compact ? 'min-h-[32px] gap-1.5 px-2.5 py-1' : 'min-h-[40px] gap-2 px-4 py-2',
+              compact ? 'min-h-[38px] gap-1.5 px-3 py-1.5' : 'min-h-[44px] gap-2 px-4 py-2',
               isActive
                 ? 'bg-primary font-medium text-on-primary shadow-elevation-2 ring-1 ring-primary'
                 : 'border-border/80 border bg-card text-muted shadow-elevation-1 hover:border-primary/30 hover:text-main',

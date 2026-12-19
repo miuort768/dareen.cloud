@@ -38,7 +38,13 @@ export const OverviewHeader: React.FC<OverviewHeaderProps> = ({
   const hasOptions = contextOptions && contextOptions.length > 0
 
   return (
-    <header className={cn('space-y-2', className)} dir="rtl">
+    <header
+      className={cn(
+        'border-border/40 bg-background/85 sticky top-0 z-30 -mx-3.5 space-y-2 border-b px-3.5 py-2.5 backdrop-blur-md sm:-mx-4 sm:px-4',
+        className,
+      )}
+      dir="rtl"
+    >
       {/* Top Bar: Brand + Notifications */}
       <div className="flex items-center justify-between gap-3">
         {/* Brand / Logo */}

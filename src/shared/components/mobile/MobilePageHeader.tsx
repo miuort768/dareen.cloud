@@ -32,7 +32,12 @@ export const MobilePageHeader = ({
   const navigate = useNavigate()
 
   return (
-    <header className={cn('flex items-center gap-3 px-1 pb-1', className)}>
+    <header
+      className={cn(
+        'border-border/40 bg-background/85 sticky top-0 z-30 flex items-center gap-3 border-b px-3.5 py-2.5 backdrop-blur-md',
+        className,
+      )}
+    >
       {showBack && (
         <button
           onClick={() => (backTo ? navigate(backTo) : navigate(-1))}
@@ -48,7 +53,9 @@ export const MobilePageHeader = ({
         </div>
       )}
       <div className="min-w-0 flex-1">
-        <h1 className="font-outfit truncate text-lg font-medium leading-tight text-main">{title}</h1>
+        <h1 className="font-outfit truncate text-lg font-medium leading-tight text-main">
+          {title}
+        </h1>
         {subtitle && <p className="truncate text-[11px] font-medium text-muted">{subtitle}</p>}
       </div>
       {action && <div className="shrink-0">{action}</div>}

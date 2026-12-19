@@ -17,7 +17,7 @@ export const MobilePage = ({ children, className, withBottomNav = true }: Mobile
     dir="rtl"
     className={cn(
       'animate-page-enter min-h-full overflow-x-hidden bg-background',
-      withBottomNav ? 'pb-6' : 'pb-2',
+      withBottomNav ? 'pb-24' : 'pb-4',
       className,
     )}
   >

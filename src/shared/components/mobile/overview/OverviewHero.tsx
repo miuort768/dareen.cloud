@@ -46,7 +46,7 @@ export const OverviewHero: React.FC<OverviewHeroProps> = ({
     <section
       aria-label="البنر الترحيبي"
       className={cn(
-        'group relative overflow-hidden rounded-3xl border border-white/15 bg-gradient-to-br from-primary via-primary-active to-primary-deep p-5 text-on-primary shadow-elevation-3 transition-all duration-normal',
+        'group relative overflow-hidden rounded-3xl border border-white/15 bg-gradient-to-br from-primary via-primary-active to-primary-deep p-4 text-on-primary shadow-elevation-3 transition-all duration-normal',
         className,
       )}
       dir="rtl"

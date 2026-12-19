@@ -58,7 +58,7 @@ export const MobileMetricGrid: React.FC<MobileMetricGridProps> = ({ metrics, cla
             role={item.onClick ? 'button' : undefined}
             tabIndex={item.onClick ? 0 : undefined}
             className={cn(
-              'group relative flex items-center justify-between gap-3 rounded-2xl border border-border bg-card p-3.5 shadow-elevation-1 transition-all duration-normal hover:border-primary/30 hover:shadow-elevation-2',
+              'group relative flex items-center justify-between gap-3 rounded-2xl border border-border bg-card p-3.5 shadow-elevation-1 outline-none transition-all duration-normal hover:border-primary/30 hover:shadow-elevation-2 focus-visible:ring-2 focus-visible:ring-focus',
               item.onClick && 'cursor-pointer active:scale-[0.97]',
             )}
           >
