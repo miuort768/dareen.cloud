@@ -4,7 +4,6 @@ import { format } from 'date-fns'
 import { ar } from 'date-fns/locale'
 import {
   CalendarDays,
-  RefreshCw,
   AlertTriangle,
   TrendingUp,
   Users,
@@ -12,10 +11,10 @@ import {
   Sparkles,
   ShieldCheck,
   CheckCircle2,
+  BookOpen,
 } from 'lucide-react'
 import { CURRENCY_SYMBOL } from '@/config/constants'
 import { CountUp } from '@/shared/components/CountUp'
-import { TimeOfDayBadge } from '@/shared/components/TimeOfDayBadge'
 import type { ExecutiveStats } from '../../services/executiveService'
 
 interface ExecutiveHeroProps {
@@ -40,14 +39,16 @@ export const ExecutiveHero = memo(function ExecutiveHero({
   academicYear,
   stats,
   criticalCount = 0,
-  isFetching = false,
-  onRefresh,
 }: ExecutiveHeroProps) {
-  const firstName = (userName || '').split(' ')[0] || 'المدير'
+  const rawFirstName = (userName || '').split(' ')[0] || 'مدير المدرسة'
+  const firstName = rawFirstName.toLowerCase() === 'super' ? 'مدير المدرسة' : rawFirstName
   const today = format(new Date(), 'eeee، d MMMM yyyy', { locale: ar })
 
   const attendanceRate = stats?.attendanceRate ?? 0
   const activeSessions = stats?.activeSessions ?? 0
+  const todaySessions =
+    (stats as (ExecutiveStats & { todaySessions?: number }) | undefined)?.todaySessions ??
+    activeSessions
   const totalRevenue = stats?.todayRevenue ?? 0
   const totalStudents = stats?.studentsCount ?? 0
   const totalTeachers = stats?.teachersCount ?? 0
@@ -55,10 +56,10 @@ export const ExecutiveHero = memo(function ExecutiveHero({
   return (
     <section
       aria-label="لوحة الترحيب القيادية"
-      className="via-primary-deep/20 to-accent/20 group relative rounded-[32px] bg-gradient-to-br from-primary/30 p-1 shadow-elevation-2 transition-colors duration-normal hover:shadow-elevation-3"
+      className="group relative rounded-none shadow-elevation-2 transition-colors duration-normal hover:shadow-elevation-3"
       dir="rtl"
     >
-      <div className="relative overflow-hidden rounded-[28px] border border-white/20 bg-gradient-to-br from-primary via-primary-active to-primary-deep p-6 text-on-primary shadow-[inset_0_1px_1px_rgba(255,255,255,0.3)] sm:p-8 lg:p-9">
+      <div className="relative overflow-hidden rounded-none border border-white/20 bg-gradient-to-br from-primary via-primary-active to-primary-deep p-6 text-on-primary shadow-[inset_0_1px_1px_rgba(255,255,255,0.3)] sm:p-8 lg:p-9">
         {/* Ambient atmospheric lights */}
         <div
           className="pointer-events-none absolute -start-24 -top-24 h-72 w-72 rounded-full bg-white/15 blur-3xl transition-opacity duration-slow group-hover:opacity-80 lg:h-96 lg:w-96"
@@ -113,27 +114,10 @@ export const ExecutiveHero = memo(function ExecutiveHero({
                 </p>
               </div>
             </div>
-
-            {/* Quick Actions & Live Indicator */}
-            <div className="flex shrink-0 items-center gap-2.5 self-start">
-              <TimeOfDayBadge variant="glass" />
-              {onRefresh && (
-                <button
-                  type="button"
-                  onClick={onRefresh}
-                  disabled={isFetching}
-                  aria-label="تحديث البيانات لحظياً"
-                  title="تحديث البيانات لحظياً"
-                  className="flex h-11 w-11 items-center justify-center rounded-2xl border border-white/25 bg-white/15 text-white shadow-soft outline-none backdrop-blur-md transition-colors duration-normal hover:scale-105 hover:bg-white/25 focus-visible:ring-2 focus-visible:ring-focus active:scale-95 disabled:opacity-50"
-                >
-                  <RefreshCw size={17} className={isFetching ? 'animate-spin' : ''} />
-                </button>
-              )}
-            </div>
           </div>
 
-          {/* Quick Metrics Bar: 4 Interactive High-End Glass Cards */}
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:gap-4">
+          {/* Quick Metrics Bar: 5 Interactive High-End Glass Cards */}
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5 lg:gap-4">
             {/* Revenue */}
             <div className="group/metric relative overflow-hidden rounded-2xl border border-white/20 bg-white/10 p-4 shadow-[inset_0_1px_1px_rgba(255,255,255,0.2)] backdrop-blur-md transition-colors duration-normal hover:-translate-y-1 hover:bg-white/15 hover:shadow-elevation-2 sm:p-5">
               <div className="flex items-center justify-between gap-2">
@@ -194,6 +178,24 @@ export const ExecutiveHero = memo(function ExecutiveHero({
                 <span className="text-xs font-medium text-white/80">حصة مباشرة</span>
               </div>
               <p className="mt-1 text-[11px] text-white/70">بالفصول التفاعلية</p>
+            </div>
+
+            {/* Today's Sessions */}
+            <div className="group/metric relative overflow-hidden rounded-2xl border border-white/20 bg-white/10 p-4 shadow-[inset_0_1px_1px_rgba(255,255,255,0.2)] backdrop-blur-md transition-colors duration-normal hover:-translate-y-1 hover:bg-white/15 hover:shadow-elevation-2 sm:p-5">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-xs font-medium text-white/85">عدد الحصص اليوم</span>
+                <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-white/20 text-white shadow-soft transition-transform duration-normal group-hover/metric:scale-110">
+                  <BookOpen size={16} />
+                </span>
+              </div>
+              <div className="mt-3 flex items-baseline gap-1">
+                <CountUp
+                  value={todaySessions}
+                  className="font-dash text-2xl font-black tabular-nums tracking-tight text-white lg:text-3xl"
+                />
+                <span className="text-xs font-medium text-white/80">حصة</span>
+              </div>
+              <p className="mt-1 text-[11px] text-white/70">المجدولة لليوم</p>
             </div>
 
             {/* Academic Community */}
